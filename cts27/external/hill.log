@@ -1,0 +1,8 @@
+gcd 0 same as G
+snitch_serial_divider 1 same as G
+fifo_v3 0 same as G
+s38584 3 same as G
+aes_cipher_top 6 same as G
+salsa20 0 same as G
+dynamic_node_top_wrap 12 different from G
+ibex_core 3 same as G

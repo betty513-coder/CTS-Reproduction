@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+task=$1
+shift
+for name in "$@"; do
+  mkdir -p runs/$name
+  log=runs/$name/$task.log
+  echo "$(date) $name $task"
+  time ./or env CASE="$name" openroad -no_init -threads 2 -exit "$task.tcl" >"$log" 2>&1 || { tail -8 "$log"; exit 1; }
+done

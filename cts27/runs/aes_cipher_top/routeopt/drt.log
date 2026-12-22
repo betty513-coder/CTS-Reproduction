@@ -1,0 +1,153 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+Clock core
+rise -> rise
+    min     max
+0.00000000 0.00000000 source latency
+0.19074957         network latency _37017_/CK
+        0.20662341 network latency _36869_/CK
+---------------
+0.19074957 0.20662341 latency
+        0.01587383 skew
+
+fall -> fall
+    min     max
+0.00000000 0.00000000 source latency
+0.19943458         network latency _37017_/CK
+        0.21798630 network latency _36869_/CK
+---------------
+0.19943458 0.21798630 latency
+        0.01855172 skew
+
+
+Clock core
+0.20597248 source latency _37001_/CK ^
+-0.19074957 target latency _37017_/CK ^
+0.00000000 CRPR
+--------------
+0.01522291 setup skew
+
+Clock core
+0.20597248 source latency _37001_/CK ^
+-0.19074957 target latency _37017_/CK ^
+0.00000000 CRPR
+--------------
+0.01522291 hold skew
+
+worst slack max 0.86342525
+worst slack min 0.09611938
+tns max 0.00000000
+tns min 0.00000000
+Group                     Internal     Switching       Leakage         Total
+                             Power         Power         Power         Power (Watts)
+----------------------------------------------------------------------------
+Sequential           1.8218347e-03 9.4292575e-04 4.1906973e-05 2.8066675e-03  23.2%
+Combinational        3.3265054e-03 3.8453939e-03 6.0614612e-04 7.7780453e-03  64.4%
+Clock                6.9085631e-04 7.9480628e-04 5.1102811e-06 1.4907728e-03  12.3%
+Macro                0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00   0.0%
+Pad                  0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00   0.0%
+----------------------------------------------------------------------------
+Total                5.8392007e-03 5.5831228e-03 6.5315870e-04 1.2075482e-02 100.0%
+                             48.4%         46.2%          5.4%
+[INFO GRT-0240] Net clknet_leaf_29_clk detailed route wire length: 29.18um
+[INFO GRT-0240] Net clknet_leaf_32_clk detailed route wire length: 20.30um
+[INFO GRT-0240] Net clknet_leaf_33_clk detailed route wire length: 25.84um
+[INFO GRT-0240] Net clknet_leaf_16_clk detailed route wire length: 24.98um
+[INFO GRT-0240] Net clknet_leaf_44_clk detailed route wire length: 33.42um
+[INFO GRT-0240] Net clknet_leaf_17_clk detailed route wire length: 16.14um
+[INFO GRT-0240] Net clknet_leaf_12_clk detailed route wire length: 26.74um
+[INFO GRT-0240] Net clknet_leaf_15_clk detailed route wire length: 23.45um
+[INFO GRT-0240] Net clknet_leaf_14_clk detailed route wire length: 37.20um
+[INFO GRT-0240] Net clknet_leaf_11_clk detailed route wire length: 23.93um
+[INFO GRT-0240] Net clknet_leaf_22_clk detailed route wire length: 24.90um
+[INFO GRT-0240] Net clknet_leaf_69_clk detailed route wire length: 23.57um
+[INFO GRT-0240] Net clknet_leaf_70_clk detailed route wire length: 22.03um
+[INFO GRT-0240] Net clknet_leaf_68_clk detailed route wire length: 19.47um
+[INFO GRT-0240] Net clknet_leaf_67_clk detailed route wire length: 24.50um
+[INFO GRT-0240] Net clknet_leaf_58_clk detailed route wire length: 32.64um
+[INFO GRT-0240] Net clknet_leaf_73_clk detailed route wire length: 32.58um
+[INFO GRT-0240] Net clknet_leaf_50_clk detailed route wire length: 21.05um
+[INFO GRT-0240] Net clknet_leaf_53_clk detailed route wire length: 25.59um
+[INFO GRT-0240] Net clknet_leaf_35_clk detailed route wire length: 23.69um
+[INFO GRT-0240] Net clknet_leaf_34_clk detailed route wire length: 22.46um
+[INFO GRT-0240] Net clknet_leaf_54_clk detailed route wire length: 15.55um
+[INFO GRT-0240] Net clknet_leaf_48_clk detailed route wire length: 28.80um
+[INFO GRT-0240] Net clknet_leaf_41_clk detailed route wire length: 20.28um
+[INFO GRT-0240] Net clknet_leaf_40_clk detailed route wire length: 23.52um
+[INFO GRT-0240] Net clknet_leaf_13_clk detailed route wire length: 15.20um
+[INFO GRT-0240] Net clknet_leaf_3_clk detailed route wire length: 28.96um
+[INFO GRT-0240] Net clknet_leaf_74_clk detailed route wire length: 26.68um
+[INFO GRT-0240] Net clknet_leaf_75_clk detailed route wire length: 22.72um
+[INFO GRT-0240] Net clknet_leaf_79_clk detailed route wire length: 31.81um
+[INFO GRT-0240] Net clknet_leaf_24_clk detailed route wire length: 22.03um
+[INFO GRT-0240] Net clknet_leaf_25_clk detailed route wire length: 24.05um
+[INFO GRT-0240] Net clknet_leaf_26_clk detailed route wire length: 23.14um
+[INFO GRT-0240] Net clknet_leaf_71_clk detailed route wire length: 16.01um
+[INFO GRT-0240] Net clknet_leaf_59_clk detailed route wire length: 20.42um
+[INFO GRT-0240] Net clknet_leaf_20_clk detailed route wire length: 22.42um
+[INFO GRT-0240] Net clknet_leaf_21_clk detailed route wire length: 31.85um
+[INFO GRT-0240] Net clknet_leaf_23_clk detailed route wire length: 19.38um
+[INFO GRT-0240] Net clknet_leaf_27_clk detailed route wire length: 9.56um
+[INFO GRT-0240] Net clknet_leaf_30_clk detailed route wire length: 41.91um
+[INFO GRT-0240] Net clknet_leaf_31_clk detailed route wire length: 31.88um
+[INFO GRT-0240] Net clknet_leaf_39_clk detailed route wire length: 29.09um
+[INFO GRT-0240] Net clknet_leaf_66_clk detailed route wire length: 25.81um
+[INFO GRT-0240] Net clknet_leaf_65_clk detailed route wire length: 25.87um
+[INFO GRT-0240] Net clknet_leaf_60_clk detailed route wire length: 36.36um
+[INFO GRT-0240] Net clknet_leaf_62_clk detailed route wire length: 18.21um
+[INFO GRT-0240] Net clknet_leaf_61_clk detailed route wire length: 29.01um
+[INFO GRT-0240] Net clknet_leaf_63_clk detailed route wire length: 26.17um
+[INFO GRT-0240] Net clknet_leaf_56_clk detailed route wire length: 30.42um
+[INFO GRT-0240] Net clknet_leaf_80_clk detailed route wire length: 22.47um
+[INFO GRT-0240] Net clknet_leaf_1_clk detailed route wire length: 39.67um
+[INFO GRT-0240] Net clknet_leaf_87_clk detailed route wire length: 57.17um
+[INFO GRT-0240] Net clknet_leaf_0_clk detailed route wire length: 25.41um
+[INFO GRT-0240] Net clknet_leaf_81_clk detailed route wire length: 88.92um
+[INFO GRT-0240] Net clknet_leaf_86_clk detailed route wire length: 36.57um
+[INFO GRT-0240] Net clknet_leaf_57_clk detailed route wire length: 26.77um
+[INFO GRT-0240] Net clknet_leaf_55_clk detailed route wire length: 17.50um
+[INFO GRT-0240] Net clknet_leaf_37_clk detailed route wire length: 27.24um
+[INFO GRT-0240] Net clknet_leaf_36_clk detailed route wire length: 17.68um
+[INFO GRT-0240] Net clknet_leaf_18_clk detailed route wire length: 59.59um
+[INFO GRT-0240] Net clknet_leaf_19_clk detailed route wire length: 16.31um
+[INFO GRT-0240] Net clknet_leaf_5_clk detailed route wire length: 36.91um
+[INFO GRT-0240] Net clknet_leaf_9_clk detailed route wire length: 9.02um
+[INFO GRT-0240] Net clknet_leaf_10_clk detailed route wire length: 24.30um
+[INFO GRT-0240] Net clknet_leaf_4_clk detailed route wire length: 16.81um
+[INFO GRT-0240] Net clknet_leaf_2_clk detailed route wire length: 56.79um
+[INFO GRT-0240] Net clknet_leaf_6_clk detailed route wire length: 33.49um
+[INFO GRT-0240] Net clknet_leaf_7_clk detailed route wire length: 33.81um
+[INFO GRT-0240] Net clknet_leaf_78_clk detailed route wire length: 31.32um
+[INFO GRT-0240] Net clknet_leaf_76_clk detailed route wire length: 25.26um
+[INFO GRT-0240] Net clknet_leaf_51_clk detailed route wire length: 15.29um
+[INFO GRT-0240] Net clknet_leaf_72_clk detailed route wire length: 45.81um
+[INFO GRT-0240] Net clknet_leaf_52_clk detailed route wire length: 31.92um
+[INFO GRT-0240] Net clknet_leaf_8_clk detailed route wire length: 26.17um
+[INFO GRT-0240] Net clknet_leaf_84_clk detailed route wire length: 23.73um
+[INFO GRT-0240] Net clknet_leaf_64_clk detailed route wire length: 20.99um
+[INFO GRT-0240] Net clknet_leaf_83_clk detailed route wire length: 14.63um
+[INFO GRT-0240] Net clknet_leaf_82_clk detailed route wire length: 19.74um
+[INFO GRT-0240] Net clknet_leaf_85_clk detailed route wire length: 23.08um
+[INFO GRT-0240] Net clknet_leaf_38_clk detailed route wire length: 28.43um
+[INFO GRT-0240] Net clknet_leaf_77_clk detailed route wire length: 31.57um
+[INFO GRT-0240] Net clknet_leaf_47_clk detailed route wire length: 37.97um
+[INFO GRT-0240] Net clknet_leaf_43_clk detailed route wire length: 26.85um
+[INFO GRT-0240] Net clknet_leaf_45_clk detailed route wire length: 26.66um
+[INFO GRT-0240] Net clknet_leaf_42_clk detailed route wire length: 41.97um
+[INFO GRT-0240] Net clknet_leaf_49_clk detailed route wire length: 11.06um
+[INFO GRT-0240] Net clknet_leaf_46_clk detailed route wire length: 19.92um
+[INFO GRT-0240] Net clknet_leaf_28_clk detailed route wire length: 32.67um
+[INFO GRT-0240] Net clknet_3_2__leaf_clk detailed route wire length: 180.31um
+[INFO GRT-0240] Net clknet_3_3__leaf_clk detailed route wire length: 131.02um
+[INFO GRT-0240] Net clknet_3_6__leaf_clk detailed route wire length: 298.74um
+[INFO GRT-0240] Net clknet_3_7__leaf_clk detailed route wire length: 231.02um
+[INFO GRT-0240] Net clknet_3_5__leaf_clk detailed route wire length: 164.88um
+[INFO GRT-0240] Net clknet_3_4__leaf_clk detailed route wire length: 222.69um
+[INFO GRT-0240] Net clknet_3_1__leaf_clk detailed route wire length: 156.18um
+[INFO GRT-0240] Net clknet_3_0__leaf_clk detailed route wire length: 89.26um
+[INFO GRT-0240] Net clknet_0_clk detailed route wire length: 439.14um
+[INFO GRT-0240] Net clk detailed route wire length: 115.69um
+DONE

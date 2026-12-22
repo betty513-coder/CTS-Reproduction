@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+for n in "$@"; do
+  for m in normal useful; do
+    d=runs/$n/$m
+    mkdir -p "$d"
+    if ! grep -qs '^ENGINE_DONE' "$d/engine.log"; then
+      v2/or env CASE="$n" ENGINE="$m" openroad -no_init -threads 2 -exit v2/engine.tcl >"$d/engine.log" 2>&1 || { tail -12 "$d/engine.log"; exit 1; }
+    fi
+    echo "$n $m"
+    grep -iE 'useful|[0-9] skew$|worst slack max|tns max|ENGINE_DONE' "$d/engine.log" |tail -9
+  done
+done

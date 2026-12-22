@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+mode=$1
+shift
+for name in "$@"; do
+  out=runs/$name/$mode
+  mkdir -p "$out"
+  echo "$(date) $name $mode"
+  time ./or env CASE="$name" MODE="$mode" openroad -no_init -threads 1 -exit route.tcl >"$out/route.log" 2>&1 || { tail -10 "$out/route.log"; exit 1; }
+done

@@ -1,0 +1,8 @@
+s38584 stop True
+dynamic_node_top_wrap hill True
+fifo_v3 stop True
+snitch_serial_divider stop True
+gcd stop True
+aes_cipher_top stop True
+ibex_core stop True
+salsa20 stop True

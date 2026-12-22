@@ -1,0 +1,61 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+Clock core
+rise -> rise
+    min     max
+0.00000000 0.00000000 source latency
+0.07035694         network latency _557_/CK
+        0.07108558 network latency _537_/CK
+---------------
+0.07035694 0.07108558 latency
+        0.00072864 skew
+
+fall -> fall
+    min     max
+0.00000000 0.00000000 source latency
+0.07212306         network latency _557_/CK
+        0.07282669 network latency _537_/CK
+---------------
+0.07212306 0.07282669 latency
+        0.00070363 skew
+
+
+Clock core
+0.07108558 source latency _537_/CK ^
+-0.07035694 target latency _557_/CK ^
+0.00000000 CRPR
+--------------
+0.00072864 setup skew
+
+Clock core
+0.07108558 source latency _537_/CK ^
+-0.07035694 target latency _557_/CK ^
+0.00000000 CRPR
+--------------
+0.00072864 hold skew
+
+worst slack max -0.19844316
+worst slack min 0.03209681
+tns max -5.91136742
+tns min 0.00000000
+Group                     Internal     Switching       Leakage         Total
+                             Power         Power         Power         Power (Watts)
+----------------------------------------------------------------------------
+Sequential           3.9012305e-04 1.5542760e-04 2.6877310e-06 5.4823840e-04  34.4%
+Combinational        4.7827244e-04 3.0746008e-04 1.2078877e-05 7.9781143e-04  50.0%
+Clock                1.0173290e-04 1.4651303e-04 1.5950366e-07 2.4840544e-04  15.6%
+Macro                0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00   0.0%
+Pad                  0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00   0.0%
+----------------------------------------------------------------------------
+Total                9.7012828e-04 6.0940080e-04 1.4926110e-05 1.5944552e-03 100.0%
+                             60.8%         38.2%          0.9%
+[INFO GRT-0240] Net clknet_2_0__leaf_clk detailed route wire length: 42.34um
+[INFO GRT-0240] Net clknet_2_1__leaf_clk detailed route wire length: 48.87um
+[INFO GRT-0240] Net clknet_2_2__leaf_clk detailed route wire length: 48.03um
+[INFO GRT-0240] Net clknet_2_3__leaf_clk detailed route wire length: 40.49um
+[INFO GRT-0240] Net clknet_0_clk detailed route wire length: 41.95um
+[INFO GRT-0240] Net clk detailed route wire length: 35.32um
+DONE

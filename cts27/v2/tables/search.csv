@@ -1,0 +1,11 @@
+design,method,edits,probes,checks,rejected,search_cpu
+s38584,guard,3,69,3,0,7.12
+dynamic_node_top_wrap,guard,5,145,5,0,7.109999999999999
+fifo_v3,guard,0,19,0,0,0.63
+snitch_serial_divider,guard,1,37,1,0,1.5099999999999998
+gcd,guard,0,12,1,1,1.09
+gcd,pair,0,15,0,0,0.38999999999999996
+aes_cipher_top,guard,6,123,6,0,10.559999999999999
+ibex_core,guard,3,104,10,7,27.29
+salsa20,guard,0,29,2,2,5.7
+salsa20,pair,2,54,3,2,5.41

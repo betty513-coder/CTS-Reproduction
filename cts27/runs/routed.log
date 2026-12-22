@@ -1,0 +1,35 @@
+Mon Dec 21 23:35:12 CST 2026 s38584 routeopt
+
+real	17m51.561s
+user	3m15.310s
+sys	0m9.220s
+Mon Dec 21 23:53:04 CST 2026 dynamic_node_top_wrap routeopt
+
+real	29m17.242s
+user	7m57.749s
+sys	0m10.273s
+Tue Dec 22 00:22:21 CST 2026 snitch_serial_divider routeopt
+
+real	4m44.373s
+user	1m33.476s
+sys	0m3.310s
+Tue Dec 22 00:27:06 CST 2026 gcd routeopt
+
+real	0m33.340s
+user	0m11.417s
+sys	0m0.774s
+Tue Dec 22 00:27:39 CST 2026 aes_cipher_top routeopt
+
+real	18m59.941s
+user	11m12.634s
+sys	0m7.231s
+Tue Dec 22 00:46:39 CST 2026 ibex_core routeopt
+
+real	28m8.277s
+user	17m31.542s
+sys	0m10.247s
+Tue Dec 22 01:14:47 CST 2026 salsa20 routeopt
+
+real	11m32.816s
+user	10m2.053s
+sys	0m2.150s

@@ -1,0 +1,20 @@
+Clock core
+rise -> rise
+    min     max
+0.00000000 0.00000000 source latency
+0.24091755         network latency _21500_/CK
+        0.26392904 network latency _20924_/CK
+---------------
+0.24091755 0.26392904 latency
+        0.02301151 skew
+
+fall -> fall
+    min     max
+0.00000000 0.00000000 source latency
+0.25345039         network latency _22298_/CK
+        0.27735826 network latency _20857_/CK
+---------------
+0.25345039 0.27735826 latency
+        0.02390788 skew
+
+

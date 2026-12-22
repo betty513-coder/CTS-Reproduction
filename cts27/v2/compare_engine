@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+for n in "$@"; do
+  for m in normal useful; do
+    d=runs/$n/$m
+    grep -q '^ENGINE_DONE' "$d/engine.log"
+    v2/or env CASE="$n" ENGINE="$m" openroad -no_init -threads 1 -exit v2/def.tcl >"$d/def.log" 2>&1
+    sha256sum "$d/state.def" "$d/cts.odb" "runs/$n/cts.odb" >"$d/physical.sha256"
+    rm "$d/state.def"
+  done
+  echo "$n $(head -1 runs/$n/normal/physical.sha256|cut -c1-10) $(head -1 runs/$n/useful/physical.sha256|cut -c1-10)"
+done

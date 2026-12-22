@@ -1,0 +1,56 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+Clock core
+rise -> rise
+    min     max
+0.00000000 0.00000000 source latency
+0.27052954         network latency _57017_/CK
+        0.30484393 network latency _53435_/CK
+---------------
+0.27052954 0.30484393 latency
+        0.03431439 skew
+
+fall -> fall
+    min     max
+0.00000000 0.00000000 source latency
+0.28637472         network latency _57017_/CK
+        0.32274196 network latency _53435_/CK
+---------------
+0.28637472 0.32274196 latency
+        0.03636725 skew
+
+
+Clock core
+0.27052954 source latency _57017_/CK ^
+-0.30484393 target latency _53435_/CK ^
+0.00000000 CRPR
+--------------
+-0.03431439 setup skew
+
+Clock core
+0.27052954 source latency _57017_/CK ^
+-0.30484393 target latency _53435_/CK ^
+0.00000000 CRPR
+--------------
+-0.03431439 hold skew
+
+worst slack max -0.93675315
+worst slack min 0.07593032
+tns max -463.41989136
+tns min 0.00000000
+[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.
+Group                     Internal     Switching       Leakage         Total
+                             Power         Power         Power         Power (Watts)
+----------------------------------------------------------------------------
+Sequential           1.3460456e-02 5.3275953e-04 3.0114231e-04 1.4294358e-02  44.3%
+Combinational        3.0663521e-03 4.7866553e-03 7.3669903e-04 8.5897064e-03  26.6%
+Clock                4.3571210e-03 4.9797171e-03 2.9866907e-05 9.3667051e-03  29.0%
+Macro                0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00   0.0%
+Pad                  0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00   0.0%
+----------------------------------------------------------------------------
+Total                2.0883817e-02 1.0299119e-02 1.0677192e-03 3.2250658e-02 100.0%
+                             64.8%         31.9%          3.3%
+DONE

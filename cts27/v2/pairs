@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+for n in "$@"; do
+ d=runs/$n/pair
+ [[ ! -s runs/$n/guard/edit.tcl && $(wc -l <runs/$n/guard/checks.tsv) -gt 2 ]] || continue
+ mkdir -p "$d"
+ if ! grep -qs '^SEARCH_MS' "$d/search.log"; then
+   /usr/bin/time -f '%U %S %e' -o "$d/search.time" v2/or env CASE="$n" openroad -no_init -threads 1 -exit v2/pair.tcl >"$d/search.log" 2>&1 || { tail -16 "$d/search.log"; exit 1; }
+ fi
+ tail -4 "$d/search.log"
+ MODE=pair v2/evaluate "$n"
+done

@@ -1,0 +1,13 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+ROOT 21.68303599999998 -57.48779 -64.3241
+TEST 1 clkbuf_leaf_8_clk_i BUF_X1 21.590472 -57.48779 -64.3241 
+MOVE clkbuf_leaf_8_clk_i BUF_X1 21.590472
+CHOOSE 1
+DECIDE 0 55 201
+CHOOSE 2
+DECIDE -1 0
+ANSWER 21.590472 5.720959999999997 6.317610000000001 146.0599 _5745_/CK _5729_/CK probes 36

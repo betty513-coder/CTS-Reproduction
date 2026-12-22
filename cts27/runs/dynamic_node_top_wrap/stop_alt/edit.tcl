@@ -1,0 +1,12 @@
+replace_cell clkbuf_5_6__f_clk BUF_X1
+replace_cell clkbuf_4_13_0_clk CLKBUF_X2
+replace_cell clkbuf_4_8_0_clk CLKBUF_X2
+replace_cell clkbuf_leaf_332_clk CLKBUF_X2
+replace_cell clkbuf_4_0_0_clk CLKBUF_X1
+replace_cell clkbuf_4_5_0_clk CLKBUF_X1
+replace_cell clkbuf_5_7__f_clk CLKBUF_X2
+replace_cell clkbuf_4_9_0_clk CLKBUF_X1
+replace_cell clkbuf_5_4__f_clk CLKBUF_X2
+replace_cell clkbuf_4_6_0_clk CLKBUF_X1
+replace_cell clkbuf_5_25__f_clk CLKBUF_X2
+replace_cell clkbuf_5_8__f_clk CLKBUF_X2

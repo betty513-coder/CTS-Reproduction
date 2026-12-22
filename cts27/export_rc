@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+for name in "$@"; do
+  d=runs/$name/ref
+  ./or env CASE="$name" openroad -threads 1 -no_init -exit export.tcl >"$d/export.log" 2>&1 || { tail -10 "$d/export.log"; exit 1; }
+  for stage in cts grt; do
+    awk '/^\*PORTS/{omit=1} /^\*D_NET/{omit=($2 !~ /^clknet/ && $2!="CK" && $2!="clk" && $2!="clk_i")} !omit' "$d/$stage.estimate" >"$d/$stage.clock.spef"
+    gzip -f "$d/$stage.estimate"
+  done
+  echo "$name $(date)"
+done

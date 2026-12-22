@@ -1,0 +1,16 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+for n in "$@"; do
+  for mode in fullrc repeat; do
+    target=routeopt
+    if [[ $mode == repeat ]]; then target=guard; fi
+    d=runs/$n/$mode
+    mkdir -p "$d"
+    if ! grep -qs '^SEARCH_MS' "$d/search.log"; then
+      /usr/bin/time -f '%U %S %e' -o "$d/search.time" v2/or env CASE="$n" VIEW="$mode" openroad -no_init -threads 1 -exit v2/guard.tcl >"$d/search.log" 2>&1 || { tail -16 "$d/search.log"; exit 1; }
+    fi
+    cmp "$d/edit.tcl" "runs/$n/$target/edit.tcl"
+    echo "$n $mode matches $target"
+  done
+done

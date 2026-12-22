@@ -1,0 +1,5 @@
+# The experimental reports contain both LF and CRLF, hashed byte for byte.
+cts27/** -text
+*.pdf binary
+*.sh text eol=lf
+cts27/**/*.sh -text

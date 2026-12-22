@@ -1,0 +1,56 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+Clock core
+rise -> rise
+    min     max
+0.00000000 0.00000000 source latency
+0.23045844         network latency _21508_/CK
+        0.25856689 network latency _21950_/CK
+---------------
+0.23045844 0.25856689 latency
+        0.02810846 skew
+
+fall -> fall
+    min     max
+0.00000000 0.00000000 source latency
+0.24222013         network latency _21508_/CK
+        0.27176851 network latency _21950_/CK
+---------------
+0.24222013 0.27176851 latency
+        0.02954836 skew
+
+
+Clock core
+0.25856689 source latency _21950_/CK ^
+-0.23088051 target latency _21544_/CK ^
+0.00000000 CRPR
+--------------
+0.02768638 setup skew
+
+Clock core
+0.25856689 source latency _21950_/CK ^
+-0.23088051 target latency _21544_/CK ^
+0.00000000 CRPR
+--------------
+0.02768638 hold skew
+
+worst slack max 0.18256752
+worst slack min 0.07724074
+tns max 0.00000000
+tns min 0.00000000
+[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.
+Group                     Internal     Switching       Leakage         Total
+                             Power         Power         Power         Power (Watts)
+----------------------------------------------------------------------------
+Sequential           7.2474624e-03 3.6068156e-04 1.7634363e-04 7.7844877e-03  44.3%
+Combinational        2.1714503e-03 2.2330275e-03 3.3471745e-04 4.7391951e-03  27.0%
+Clock                2.3692248e-03 2.6580105e-03 1.5216160e-05 5.0424514e-03  28.7%
+Macro                0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00   0.0%
+Pad                  0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00   0.0%
+----------------------------------------------------------------------------
+Total                1.1788162e-02 5.2517178e-03 5.2627997e-04 1.7566159e-02 100.0%
+                             67.1%         29.9%          3.0%
+DONE

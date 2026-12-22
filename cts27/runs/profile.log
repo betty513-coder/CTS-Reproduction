@@ -1,0 +1,16 @@
+gcd routeopt ok
+gcd placeopt ok
+fifo_v3 routeopt ok
+fifo_v3 placeopt ok
+s38584 routeopt ok
+s38584 placeopt ok
+snitch_serial_divider routeopt ok
+snitch_serial_divider placeopt ok
+dynamic_node_top_wrap routeopt ok
+dynamic_node_top_wrap placeopt ok
+aes_cipher_top routeopt ok
+aes_cipher_top placeopt ok
+salsa20 routeopt ok
+salsa20 placeopt ok
+ibex_core routeopt ok
+ibex_core placeopt ok

@@ -1,0 +1,1 @@
+replace_cell clkbuf_2_3__f_clk CLKBUF_X2

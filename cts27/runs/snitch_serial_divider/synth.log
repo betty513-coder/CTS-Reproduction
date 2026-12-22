@@ -1,0 +1,1275 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.68+post (git sha1 a5af9d690, Release, GNU /usr/local/bin/wrapped-cc/g++ 15.2.0)
+
+-- Running command `read_slang -Iinputs/sv -DCOMMON_CELLS_ASSERTS_OFF --top snitch_serial_divider inputs/sv/cf_math_pkg.sv inputs/sv/lzc.sv inputs/sv/riscv_instr.sv inputs/sv/snitch_serial_divider.sv; synth -flatten -top snitch_serial_divider -noabc; dfflibmap -liberty ../flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib; abc -liberty ../flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib; setundef -zero; hilomap -hicell LOGIC1_X1 Z -locell LOGIC0_X1 Z; splitnets; clean; write_verilog -noattr -noexpr -nohex -nodec inputs/snitch_serial_divider_map.v' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    snitch_serial_divider
+
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `snitch_serial_divider.$915'.
+Removing empty process `snitch_serial_divider.$912'.
+Removing empty process `snitch_serial_divider.$909'.
+Removing empty process `snitch_serial_divider.$906'.
+Removing empty process `snitch_serial_divider.$903'.
+Removing empty process `snitch_serial_divider.$900'.
+Removing empty process `snitch_serial_divider.$897'.
+Removing empty process `snitch_serial_divider.$894'.
+Removing empty process `snitch_serial_divider.$891'.
+Removing empty process `snitch_serial_divider.$888'.
+Removing empty process `snitch_serial_divider.$885'.
+Found and cleaned up 1 empty switch in `\snitch_serial_divider.$839'.
+Removing empty process `snitch_serial_divider.$405'.
+Removing empty process `snitch_serial_divider.$16'.
+Found and cleaned up 1 empty switch in `\snitch_serial_divider.$0'.
+Cleaned up 2 empty switches.
+<suppressed ~74 debug messages>
+
+1.2. Executing TRIBUF pass.
+
+1.3. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 7 switch rules as full_case in process $839 in module snitch_serial_divider.
+Removed a total of 0 dead cases.
+
+1.4. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.5. Executing PROC_INIT pass (extract init attributes).
+
+1.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~14 debug messages>
+
+1.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\snitch_serial_divider.$839'.
+     1/19: $state_d$852
+     2/19: $state_d$849
+     3/19: $state_d$851
+     4/19: $state_d$848
+     5/19: $out_vld_o$850
+     6/19: $res_reg_en$847
+     7/19: $b_reg_en$846
+     8/19: $a_reg_en$845
+     9/19: $state_d$855
+    10/19: $load_en$843
+    11/19: $b_reg_en$842
+    12/19: $a_reg_en$841
+    13/19: $state_d$840
+    14/19: $load_en$859
+    15/19: $res_reg_en$858
+    16/19: $b_reg_en$857
+    17/19: $a_reg_en$856
+    18/19: $out_vld_o$854
+    19/19: $in_rdy_o$853
+Creating decoders for process `\snitch_serial_divider.$0'.
+     1/2: $rem$2
+     2/2: $signed_op$1
+
+1.8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 13 empty switches in `\snitch_serial_divider.$839'.
+Removing empty process `snitch_serial_divider.$839'.
+Found and cleaned up 1 empty switch in `\snitch_serial_divider.$0'.
+Removing empty process `snitch_serial_divider.$0'.
+Cleaned up 14 empty switches.
+
+1.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module snitch_serial_divider.
+<suppressed ~152 debug messages>
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \snitch_serial_divider
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \snitch_serial_divider
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module snitch_serial_divider.
+
+2.3. Executing CHECK pass (checking for obvious problems).
+Checking module snitch_serial_divider...
+Found and reported 0 problems.
+
+2.4. Executing FLATTEN pass (flatten design).
+
+2.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module snitch_serial_divider.
+
+2.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \snitch_serial_divider..
+Removed 17 unused cells and 473 unused wires.
+<suppressed ~444 debug messages>
+
+2.7. Executing CHECK pass (checking for obvious problems).
+Checking module snitch_serial_divider...
+Found and reported 0 problems.
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module snitch_serial_divider.
+<suppressed ~2 debug messages>
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\snitch_serial_divider'.
+Computing hashes of 380 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Computing hashes of 356 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+<suppressed ~72 debug messages>
+Removed a total of 24 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \snitch_serial_divider..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$29.
+    dead port 2/2 on $mux $procmux$40.
+    dead port 2/2 on $mux $procmux$46.
+    dead port 2/2 on $mux $procmux$52.
+    dead port 2/2 on $mux $procmux$58.
+    dead port 2/2 on $mux $procmux$73.
+    dead port 2/2 on $mux $procmux$80.
+    dead port 2/2 on $mux $procmux$87.
+    dead port 2/2 on $mux $procmux$94.
+    dead port 1/2 on $mux $procmux$11.
+    dead port 2/2 on $mux $procmux$4.
+    dead port 2/2 on $mux $procmux$22.
+    dead port 2/2 on $mux $procmux$13.
+    dead port 2/2 on $mux $procmux$31.
+Removed 14 multiplexer ports.
+<suppressed ~211 debug messages>
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \snitch_serial_divider.
+    New ctrl vector for $pmux cell $procmux$134: $auto$opt_reduce.cc:137:opt_pmux$143
+    New ctrl vector for $pmux cell $procmux$139: $auto$opt_reduce.cc:137:opt_pmux$145
+  Optimizing cells in module \snitch_serial_divider.
+Performed a total of 2 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\snitch_serial_divider'.
+Computing hashes of 344 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Computing hashes of 341 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+2.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Changing const-value async load to async reset on $driver$comp_inv_q ($aldff) from module snitch_serial_divider.
+Changing const-value async load to async reset on $driver$rem_sel_q ($aldff) from module snitch_serial_divider.
+Changing const-value async load to async reset on $driver$res_inv_q ($aldff) from module snitch_serial_divider.
+Changing const-value async load to async reset on $driver$op_b_q ($aldff) from module snitch_serial_divider.
+Changing const-value async load to async reset on $driver$res_q ($aldff) from module snitch_serial_divider.
+Changing const-value async load to async reset on $driver$state_q ($aldff) from module snitch_serial_divider.
+Changing const-value async load to async reset on $driver$op_a_q ($aldff) from module snitch_serial_divider.
+Changing const-value async load to async reset on $driver$div_res_zero_q ($aldff) from module snitch_serial_divider.
+Changing const-value async load to async reset on $driver$op_b_zero_q ($aldff) from module snitch_serial_divider.
+Changing const-value async load to async reset on $driver$id_q ($aldff) from module snitch_serial_divider.
+Changing const-value async load to async reset on $driver$cnt_q ($aldff) from module snitch_serial_divider.
+
+2.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \snitch_serial_divider..
+Removed 2 unused cells and 45 unused wires.
+<suppressed ~7 debug messages>
+
+2.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module snitch_serial_divider.
+
+2.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \snitch_serial_divider..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~201 debug messages>
+
+2.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \snitch_serial_divider.
+Performed a total of 0 changes.
+
+2.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\snitch_serial_divider'.
+Computing hashes of 339 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Removed a total of 0 cells.
+
+2.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \snitch_serial_divider..
+
+2.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module snitch_serial_divider.
+
+2.8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.9. Executing FSM pass (extract and optimize FSM).
+
+2.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register snitch_serial_divider.state_q.
+
+2.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state_q' from module `\snitch_serial_divider'.
+  found $adff cell for state register: $driver$state_q
+  root of input selection tree: \state_d
+  found reset state: 2'00 (from async reset)
+  found ctrl input: $procmux$124_CMP
+  found ctrl input: $procmux$106_CMP
+  found ctrl input: $procmux$101_CMP
+  found ctrl input: \out_rdy_i
+  found ctrl input: \div_res_zero_q
+  found ctrl input: \cnt_zero
+  found state code: 2'10
+  found ctrl input: \in_vld_i
+  found state code: 2'01
+  found ctrl output: $procmux$106_CMP
+  found ctrl output: $procmux$124_CMP
+  found ctrl output: $procmux$101_CMP
+  ctrl inputs: { \div_res_zero_q \cnt_zero \out_rdy_i \in_vld_i }
+  ctrl outputs: { $procmux$124_CMP $procmux$106_CMP $procmux$101_CMP \state_d }
+  transition:       2'00 4'---0 ->       2'00 5'00100
+  transition:       2'00 4'---1 ->       2'01 5'00101
+  transition:       2'10 4'--0- ->       2'10 5'10010
+  transition:       2'10 4'--1- ->       2'00 5'10000
+  transition:       2'01 4'00-- ->       2'01 5'01001
+  transition:       2'01 4'01-- ->       2'10 5'01010
+  transition:       2'01 4'1-0- ->       2'10 5'01010
+  transition:       2'01 4'1-1- ->       2'00 5'01000
+
+2.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state_q$146' from module `\snitch_serial_divider'.
+
+2.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \snitch_serial_divider..
+Removed 10 unused cells and 10 unused wires.
+<suppressed ~11 debug messages>
+
+2.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state_q$146' from module `\snitch_serial_divider'.
+  Removing unused output signal \state_d [0].
+  Removing unused output signal \state_d [1].
+
+2.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state_q$146' from module `\snitch_serial_divider' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> --1
+  10 -> -1-
+  01 -> 1--
+
+2.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state_q$146' from module `snitch_serial_divider':
+-------------------------------------
+
+  Information on FSM $fsm$\state_q$146 (\state_q):
+
+  Number of input signals:    4
+  Number of output signals:   3
+  Number of state bits:       3
+
+  Input signals:
+    0: \in_vld_i
+    1: \out_rdy_i
+    2: \cnt_zero
+    3: \div_res_zero_q
+
+  Output signals:
+    0: $procmux$101_CMP
+    1: $procmux$106_CMP
+    2: $procmux$124_CMP
+
+  State encoding:
+    0:      3'--1  <RESET STATE>
+    1:      3'-1-
+    2:      3'1--
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 4'---0   ->     0 3'001
+      1:     0 4'---1   ->     2 3'001
+      2:     1 4'--1-   ->     0 3'100
+      3:     1 4'--0-   ->     1 3'100
+      4:     2 4'1-1-   ->     0 3'010
+      5:     2 4'1-0-   ->     1 3'010
+      6:     2 4'01--   ->     1 3'010
+      7:     2 4'00--   ->     2 3'010
+
+-------------------------------------
+
+2.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state_q$146' from module `\snitch_serial_divider'.
+
+2.10. Executing OPT pass (performing simple optimizations).
+
+2.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module snitch_serial_divider.
+<suppressed ~5 debug messages>
+
+2.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\snitch_serial_divider'.
+Computing hashes of 347 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Removed a total of 0 cells.
+
+2.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \snitch_serial_divider..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~194 debug messages>
+
+2.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \snitch_serial_divider.
+Performed a total of 0 changes.
+
+2.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\snitch_serial_divider'.
+Computing hashes of 347 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Removed a total of 0 cells.
+
+2.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $driver$cnt_q ($adff) from module snitch_serial_divider (D = \cnt_d, Q = \cnt_q).
+Adding EN signal on $driver$comp_inv_q ($adff) from module snitch_serial_divider (D = $12y, Q = \comp_inv_q).
+Adding EN signal on $driver$rem_sel_q ($adff) from module snitch_serial_divider (D = \rem, Q = \rem_sel_q).
+Adding EN signal on $driver$res_inv_q ($adff) from module snitch_serial_divider (D = $872y, Q = \res_inv_q).
+Adding EN signal on $driver$op_b_q ($adff) from module snitch_serial_divider (D = \b_mux, Q = \op_b_q).
+Adding EN signal on $driver$res_q ($adff) from module snitch_serial_divider (D = \res_d, Q = \res_q).
+Adding EN signal on $driver$op_a_q ($adff) from module snitch_serial_divider (D = \add_out, Q = \op_a_q).
+Adding EN signal on $driver$div_res_zero_q ($adff) from module snitch_serial_divider (D = $801y, Q = \div_res_zero_q).
+Adding EN signal on $driver$op_b_zero_q ($adff) from module snitch_serial_divider (D = \op_b_zero, Q = \op_b_zero_q).
+Adding EN signal on $driver$id_q ($adff) from module snitch_serial_divider (D = \id_i, Q = \id_q).
+
+2.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \snitch_serial_divider..
+Removed 8 unused cells and 16 unused wires.
+<suppressed ~18 debug messages>
+
+2.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module snitch_serial_divider.
+<suppressed ~1 debug messages>
+
+2.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \snitch_serial_divider..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~180 debug messages>
+
+2.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \snitch_serial_divider.
+Performed a total of 0 changes.
+
+2.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\snitch_serial_divider'.
+Computing hashes of 341 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Removed a total of 0 cells.
+
+2.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \snitch_serial_divider..
+
+2.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module snitch_serial_divider.
+
+2.10.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell snitch_serial_divider.$auto$opt_dff.cc:320:make_patterns_logic$192 ($ne).
+Removed top 1 bits (of 2) from port B of cell snitch_serial_divider.$auto$fsm_map.cc:77:implement_pattern_cache$177 ($eq).
+Removed top 1 bits (of 65) from mux cell snitch_serial_divider.$10 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$240 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$245 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$250 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$255 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$260 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$265 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$270 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$275 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$280 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$285 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$290 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$295 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$300 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$305 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$310 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$315 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$320 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$325 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$330 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$335 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$340 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$345 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$350 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$355 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$360 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$365 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$370 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$375 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$380 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$385 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$390 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$395 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$629 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$634 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$639 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$644 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$649 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$654 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$659 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$664 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$669 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$674 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$679 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$684 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$689 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$694 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$699 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$704 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$709 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$714 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$719 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$724 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$729 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$734 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$739 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$744 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$749 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$754 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$759 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$764 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$769 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$774 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$779 ($mux).
+Removed top 5 bits (of 6) from mux cell snitch_serial_divider.$784 ($mux).
+Removed top 25 bits (of 32) from mux cell snitch_serial_divider.$794 ($mux).
+Removed top 26 bits (of 32) from port A of cell snitch_serial_divider.$796 ($sub).
+Removed top 25 bits (of 32) from port B of cell snitch_serial_divider.$796 ($sub).
+Removed top 24 bits (of 32) from port Y of cell snitch_serial_divider.$796 ($sub).
+Removed top 24 bits (of 32) from mux cell snitch_serial_divider.$797 ($mux).
+Removed top 24 bits (of 32) from port A of cell snitch_serial_divider.$801 ($lt).
+Removed top 31 bits (of 32) from port B of cell snitch_serial_divider.$801 ($lt).
+Removed top 25 bits (of 32) from port A of cell snitch_serial_divider.$835 ($sub).
+Removed top 31 bits (of 32) from port B of cell snitch_serial_divider.$835 ($sub).
+Removed top 24 bits (of 32) from port Y of cell snitch_serial_divider.$835 ($sub).
+Removed top 25 bits (of 32) from mux cell snitch_serial_divider.$837 ($mux).
+Removed top 6 bits (of 17) from port B of cell snitch_serial_divider.$procmux$135_CMP0 ($eq).
+Removed top 6 bits (of 17) from port B of cell snitch_serial_divider.$procmux$136_CMP0 ($eq).
+Removed top 6 bits (of 17) from port B of cell snitch_serial_divider.$procmux$141_CMP0 ($eq).
+Removed top 1 bits (of 64) from port Y of cell snitch_serial_divider.$9 ($not).
+Removed top 1 bits (of 64) from port A of cell snitch_serial_divider.$9 ($not).
+Removed top 25 bits (of 32) from mux cell snitch_serial_divider.$836 ($mux).
+Removed top 1 bits (of 8) from port Y of cell snitch_serial_divider.$835 ($sub).
+Removed top 1 bits (of 64) from wire snitch_serial_divider.$9y.
+Removed top 25 bits (of 32) from wire snitch_serial_divider.$835y.
+Removed top 25 bits (of 32) from wire snitch_serial_divider.$836y.
+
+2.12. Executing PEEPOPT pass (run peephole optimizers).
+
+2.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \snitch_serial_divider..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+2.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module snitch_serial_divider:
+  creating $macc model for $835 ($sub).
+  creating $macc model for $796 ($sub).
+  creating $macc model for $815 ($neg).
+  creating $macc model for $829 ($sub).
+  creating $macc model for $828 ($add).
+  creating $alu model for $macc $828.
+  creating $alu model for $macc $829.
+  creating $alu model for $macc $815.
+  creating $alu model for $macc $796.
+  creating $alu model for $macc $835.
+  creating $alu model for $801 ($lt): new $alu
+  creating $alu model for $819 ($gt): new $alu
+  creating $alu model for $818 ($eq): merged with $819.
+  creating $alu cell for $819, $818: $auto$alumacc.cc:548:replace_alu$209
+  creating $alu cell for $801: $auto$alumacc.cc:548:replace_alu$220
+  creating $alu cell for $835: $auto$alumacc.cc:548:replace_alu$227
+  creating $alu cell for $796: $auto$alumacc.cc:548:replace_alu$230
+  creating $alu cell for $815: $auto$alumacc.cc:548:replace_alu$233
+  creating $alu cell for $829: $auto$alumacc.cc:548:replace_alu$236
+  creating $alu cell for $828: $auto$alumacc.cc:548:replace_alu$239
+  created 7 $alu and 0 $macc cells.
+
+2.15. Executing SHARE pass (SAT-based resource sharing).
+
+2.16. Executing OPT pass (performing simple optimizations).
+
+2.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module snitch_serial_divider.
+<suppressed ~3 debug messages>
+
+2.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\snitch_serial_divider'.
+Computing hashes of 345 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Removed a total of 0 cells.
+
+2.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \snitch_serial_divider..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~180 debug messages>
+
+2.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \snitch_serial_divider.
+Performed a total of 0 changes.
+
+2.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\snitch_serial_divider'.
+Computing hashes of 345 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Removed a total of 0 cells.
+
+2.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \snitch_serial_divider..
+Removed 1 unused cells and 9 unused wires.
+<suppressed ~3 debug messages>
+
+2.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module snitch_serial_divider.
+
+2.16.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.16.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \snitch_serial_divider..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~180 debug messages>
+
+2.16.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \snitch_serial_divider.
+Performed a total of 0 changes.
+
+2.16.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\snitch_serial_divider'.
+Computing hashes of 343 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Removed a total of 0 cells.
+
+2.16.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.16.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \snitch_serial_divider..
+
+2.16.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module snitch_serial_divider.
+
+2.16.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.17. Executing MEMORY pass.
+
+2.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \snitch_serial_divider..
+
+2.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \snitch_serial_divider..
+
+2.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \snitch_serial_divider..
+
+2.19. Executing OPT pass (performing simple optimizations).
+
+2.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module snitch_serial_divider.
+<suppressed ~74 debug messages>
+
+2.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\snitch_serial_divider'.
+Computing hashes of 336 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Computing hashes of 335 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \snitch_serial_divider..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+2.19.5. Finished fast OPT passes.
+
+2.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.21. Executing OPT pass (performing simple optimizations).
+
+2.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module snitch_serial_divider.
+
+2.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\snitch_serial_divider'.
+Computing hashes of 335 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Removed a total of 0 cells.
+
+2.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \snitch_serial_divider..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~94 debug messages>
+
+2.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \snitch_serial_divider.
+    Consolidated identical input bits for $mux cell $569:
+      Old ports: A={ 5'01001 \i_lzc_b.gen_lzc.index_nodes [240] }, B={ 5'01000 \i_lzc_b.gen_lzc.index_nodes [234] }, Y=\i_lzc_b.gen_lzc.index_nodes [119:114]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [240] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [234] }, Y=\i_lzc_b.gen_lzc.index_nodes [115:114]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [119:116] = 4'0100
+    Consolidated identical input bits for $mux cell $564:
+      Old ports: A={ 5'00111 \i_lzc_b.gen_lzc.index_nodes [228] }, B={ 5'00110 \i_lzc_b.gen_lzc.index_nodes [222] }, Y=\i_lzc_b.gen_lzc.index_nodes [113:108]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [228] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [222] }, Y=\i_lzc_b.gen_lzc.index_nodes [109:108]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [113:110] = 4'0011
+    Consolidated identical input bits for $mux cell $559:
+      Old ports: A={ 5'00101 \i_lzc_b.gen_lzc.index_nodes [216] }, B={ 5'00100 \i_lzc_b.gen_lzc.index_nodes [210] }, Y=\i_lzc_b.gen_lzc.index_nodes [107:102]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [216] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [210] }, Y=\i_lzc_b.gen_lzc.index_nodes [103:102]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [107:104] = 4'0010
+    Consolidated identical input bits for $mux cell $554:
+      Old ports: A={ 5'00011 \i_lzc_b.gen_lzc.index_nodes [204] }, B={ 5'00010 \i_lzc_b.gen_lzc.index_nodes [198] }, Y=\i_lzc_b.gen_lzc.index_nodes [101:96]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [204] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [198] }, Y=\i_lzc_b.gen_lzc.index_nodes [97:96]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [101:98] = 4'0001
+    Consolidated identical input bits for $mux cell $549:
+      Old ports: A={ 5'00001 \i_lzc_b.gen_lzc.index_nodes [192] }, B={ 5'00000 \i_lzc_b.gen_lzc.index_nodes [186] }, Y=\i_lzc_b.gen_lzc.index_nodes [95:90]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [192] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [186] }, Y=\i_lzc_b.gen_lzc.index_nodes [91:90]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [95:92] = 4'0000
+    Consolidated identical input bits for $mux cell $235:
+      Old ports: A={ 5'11111 \i_lzc_a.gen_lzc.index_nodes [372] }, B={ 5'11110 \i_lzc_a.gen_lzc.index_nodes [366] }, Y=\i_lzc_a.gen_lzc.index_nodes [185:180]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [372] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [366] }, Y=\i_lzc_a.gen_lzc.index_nodes [181:180]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [185:182] = 4'1111
+    Consolidated identical input bits for $mux cell $230:
+      Old ports: A={ 5'11101 \i_lzc_a.gen_lzc.index_nodes [360] }, B={ 5'11100 \i_lzc_a.gen_lzc.index_nodes [354] }, Y=\i_lzc_a.gen_lzc.index_nodes [179:174]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [360] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [354] }, Y=\i_lzc_a.gen_lzc.index_nodes [175:174]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [179:176] = 4'1110
+    Consolidated identical input bits for $mux cell $225:
+      Old ports: A={ 5'11011 \i_lzc_a.gen_lzc.index_nodes [348] }, B={ 5'11010 \i_lzc_a.gen_lzc.index_nodes [342] }, Y=\i_lzc_a.gen_lzc.index_nodes [173:168]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [348] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [342] }, Y=\i_lzc_a.gen_lzc.index_nodes [169:168]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [173:170] = 4'1101
+    Consolidated identical input bits for $mux cell $579:
+      Old ports: A={ 5'01101 \i_lzc_b.gen_lzc.index_nodes [264] }, B={ 5'01100 \i_lzc_b.gen_lzc.index_nodes [258] }, Y=\i_lzc_b.gen_lzc.index_nodes [131:126]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [264] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [258] }, Y=\i_lzc_b.gen_lzc.index_nodes [127:126]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [131:128] = 4'0110
+    Consolidated identical input bits for $mux cell $220:
+      Old ports: A={ 5'11001 \i_lzc_a.gen_lzc.index_nodes [336] }, B={ 5'11000 \i_lzc_a.gen_lzc.index_nodes [330] }, Y=\i_lzc_a.gen_lzc.index_nodes [167:162]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [336] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [330] }, Y=\i_lzc_a.gen_lzc.index_nodes [163:162]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [167:164] = 4'1100
+    Consolidated identical input bits for $mux cell $215:
+      Old ports: A={ 5'10111 \i_lzc_a.gen_lzc.index_nodes [324] }, B={ 5'10110 \i_lzc_a.gen_lzc.index_nodes [318] }, Y=\i_lzc_a.gen_lzc.index_nodes [161:156]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [324] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [318] }, Y=\i_lzc_a.gen_lzc.index_nodes [157:156]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [161:158] = 4'1011
+    Consolidated identical input bits for $mux cell $210:
+      Old ports: A={ 5'10101 \i_lzc_a.gen_lzc.index_nodes [312] }, B={ 5'10100 \i_lzc_a.gen_lzc.index_nodes [306] }, Y=\i_lzc_a.gen_lzc.index_nodes [155:150]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [312] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [306] }, Y=\i_lzc_a.gen_lzc.index_nodes [151:150]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [155:152] = 4'1010
+    Consolidated identical input bits for $mux cell $205:
+      Old ports: A={ 5'10011 \i_lzc_a.gen_lzc.index_nodes [300] }, B={ 5'10010 \i_lzc_a.gen_lzc.index_nodes [294] }, Y=\i_lzc_a.gen_lzc.index_nodes [149:144]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [300] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [294] }, Y=\i_lzc_a.gen_lzc.index_nodes [145:144]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [149:146] = 4'1001
+    Consolidated identical input bits for $mux cell $200:
+      Old ports: A={ 5'10001 \i_lzc_a.gen_lzc.index_nodes [288] }, B={ 5'10000 \i_lzc_a.gen_lzc.index_nodes [282] }, Y=\i_lzc_a.gen_lzc.index_nodes [143:138]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [288] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [282] }, Y=\i_lzc_a.gen_lzc.index_nodes [139:138]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [143:140] = 4'1000
+    Consolidated identical input bits for $mux cell $574:
+      Old ports: A={ 5'01011 \i_lzc_b.gen_lzc.index_nodes [252] }, B={ 5'01010 \i_lzc_b.gen_lzc.index_nodes [246] }, Y=\i_lzc_b.gen_lzc.index_nodes [125:120]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [252] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [246] }, Y=\i_lzc_b.gen_lzc.index_nodes [121:120]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [125:122] = 4'0101
+    Consolidated identical input bits for $mux cell $195:
+      Old ports: A={ 5'01111 \i_lzc_a.gen_lzc.index_nodes [276] }, B={ 5'01110 \i_lzc_a.gen_lzc.index_nodes [270] }, Y=\i_lzc_a.gen_lzc.index_nodes [137:132]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [276] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [270] }, Y=\i_lzc_a.gen_lzc.index_nodes [133:132]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [137:134] = 4'0111
+    Consolidated identical input bits for $mux cell $190:
+      Old ports: A={ 5'01101 \i_lzc_a.gen_lzc.index_nodes [264] }, B={ 5'01100 \i_lzc_a.gen_lzc.index_nodes [258] }, Y=\i_lzc_a.gen_lzc.index_nodes [131:126]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [264] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [258] }, Y=\i_lzc_a.gen_lzc.index_nodes [127:126]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [131:128] = 4'0110
+    Consolidated identical input bits for $mux cell $185:
+      Old ports: A={ 5'01011 \i_lzc_a.gen_lzc.index_nodes [252] }, B={ 5'01010 \i_lzc_a.gen_lzc.index_nodes [246] }, Y=\i_lzc_a.gen_lzc.index_nodes [125:120]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [252] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [246] }, Y=\i_lzc_a.gen_lzc.index_nodes [121:120]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [125:122] = 4'0101
+    Consolidated identical input bits for $mux cell $589:
+      Old ports: A={ 5'10001 \i_lzc_b.gen_lzc.index_nodes [288] }, B={ 5'10000 \i_lzc_b.gen_lzc.index_nodes [282] }, Y=\i_lzc_b.gen_lzc.index_nodes [143:138]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [288] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [282] }, Y=\i_lzc_b.gen_lzc.index_nodes [139:138]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [143:140] = 4'1000
+    Consolidated identical input bits for $mux cell $180:
+      Old ports: A={ 5'01001 \i_lzc_a.gen_lzc.index_nodes [240] }, B={ 5'01000 \i_lzc_a.gen_lzc.index_nodes [234] }, Y=\i_lzc_a.gen_lzc.index_nodes [119:114]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [240] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [234] }, Y=\i_lzc_a.gen_lzc.index_nodes [115:114]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [119:116] = 4'0100
+    Consolidated identical input bits for $mux cell $175:
+      Old ports: A={ 5'00111 \i_lzc_a.gen_lzc.index_nodes [228] }, B={ 5'00110 \i_lzc_a.gen_lzc.index_nodes [222] }, Y=\i_lzc_a.gen_lzc.index_nodes [113:108]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [228] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [222] }, Y=\i_lzc_a.gen_lzc.index_nodes [109:108]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [113:110] = 4'0011
+    Consolidated identical input bits for $mux cell $170:
+      Old ports: A={ 5'00101 \i_lzc_a.gen_lzc.index_nodes [216] }, B={ 5'00100 \i_lzc_a.gen_lzc.index_nodes [210] }, Y=\i_lzc_a.gen_lzc.index_nodes [107:102]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [216] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [210] }, Y=\i_lzc_a.gen_lzc.index_nodes [103:102]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [107:104] = 4'0010
+    Consolidated identical input bits for $mux cell $165:
+      Old ports: A={ 5'00011 \i_lzc_a.gen_lzc.index_nodes [204] }, B={ 5'00010 \i_lzc_a.gen_lzc.index_nodes [198] }, Y=\i_lzc_a.gen_lzc.index_nodes [101:96]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [204] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [198] }, Y=\i_lzc_a.gen_lzc.index_nodes [97:96]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [101:98] = 4'0001
+    Consolidated identical input bits for $mux cell $160:
+      Old ports: A={ 5'00001 \i_lzc_a.gen_lzc.index_nodes [192] }, B={ 5'00000 \i_lzc_a.gen_lzc.index_nodes [186] }, Y=\i_lzc_a.gen_lzc.index_nodes [95:90]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [192] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [186] }, Y=\i_lzc_a.gen_lzc.index_nodes [91:90]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [95:92] = 4'0000
+    Consolidated identical input bits for $mux cell $594:
+      Old ports: A={ 5'10011 \i_lzc_b.gen_lzc.index_nodes [300] }, B={ 5'10010 \i_lzc_b.gen_lzc.index_nodes [294] }, Y=\i_lzc_b.gen_lzc.index_nodes [149:144]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [300] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [294] }, Y=\i_lzc_b.gen_lzc.index_nodes [145:144]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [149:146] = 4'1001
+    Consolidated identical input bits for $mux cell $599:
+      Old ports: A={ 5'10101 \i_lzc_b.gen_lzc.index_nodes [312] }, B={ 5'10100 \i_lzc_b.gen_lzc.index_nodes [306] }, Y=\i_lzc_b.gen_lzc.index_nodes [155:150]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [312] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [306] }, Y=\i_lzc_b.gen_lzc.index_nodes [151:150]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [155:152] = 4'1010
+    Consolidated identical input bits for $mux cell $624:
+      Old ports: A={ 5'11111 \i_lzc_b.gen_lzc.index_nodes [372] }, B={ 5'11110 \i_lzc_b.gen_lzc.index_nodes [366] }, Y=\i_lzc_b.gen_lzc.index_nodes [185:180]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [372] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [366] }, Y=\i_lzc_b.gen_lzc.index_nodes [181:180]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [185:182] = 4'1111
+    Consolidated identical input bits for $mux cell $619:
+      Old ports: A={ 5'11101 \i_lzc_b.gen_lzc.index_nodes [360] }, B={ 5'11100 \i_lzc_b.gen_lzc.index_nodes [354] }, Y=\i_lzc_b.gen_lzc.index_nodes [179:174]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [360] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [354] }, Y=\i_lzc_b.gen_lzc.index_nodes [175:174]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [179:176] = 4'1110
+    Consolidated identical input bits for $mux cell $614:
+      Old ports: A={ 5'11011 \i_lzc_b.gen_lzc.index_nodes [348] }, B={ 5'11010 \i_lzc_b.gen_lzc.index_nodes [342] }, Y=\i_lzc_b.gen_lzc.index_nodes [173:168]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [348] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [342] }, Y=\i_lzc_b.gen_lzc.index_nodes [169:168]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [173:170] = 4'1101
+    Consolidated identical input bits for $mux cell $609:
+      Old ports: A={ 5'11001 \i_lzc_b.gen_lzc.index_nodes [336] }, B={ 5'11000 \i_lzc_b.gen_lzc.index_nodes [330] }, Y=\i_lzc_b.gen_lzc.index_nodes [167:162]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [336] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [330] }, Y=\i_lzc_b.gen_lzc.index_nodes [163:162]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [167:164] = 4'1100
+    Consolidated identical input bits for $mux cell $584:
+      Old ports: A={ 5'01111 \i_lzc_b.gen_lzc.index_nodes [276] }, B={ 5'01110 \i_lzc_b.gen_lzc.index_nodes [270] }, Y=\i_lzc_b.gen_lzc.index_nodes [137:132]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [276] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [270] }, Y=\i_lzc_b.gen_lzc.index_nodes [133:132]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [137:134] = 4'0111
+    Consolidated identical input bits for $mux cell $604:
+      Old ports: A={ 5'10111 \i_lzc_b.gen_lzc.index_nodes [324] }, B={ 5'10110 \i_lzc_b.gen_lzc.index_nodes [318] }, Y=\i_lzc_b.gen_lzc.index_nodes [161:156]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [324] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [318] }, Y=\i_lzc_b.gen_lzc.index_nodes [157:156]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [161:158] = 4'1011
+  Optimizing cells in module \snitch_serial_divider.
+    Consolidated identical input bits for $mux cell $544:
+      Old ports: A=\i_lzc_b.gen_lzc.index_nodes [185:180], B=\i_lzc_b.gen_lzc.index_nodes [179:174], Y=\i_lzc_b.gen_lzc.index_nodes [89:84]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [181:180] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [175:174] }, Y=\i_lzc_b.gen_lzc.index_nodes [86:84]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [89:87] = 3'111
+    Consolidated identical input bits for $mux cell $539:
+      Old ports: A=\i_lzc_b.gen_lzc.index_nodes [173:168], B=\i_lzc_b.gen_lzc.index_nodes [167:162], Y=\i_lzc_b.gen_lzc.index_nodes [83:78]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [169:168] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [163:162] }, Y=\i_lzc_b.gen_lzc.index_nodes [80:78]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [83:81] = 3'110
+    Consolidated identical input bits for $mux cell $534:
+      Old ports: A=\i_lzc_b.gen_lzc.index_nodes [161:156], B=\i_lzc_b.gen_lzc.index_nodes [155:150], Y=\i_lzc_b.gen_lzc.index_nodes [77:72]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [157:156] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [151:150] }, Y=\i_lzc_b.gen_lzc.index_nodes [74:72]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [77:75] = 3'101
+    Consolidated identical input bits for $mux cell $529:
+      Old ports: A=\i_lzc_b.gen_lzc.index_nodes [149:144], B=\i_lzc_b.gen_lzc.index_nodes [143:138], Y=\i_lzc_b.gen_lzc.index_nodes [71:66]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [145:144] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [139:138] }, Y=\i_lzc_b.gen_lzc.index_nodes [68:66]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [71:69] = 3'100
+    Consolidated identical input bits for $mux cell $524:
+      Old ports: A=\i_lzc_b.gen_lzc.index_nodes [137:132], B=\i_lzc_b.gen_lzc.index_nodes [131:126], Y=\i_lzc_b.gen_lzc.index_nodes [65:60]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [133:132] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [127:126] }, Y=\i_lzc_b.gen_lzc.index_nodes [62:60]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [65:63] = 3'011
+    Consolidated identical input bits for $mux cell $519:
+      Old ports: A=\i_lzc_b.gen_lzc.index_nodes [125:120], B=\i_lzc_b.gen_lzc.index_nodes [119:114], Y=\i_lzc_b.gen_lzc.index_nodes [59:54]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [121:120] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [115:114] }, Y=\i_lzc_b.gen_lzc.index_nodes [56:54]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [59:57] = 3'010
+    Consolidated identical input bits for $mux cell $514:
+      Old ports: A=\i_lzc_b.gen_lzc.index_nodes [113:108], B=\i_lzc_b.gen_lzc.index_nodes [107:102], Y=\i_lzc_b.gen_lzc.index_nodes [53:48]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [109:108] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [103:102] }, Y=\i_lzc_b.gen_lzc.index_nodes [50:48]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [53:51] = 3'001
+    Consolidated identical input bits for $mux cell $509:
+      Old ports: A=\i_lzc_b.gen_lzc.index_nodes [101:96], B=\i_lzc_b.gen_lzc.index_nodes [95:90], Y=\i_lzc_b.gen_lzc.index_nodes [47:42]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [97:96] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [91:90] }, Y=\i_lzc_b.gen_lzc.index_nodes [44:42]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [47:45] = 3'000
+    Consolidated identical input bits for $mux cell $155:
+      Old ports: A=\i_lzc_a.gen_lzc.index_nodes [185:180], B=\i_lzc_a.gen_lzc.index_nodes [179:174], Y=\i_lzc_a.gen_lzc.index_nodes [89:84]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [181:180] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [175:174] }, Y=\i_lzc_a.gen_lzc.index_nodes [86:84]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [89:87] = 3'111
+    Consolidated identical input bits for $mux cell $150:
+      Old ports: A=\i_lzc_a.gen_lzc.index_nodes [173:168], B=\i_lzc_a.gen_lzc.index_nodes [167:162], Y=\i_lzc_a.gen_lzc.index_nodes [83:78]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [169:168] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [163:162] }, Y=\i_lzc_a.gen_lzc.index_nodes [80:78]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [83:81] = 3'110
+    Consolidated identical input bits for $mux cell $145:
+      Old ports: A=\i_lzc_a.gen_lzc.index_nodes [161:156], B=\i_lzc_a.gen_lzc.index_nodes [155:150], Y=\i_lzc_a.gen_lzc.index_nodes [77:72]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [157:156] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [151:150] }, Y=\i_lzc_a.gen_lzc.index_nodes [74:72]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [77:75] = 3'101
+    Consolidated identical input bits for $mux cell $140:
+      Old ports: A=\i_lzc_a.gen_lzc.index_nodes [149:144], B=\i_lzc_a.gen_lzc.index_nodes [143:138], Y=\i_lzc_a.gen_lzc.index_nodes [71:66]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [145:144] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [139:138] }, Y=\i_lzc_a.gen_lzc.index_nodes [68:66]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [71:69] = 3'100
+    Consolidated identical input bits for $mux cell $135:
+      Old ports: A=\i_lzc_a.gen_lzc.index_nodes [137:132], B=\i_lzc_a.gen_lzc.index_nodes [131:126], Y=\i_lzc_a.gen_lzc.index_nodes [65:60]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [133:132] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [127:126] }, Y=\i_lzc_a.gen_lzc.index_nodes [62:60]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [65:63] = 3'011
+    Consolidated identical input bits for $mux cell $130:
+      Old ports: A=\i_lzc_a.gen_lzc.index_nodes [125:120], B=\i_lzc_a.gen_lzc.index_nodes [119:114], Y=\i_lzc_a.gen_lzc.index_nodes [59:54]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [121:120] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [115:114] }, Y=\i_lzc_a.gen_lzc.index_nodes [56:54]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [59:57] = 3'010
+    Consolidated identical input bits for $mux cell $125:
+      Old ports: A=\i_lzc_a.gen_lzc.index_nodes [113:108], B=\i_lzc_a.gen_lzc.index_nodes [107:102], Y=\i_lzc_a.gen_lzc.index_nodes [53:48]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [109:108] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [103:102] }, Y=\i_lzc_a.gen_lzc.index_nodes [50:48]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [53:51] = 3'001
+    Consolidated identical input bits for $mux cell $120:
+      Old ports: A=\i_lzc_a.gen_lzc.index_nodes [101:96], B=\i_lzc_a.gen_lzc.index_nodes [95:90], Y=\i_lzc_a.gen_lzc.index_nodes [47:42]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [97:96] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [91:90] }, Y=\i_lzc_a.gen_lzc.index_nodes [44:42]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [47:45] = 3'000
+  Optimizing cells in module \snitch_serial_divider.
+    Consolidated identical input bits for $mux cell $504:
+      Old ports: A=\i_lzc_b.gen_lzc.index_nodes [89:84], B=\i_lzc_b.gen_lzc.index_nodes [83:78], Y=\i_lzc_b.gen_lzc.index_nodes [41:36]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [86:84] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [80:78] }, Y=\i_lzc_b.gen_lzc.index_nodes [39:36]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [41:40] = 2'11
+    Consolidated identical input bits for $mux cell $499:
+      Old ports: A=\i_lzc_b.gen_lzc.index_nodes [77:72], B=\i_lzc_b.gen_lzc.index_nodes [71:66], Y=\i_lzc_b.gen_lzc.index_nodes [35:30]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [74:72] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [68:66] }, Y=\i_lzc_b.gen_lzc.index_nodes [33:30]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [35:34] = 2'10
+    Consolidated identical input bits for $mux cell $494:
+      Old ports: A=\i_lzc_b.gen_lzc.index_nodes [65:60], B=\i_lzc_b.gen_lzc.index_nodes [59:54], Y=\i_lzc_b.gen_lzc.index_nodes [29:24]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [62:60] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [56:54] }, Y=\i_lzc_b.gen_lzc.index_nodes [27:24]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [29:28] = 2'01
+    Consolidated identical input bits for $mux cell $489:
+      Old ports: A=\i_lzc_b.gen_lzc.index_nodes [53:48], B=\i_lzc_b.gen_lzc.index_nodes [47:42], Y=\i_lzc_b.gen_lzc.index_nodes [23:18]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [50:48] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [44:42] }, Y=\i_lzc_b.gen_lzc.index_nodes [21:18]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [23:22] = 2'00
+    Consolidated identical input bits for $mux cell $115:
+      Old ports: A=\i_lzc_a.gen_lzc.index_nodes [89:84], B=\i_lzc_a.gen_lzc.index_nodes [83:78], Y=\i_lzc_a.gen_lzc.index_nodes [41:36]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [86:84] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [80:78] }, Y=\i_lzc_a.gen_lzc.index_nodes [39:36]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [41:40] = 2'11
+    Consolidated identical input bits for $mux cell $110:
+      Old ports: A=\i_lzc_a.gen_lzc.index_nodes [77:72], B=\i_lzc_a.gen_lzc.index_nodes [71:66], Y=\i_lzc_a.gen_lzc.index_nodes [35:30]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [74:72] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [68:66] }, Y=\i_lzc_a.gen_lzc.index_nodes [33:30]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [35:34] = 2'10
+    Consolidated identical input bits for $mux cell $105:
+      Old ports: A=\i_lzc_a.gen_lzc.index_nodes [65:60], B=\i_lzc_a.gen_lzc.index_nodes [59:54], Y=\i_lzc_a.gen_lzc.index_nodes [29:24]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [62:60] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [56:54] }, Y=\i_lzc_a.gen_lzc.index_nodes [27:24]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [29:28] = 2'01
+    Consolidated identical input bits for $mux cell $100:
+      Old ports: A=\i_lzc_a.gen_lzc.index_nodes [53:48], B=\i_lzc_a.gen_lzc.index_nodes [47:42], Y=\i_lzc_a.gen_lzc.index_nodes [23:18]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [50:48] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [44:42] }, Y=\i_lzc_a.gen_lzc.index_nodes [21:18]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [23:22] = 2'00
+  Optimizing cells in module \snitch_serial_divider.
+    Consolidated identical input bits for $mux cell $484:
+      Old ports: A=\i_lzc_b.gen_lzc.index_nodes [41:36], B=\i_lzc_b.gen_lzc.index_nodes [35:30], Y=\i_lzc_b.gen_lzc.index_nodes [17:12]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [39:36] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [33:30] }, Y=\i_lzc_b.gen_lzc.index_nodes [16:12]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [17] = 1'1
+    Consolidated identical input bits for $mux cell $479:
+      Old ports: A=\i_lzc_b.gen_lzc.index_nodes [29:24], B=\i_lzc_b.gen_lzc.index_nodes [23:18], Y=\i_lzc_b.gen_lzc.index_nodes [11:6]
+      New ports: A={ 1'1 \i_lzc_b.gen_lzc.index_nodes [27:24] }, B={ 1'0 \i_lzc_b.gen_lzc.index_nodes [21:18] }, Y=\i_lzc_b.gen_lzc.index_nodes [10:6]
+      New connections: \i_lzc_b.gen_lzc.index_nodes [11] = 1'0
+    Consolidated identical input bits for $mux cell $95:
+      Old ports: A=\i_lzc_a.gen_lzc.index_nodes [41:36], B=\i_lzc_a.gen_lzc.index_nodes [35:30], Y=\i_lzc_a.gen_lzc.index_nodes [17:12]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [39:36] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [33:30] }, Y=\i_lzc_a.gen_lzc.index_nodes [16:12]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [17] = 1'1
+    Consolidated identical input bits for $mux cell $90:
+      Old ports: A=\i_lzc_a.gen_lzc.index_nodes [29:24], B=\i_lzc_a.gen_lzc.index_nodes [23:18], Y=\i_lzc_a.gen_lzc.index_nodes [11:6]
+      New ports: A={ 1'1 \i_lzc_a.gen_lzc.index_nodes [27:24] }, B={ 1'0 \i_lzc_a.gen_lzc.index_nodes [21:18] }, Y=\i_lzc_a.gen_lzc.index_nodes [10:6]
+      New connections: \i_lzc_a.gen_lzc.index_nodes [11] = 1'0
+  Optimizing cells in module \snitch_serial_divider.
+Performed a total of 60 changes.
+
+2.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\snitch_serial_divider'.
+Computing hashes of 335 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Removed a total of 0 cells.
+
+2.21.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $830 in front of them:
+        $auto$alumacc.cc:548:replace_alu$239
+        $auto$alumacc.cc:548:replace_alu$236
+
+2.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \snitch_serial_divider..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+2.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module snitch_serial_divider.
+<suppressed ~1 debug messages>
+
+2.21.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.21.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \snitch_serial_divider..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~94 debug messages>
+
+2.21.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \snitch_serial_divider.
+Performed a total of 0 changes.
+
+2.21.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\snitch_serial_divider'.
+Computing hashes of 335 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Removed a total of 0 cells.
+
+2.21.14. Executing OPT_SHARE pass.
+
+2.21.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \snitch_serial_divider..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.21.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module snitch_serial_divider.
+
+2.21.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.21.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \snitch_serial_divider..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~94 debug messages>
+
+2.21.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \snitch_serial_divider.
+Performed a total of 0 changes.
+
+2.21.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\snitch_serial_divider'.
+Computing hashes of 335 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Removed a total of 0 cells.
+
+2.21.22. Executing OPT_SHARE pass.
+
+2.21.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \snitch_serial_divider..
+
+2.21.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module snitch_serial_divider.
+
+2.21.26. Finished fast OPT passes. (There is nothing left to do.)
+
+2.22. Executing TECHMAP pass (map to technology primitives).
+
+2.22.1. Executing Verilog-2005 frontend: /OpenROAD-flow-scripts/tools/install/yosys/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/OpenROAD-flow-scripts/tools/install/yosys/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.22.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Running "alumacc" on wrapper $extern:wrap:$neg:Y_WIDTH=64:A_WIDTH=64:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:Y_WIDTH=64:A_WIDTH=64:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:Y_WIDTH=64:A_WIDTH=64:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$039520c137afc9cd69dd56c3fb11a4e1fbe5f664\_90_alu for cells of type $alu.
+Using template $paramod$38ea46ffd892378bfaf8febe0c8ac03b94ee7ee9\_90_alu for cells of type $alu.
+Using template $paramod$7ef5df9e753d3f8c692994a58e47039e65e856ea\_90_alu for cells of type $alu.
+Using template $paramod$10ed987432f06055e5279101f9ec60a49861b43c\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod$constmap:4ebe08afded1ad5391a2531394b47e7c50595c9a$paramod$af39e82a7a1e107d15996e442b5764e7a2d1108a\_90_shift_ops_shr_shl_sshl_sshr for cells of type $sshl.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000001000000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000001000000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2843 debug messages>
+
+2.23. Executing OPT pass (performing simple optimizations).
+
+2.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module snitch_serial_divider.
+<suppressed ~1817 debug messages>
+
+2.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\snitch_serial_divider'.
+Computing hashes of 3824 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Computing hashes of 3766 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Computing hashes of 3741 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Computing hashes of 3730 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Computing hashes of 3725 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+Computing hashes of 3724 cells of `\snitch_serial_divider'.
+Finding duplicate cells in `\snitch_serial_divider'.
+<suppressed ~300 debug messages>
+Removed a total of 100 cells.
+
+2.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \snitch_serial_divider..
+Removed 279 unused cells and 806 unused wires.
+<suppressed ~280 debug messages>
+
+2.23.5. Finished fast OPT passes.
+
+2.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `snitch_serial_divider'. Setting top module to snitch_serial_divider.
+
+2.24.1. Analyzing design hierarchy..
+Top module:  \snitch_serial_divider
+
+2.24.2. Analyzing design hierarchy..
+Top module:  \snitch_serial_divider
+Removed 0 unused modules.
+
+2.25. Printing statistics.
+
+=== snitch_serial_divider ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      650 wires
+     5494 wire bits
+       61 public wires
+     3006 public wire bits
+       12 ports
+      240 port bits
+     3445 cells
+      690   $_AND_
+      209   $_DFFE_PN0P_
+        2   $_DFF_PN0_
+        1   $_DFF_PN1_
+     1225   $_MUX_
+      483   $_NOT_
+      498   $_OR_
+      337   $_XOR_
+
+2.26. Executing CHECK pass (checking for obvious problems).
+Checking module snitch_serial_divider...
+Found and reported 0 problems.
+
+3. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell DFF_X1 (noninv, pins=4, area=4.52) is a direct match for cell type $_DFF_P_.
+  cell DFFR_X1 (noninv, pins=5, area=5.32) is a direct match for cell type $_DFF_PN0_.
+  cell DFFS_X1 (noninv, pins=5, area=5.32) is a direct match for cell type $_DFF_PN1_.
+  cell DFFRS_X1 (noninv, pins=6, area=6.38) is a direct match for cell type $_DFFSR_PNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \DFF_X1 _DFF_P_ (.CK( C), .D( D), .Q( Q), .QN(~Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \DFFR_X1 _DFF_PN0_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN( R));
+    \DFFS_X1 _DFF_PN1_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .SN( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    unmapped dff cell: $_DFFSR_NNN_
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \DFFRS_X1 _DFFSR_PNN_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN( R), .SN( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+3.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+<suppressed ~8 debug messages>
+Mapping DFF cells in module `\snitch_serial_divider':
+  mapped 211 $_DFF_PN0_ cells to \DFFR_X1 cells.
+  mapped 1 $_DFF_PN1_ cells to \DFFS_X1 cells.
+
+4. Executing ABC pass (technology mapping using ABC).
+
+4.1. Extracting gate netlist of module `\snitch_serial_divider' to `<abc-temp-dir>/input.blif'..
+ABC: using cached merged SCL: /tmp/yosys-liberty-scl-cache/yosys_merged_1430fb59.scl (1 files)
+
+4.1.1. Executed ABC.
+Extracted 3442 gates and 3880 wires to a netlist network with 436 inputs and 277 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled 0 0)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_scl /tmp/yosys-liberty-scl-cache/yosys_merged_1430fb59.scl 
+ABC: Warning: Detected 2 multi-output cells (for example, "FA_X1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+
+4.1.2. Re-integrating ABC results.
+ABC RESULTS:           AND2_X1 cells:       91
+ABC RESULTS:           AND3_X1 cells:       28
+ABC RESULTS:           AND4_X1 cells:        6
+ABC RESULTS:         AOI211_X1 cells:       29
+ABC RESULTS:          AOI21_X1 cells:      260
+ABC RESULTS:         AOI221_X1 cells:       30
+ABC RESULTS:          AOI22_X1 cells:      150
+ABC RESULTS:            INV_X1 cells:      230
+ABC RESULTS:           MUX2_X1 cells:      298
+ABC RESULTS:          NAND2_X1 cells:      422
+ABC RESULTS:          NAND3_X1 cells:      102
+ABC RESULTS:          NAND4_X1 cells:       14
+ABC RESULTS:           NOR2_X1 cells:      265
+ABC RESULTS:           NOR3_X1 cells:       47
+ABC RESULTS:           NOR4_X1 cells:       42
+ABC RESULTS:         OAI211_X1 cells:       67
+ABC RESULTS:          OAI21_X1 cells:      224
+ABC RESULTS:         OAI221_X1 cells:        9
+ABC RESULTS:         OAI222_X1 cells:        3
+ABC RESULTS:          OAI22_X1 cells:       66
+ABC RESULTS:          OAI33_X1 cells:        5
+ABC RESULTS:            OR2_X1 cells:       75
+ABC RESULTS:            OR3_X1 cells:       26
+ABC RESULTS:            OR4_X1 cells:       11
+ABC RESULTS:          XNOR2_X1 cells:      150
+ABC RESULTS:           XOR2_X1 cells:       74
+ABC RESULTS:        internal signals:     3167
+ABC RESULTS:           input signals:      436
+ABC RESULTS:          output signals:      277
+Removing temp directory.
+Removing global temp directory.
+
+5. Executing SETUNDEF pass (replace undef values with defined constants).
+
+6. Executing HILOMAP pass (mapping to constant drivers).
+
+7. Executing SPLITNETS pass (splitting up multi-bit signals).
+Removed 1351 unused cells and 7172 unused wires.
+
+8. Executing Verilog backend.
+Dumping module `\snitch_serial_divider'.
+
+End of script. Logfile hash: 4b13b59206, time: 7.22s, user: 0.53s, system: 0.08s, MEM: 54.03 MB peak
+Yosys 0.68+post (git sha1 a5af9d690, Release, GNU /usr/local/bin/wrapped-cc/g++ 15.2.0)
+Time spent: 60% 1x abc (0 sec), 7% 20x opt_clean (0 sec), ...

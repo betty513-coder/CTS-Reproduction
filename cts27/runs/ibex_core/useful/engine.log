@@ -1,0 +1,188 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO CTS-0050] Root buffer is CLKBUF_X3.
+[INFO CTS-0051] Sink buffer is CLKBUF_X3.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    CLKBUF_X3
+[INFO CTS-0049] Characterization buffer is CLKBUF_X3.
+[INFO CTS-0007] Net "clk_i" found for clock "core".
+[INFO CTS-0010]  Clock net "clk_i" has 3748 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 1 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk_i.
+[INFO CTS-0028]  Total number of sinks: 3748.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 14000  dbu (7 um).
+[INFO CTS-0206] Best clustering solution was found from max clustering size of 8 and max clustering diameter of 77.
+[INFO CTS-0019]  Total number of sinks after clustering: 586.
+[INFO CTS-0024]  Normalized sink region: [(0.759167, 1.82714), (53.4027, 54.026)].
+[INFO CTS-0025]     Width:  52.6436.
+[INFO CTS-0026]     Height: 52.1989.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 293
+    Sub-region size: 26.3218 X 52.1989
+[INFO CTS-0034]     Segment length (rounded): 14.
+ Level 2
+    Direction: Vertical
+    Sinks per sub-region: 147
+    Sub-region size: 26.3218 X 26.0994
+[INFO CTS-0034]     Segment length (rounded): 14.
+ Level 3
+    Direction: Horizontal
+    Sinks per sub-region: 74
+    Sub-region size: 13.1609 X 26.0994
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 4
+    Direction: Vertical
+    Sinks per sub-region: 37
+    Sub-region size: 13.1609 X 13.0497
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 5
+    Direction: Horizontal
+    Sinks per sub-region: 19
+    Sub-region size: 6.5804 X 13.0497
+[INFO CTS-0034]     Segment length (rounded): 4.
+ Level 6
+    Direction: Vertical
+    Sinks per sub-region: 10
+    Sub-region size: 6.5804 X 6.5249
+[INFO CTS-0034]     Segment length (rounded): 4.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (591.189 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 586.
+[INFO CTS-0018]     Created 655 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 4.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 4.
+[INFO CTS-0015]     Created 655 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 2:2, 3:2, 4:25, 5:61, 6:216, 7:240, 8:66, 9:8, 10:11, 11:8, 12:3, 13:4, 14:3, 15:1..
+[INFO CTS-0017]     Max level of the clock tree: 6.
+[INFO CTS-0098] Clock net "clk_i"
+[INFO CTS-0099]  Sinks 4231
+[INFO CTS-0100]  Leaf buffers 586
+[INFO CTS-0101]  Average sink wire length 508.69 um
+[INFO CTS-0102]  Path depth 3 - 4
+[INFO CTS-0207]  Dummy loads inserted 483
+compute_skew_budget cutting-plane:
+ iter | new edges | total edges |   LP WNS |   LP TNS |  STA WNS |  STA TNS
+------+-----------+-------------+----------+----------+----------+----------
+    0 |      8150 |        8150 |    -0.94 |  -298.56 |    -0.94 |  -464.50
+    1 |      3985 |       12135 |    -0.94 |  -515.51 |    -1.02 |  -476.67
+    2 |      3835 |       15970 |    -0.94 |  -720.46 |    -0.97 |  -412.78
+    3 |      3625 |       19595 |    -0.94 |  -912.22 |    -0.94 |  -378.98
+    4 |       868 |       20463 |    -0.94 |  -913.31 |    -0.94 |  -341.03
+    5 |      1364 |       21827 |    -0.94 |  -914.29 |    -0.94 |  -341.13
+    6 |      1006 |       22833 |    -0.94 |  -915.07 |    -0.94 |  -341.20
+    7 |         0 |       22833 |    -0.94 |  -915.07 |    -0.94 |  -341.20
+[INFO RSZ-0603] compute_skew_budget: closure infeasible by skew alone; achievable WNS = -0.937.
+[INFO RSZ-0605] compute_skew_budget: 3748 registers, 1570 annotated, WNS = -0.937, TNS = -915.066.
+[INFO RSZ-0606] compute_skew_budget: 22833 edges in final LP, 432960 path ends seen, 32469 pruned by slack gate, across all iterations.
+[INFO RSZ-0607] compute_skew_budget: augmentation pass enumerated 100000 path ends over 9145 critical endpoints (cap 200 paths/endpoint).
+Skew target distribution (annotated registers only):
+[0.002, 0.009): * (18)
+[0.009, 0.017): * (17)
+[0.017, 0.024): * (17)
+[0.024, 0.032): * (12)
+[0.032, 0.040): ** (30)
+[0.040, 0.047): ** (29)
+[0.047, 0.055): *** (35)
+[0.055, 0.062): **** (48)
+[0.062, 0.070): ******* (92)
+[0.070, 0.078): ******** (96)
+[0.078, 0.085): ************************************************** (621)
+[0.085, 0.093): ********************** (270)
+[0.093, 0.100): ***************** (217)
+[0.100, 0.108): **** (45)
+[0.108, 0.116): * (5)
+[0.116, 0.123): * (4)
+[0.123, 0.131): * (7)
+[0.131, 0.138): * (3)
+[0.138, 0.146): * (1)
+[0.146, 0.153]: * (3)
+[WARNING CTS-0231] No useful skew delay buffers were inserted.
+[INFO CTS-0500] Runtime: 129.08s
+[INFO DPL-0006] Core area: 141364.10 um^2
+[INFO DPL-0007] Movable instances area: 51157.65 um^2
+[INFO DPL-0008] Fixed instances area within core: 0.00 um^2
+[INFO DPL-0009] Utilization: 36.2%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 30550 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |       1034 |       286 |       748
+        1 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 1.
+[INFO DPL-0500] Runtime: 0.30s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves               19154
+total displacement       1886.4 u
+average displacement        0.1 u
+max displacement            5.6 u
+original HPWL          708703.1 u
+legalized HPWL         709018.6 u
+delta HPWL                    0 %
+
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 1.75s
+[INFO DPL-0006] Core area: 141364.10 um^2
+[INFO DPL-0007] Movable instances area: 51157.65 um^2
+[INFO DPL-0008] Fixed instances area within core: 0.00 um^2
+[INFO DPL-0009] Utilization: 36.2%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 30550 cells
+[INFO DPL-0500] Runtime: 0.18s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                   0
+total displacement          0.0 u
+average displacement        0.0 u
+max displacement            0.0 u
+original HPWL          709018.6 u
+legalized HPWL         709018.6 u
+delta HPWL                    0 %
+
+Clock core
+rise -> rise
+    min     max
+0.00000000 0.00000000 source latency
+0.27052954         network latency _57017_/CK
+        0.30484393 network latency _53435_/CK
+---------------
+0.27052954 0.30484393 latency
+        0.03431439 skew
+
+fall -> fall
+    min     max
+0.00000000 0.00000000 source latency
+0.28637472         network latency _57017_/CK
+        0.32274196 network latency _53435_/CK
+---------------
+0.28637472 0.32274196 latency
+        0.03636725 skew
+
+
+worst slack max -0.93675315
+worst slack min 0.07593032
+tns max -463.41989136
+tns min 0.00000000
+ENGINE_DONE

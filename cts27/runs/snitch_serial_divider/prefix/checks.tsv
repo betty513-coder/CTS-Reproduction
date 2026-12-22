@@ -1,0 +1,4 @@
+step	buf	cell	score	setup_ws	setup_tns	hold_ws	hold_tns	slew	cap	decision
+0	baseline	-	21.68303599999998	-57.48779	-64.3241	88.36552999999999	0.0	0	1	start
+routeopt.1	clkbuf_leaf_8_clk_i	BUF_X1	21.590472	-57.48779	-64.3241	88.36552999999999	0.0	0	1	pass
+guard.1	clkbuf_leaf_8_clk_i	BUF_X1	21.590472	-57.48779	-64.3241	88.36552999999999	0.0	0	1	pass

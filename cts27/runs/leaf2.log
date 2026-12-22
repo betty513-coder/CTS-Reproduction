@@ -1,0 +1,18 @@
+Tue Dec 22 01:28:48 CST 2026 aes_cipher_top leafopt
+Tue Dec 22 01:34:07 CST 2026 aes_cipher_top leafopt
+Tue Dec 22 01:36:27 CST 2026 aes_cipher_top leafopt
+
+real	12m53.695s
+user	11m50.699s
+sys	0m4.967s
+RCX_MS 773045
+DONE
+DONE
+Tue Dec 22 01:49:31 CST 2026 salsa20 leafopt
+
+real	12m12.571s
+user	11m20.398s
+sys	0m5.478s
+RCX_MS 732144
+DONE
+DONE

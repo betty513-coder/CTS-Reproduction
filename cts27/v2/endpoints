@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+for n in "$@"; do
+ for m in ref routeopt guard pair; do
+  d=runs/$n/$m
+  if [[ ! -f "$d/drt.spef" ]] || ! grep -qs '^DONE' "$d/drt.log"; then continue; fi
+  f=runs/$n/prefix/$m.endpoint.log
+  mkdir -p "runs/$n/prefix"
+  if grep -qs '^END_DONE' "$f"; then continue; fi
+  v2/or env CASE="$n" MODE="$m" openroad -no_init -threads 1 -exit v2/endpoints.tcl >"$f" 2>&1 || { tail -16 "$f"; exit 1; }
+  echo "$n $m"
+  grep '^END_DONE' "$f"
+ done
+done

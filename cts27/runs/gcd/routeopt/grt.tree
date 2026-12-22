@@ -1,0 +1,6 @@
+buf	cell	input	output	x	y	ps	loads
+clkbuf_0_clk	CLKBUF_X3	clk	clknet_0_clk	45980	39200	32.689	4
+clkbuf_2_0__f_clk	CLKBUF_X3	clknet_0_clk	clknet_2_0__leaf_clk	28500	33600	72.44	9
+clkbuf_2_1__f_clk	CLKBUF_X3	clknet_0_clk	clknet_2_1__leaf_clk	31920	56000	73.102	9
+clkbuf_2_2__f_clk	CLKBUF_X3	clknet_0_clk	clknet_2_2__leaf_clk	63080	30800	72.294	9
+clkbuf_2_3__f_clk	CLKBUF_X2	clknet_0_clk	clknet_2_3__leaf_clk	60800	53200	72.86800000000001	8

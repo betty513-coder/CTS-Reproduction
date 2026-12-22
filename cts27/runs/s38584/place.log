@@ -1,0 +1,348 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[INFO ODB-0227] LEF file: ../flow/platforms/nangate45/lef/NangateOpenCellLibrary.tech.lef, created 22 layers, 27 vias
+[INFO ODB-0227] LEF file: ../flow/platforms/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef, created 135 library cells
+[INFO IFP-0107] Defining die area using utilization: 35.00% and aspect ratio: 1.
+[WARNING IFP-0028] Core area lower left (3.000, 3.000) snapped to (3.040, 4.200).
+[INFO IFP-0001] Added 137 rows of 1016 site FreePDK45_38x28_10R_NP_162NW_34O.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 199.095 199.095 ) um
+[INFO IFP-0101] Core BBox: (  3.040  4.200 ) ( 196.080 196.000 ) um
+[INFO IFP-0102] Core area:                        37025.072 um^2
+[INFO IFP-0103] Total instances area:             13049.960 um^2
+[INFO IFP-0104] Effective utilization:                0.352
+[INFO IFP-0105] Number of instances:                   7689
+[WARNING PDN-1051] No instances found for grid (CORE_macro_grid_1).
+[WARNING PDN-1051] No instances found for grid (CORE_macro_grid_2).
+[INFO PDN-0001] Inserting grid: grid
+[INFO PDN-0500] Runtime: 0.06s
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0001] Number of available slots 1408
+[INFO PPL-0002] Number of I/O             343
+[INFO PPL-0003] Number of I/O w/sink      333
+[INFO PPL-0004] Number of I/O w/o sink    10
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 45455.59 um.
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 2000
+[INFO GPL-0003] SiteSize: (  0.190  1.400 ) um
+[INFO GPL-0004] CoreBBox: (  3.040  4.200 ) ( 196.080 196.000 ) um
+[INFO GPL-0016] Core area:                   37025.072 um^2
+[INFO GPL-0036] Movable instances area:      13049.960 um^2
+[INFO GPL-0037] Total instances area:        13049.960 um^2
+[INFO GPL-0035] Pin density area adjust:      1545.876 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:              7689
+[INFO GPL-0007] Movable instances:                7689
+[INFO GPL-0008] Fixed instances:                     0
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                   9151
+[INFO GPL-0011] Number of pins:                  28629
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 199.095 199.095 ) um
+[INFO GPL-0013] Placement BBox: (  3.040  4.200 ) ( 196.080 196.000 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                 37025.072 um^2
+[INFO GPL-0017] Fixed instances area:            0.000 um^2
+[INFO GPL-0018] Movable instances area:      14595.836 um^2
+[INFO GPL-0019] Utilization:                    39.421 %
+[INFO GPL-0020] Standard cells area:         14595.836 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 7689	Region center = 0
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00188743 HPWL: 171076860
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00089534 HPWL: 123137818
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00125596 HPWL: 116032798
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00155124 HPWL: 109253607
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00124625 HPWL: 104218883
+[InitialPlace]  Iter: 6 conjugate gradient residual: 0.00060545 HPWL: 101578521
+[InitialPlace]  Iter: 7 conjugate gradient residual: 0.00026610 HPWL: 99856182
+[InitialPlace]  Iter: 8 conjugate gradient residual: 0.00014700 HPWL: 99187176
+[InitialPlace]  Iter: 9 conjugate gradient residual: 0.00017183 HPWL: 98915147
+[InitialPlace]  Iter: 10 conjugate gradient residual: 0.00015050 HPWL: 98706114
+[InitialPlace]  Iter: 11 conjugate gradient residual: 0.00011739 HPWL: 98540177
+[InitialPlace]  Iter: 12 conjugate gradient residual: 0.00006369 HPWL: 98457084
+[InitialPlace]  Iter: 13 conjugate gradient residual: 0.00009565 HPWL: 98438464
+[InitialPlace]  Iter: 14 conjugate gradient residual: 0.00007149 HPWL: 98410641
+[InitialPlace]  Iter: 15 conjugate gradient residual: 0.00005989 HPWL: 98398543
+[InitialPlace]  Iter: 16 conjugate gradient residual: 0.00007039 HPWL: 98400873
+[InitialPlace]  Iter: 17 conjugate gradient residual: 0.00005537 HPWL: 98380188
+[InitialPlace]  Iter: 18 conjugate gradient residual: 0.00007338 HPWL: 98383730
+[InitialPlace]  Iter: 19 conjugate gradient residual: 0.00006177 HPWL: 98370323
+[InitialPlace]  Iter: 20 conjugate gradient residual: 0.00006706 HPWL: 98370555
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 2000
+[INFO GPL-0003] SiteSize: (  0.190  1.400 ) um
+[INFO GPL-0004] CoreBBox: (  3.040  4.200 ) ( 196.080 196.000 ) um
+[INFO GPL-0016] Core area:                   37025.072 um^2
+[INFO GPL-0036] Movable instances area:      13049.960 um^2
+[INFO GPL-0037] Total instances area:        13049.960 um^2
+[INFO GPL-0035] Pin density area adjust:      1545.876 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:              7689
+[INFO GPL-0007] Movable instances:                7689
+[INFO GPL-0008] Fixed instances:                     0
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                   9151
+[INFO GPL-0011] Number of pins:                  28629
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 199.095 199.095 ) um
+[INFO GPL-0013] Placement BBox: (  3.040  4.200 ) ( 196.080 196.000 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                 37025.072 um^2
+[INFO GPL-0017] Fixed instances area:            0.000 um^2
+[INFO GPL-0018] Movable instances area:      14595.836 um^2
+[INFO GPL-0019] Utilization:                    39.421 %
+[INFO GPL-0020] Standard cells area:         14595.836 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 7689	Core center = 0	Region center = 0
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[INFO GPL-0023] Placement target density:       0.5000
+[INFO GPL-0024] Movable insts average area:      1.898 um^2
+[INFO GPL-0025] Ideal bin area:                  3.797 um^2
+[INFO GPL-0026] Ideal bin count:                  9752
+[INFO GPL-0027] Total bin area:              37025.072 um^2
+[INFO GPL-0028] Bin count (X, Y):          64 ,     64
+[INFO GPL-0029] Bin size (W * H):       3.016 *  2.997 um
+[INFO GPL-0030] Number of bins:                   4096
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9804 |  2.869155e+04 |   +0.00% |  4.61e-16 |      
+       10 |   0.9509 |  3.848463e+04 |  +34.13% |  7.49e-16 |      
+       20 |   0.9335 |  4.023438e+04 |   +4.55% |  1.22e-15 |      
+       30 |   0.9206 |  4.113417e+04 |   +2.24% |  1.99e-15 |      
+       40 |   0.9122 |  4.132818e+04 |   +0.47% |  3.24e-15 |      
+       50 |   0.9082 |  4.127167e+04 |   -0.14% |  5.27e-15 |      
+       60 |   0.9061 |  4.117582e+04 |   -0.23% |  8.58e-15 |      
+       70 |   0.9053 |  4.118457e+04 |   +0.02% |  1.40e-14 |      
+       80 |   0.9054 |  4.125387e+04 |   +0.17% |  2.28e-14 |      
+       90 |   0.9054 |  4.133493e+04 |   +0.20% |  3.71e-14 |      
+      100 |   0.9056 |  4.139469e+04 |   +0.14% |  6.04e-14 |      
+      110 |   0.9055 |  4.143661e+04 |   +0.10% |  9.84e-14 |      
+      120 |   0.9048 |  4.144083e+04 |   +0.01% |  1.60e-13 |      
+      130 |   0.9045 |  4.141448e+04 |   -0.06% |  2.61e-13 |      
+      140 |   0.9044 |  4.138581e+04 |   -0.07% |  4.25e-13 |      
+      150 |   0.9042 |  4.138303e+04 |   -0.01% |  6.93e-13 |      
+      160 |   0.9033 |  4.143191e+04 |   +0.12% |  1.13e-12 |      
+      170 |   0.9016 |  4.155927e+04 |   +0.31% |  1.84e-12 |      
+      180 |   0.8981 |  4.180580e+04 |   +0.59% |  2.99e-12 |      
+      190 |   0.8924 |  4.224676e+04 |   +1.05% |  4.88e-12 |      
+      200 |   0.8835 |  4.301157e+04 |   +1.81% |  7.94e-12 |      
+      210 |   0.8689 |  4.427083e+04 |   +2.93% |  1.29e-11 |      
+      220 |   0.8486 |  4.610478e+04 |   +4.14% |  2.11e-11 |      
+      230 |   0.8192 |  4.854416e+04 |   +5.29% |  3.43e-11 |      
+      240 |   0.7865 |  5.154447e+04 |   +6.18% |  5.58e-11 |      
+      250 |   0.7528 |  5.444425e+04 |   +5.63% |  9.09e-11 |      
+      260 |   0.7106 |  5.734570e+04 |   +5.33% |  1.48e-10 |      
+      270 |   0.6723 |  6.013897e+04 |   +4.87% |  2.41e-10 |      
+      280 |   0.6309 |  6.210839e+04 |   +3.27% |  3.92e-10 |      
+      290 |   0.5927 |  6.367345e+04 |   +2.52% |  6.38e-10 |      
+      300 |   0.5621 |  6.546754e+04 |   +2.82% |  1.04e-09 |      
+      310 |   0.5287 |  6.717953e+04 |   +2.62% |  1.69e-09 |      
+      320 |   0.4917 |  6.764246e+04 |   +0.69% |  2.76e-09 |      
+      330 |   0.4659 |  6.783765e+04 |   +0.29% |  4.49e-09 |      
+      340 |   0.4369 |  6.844005e+04 |   +0.89% |  7.31e-09 |      
+      350 |   0.4011 |  6.854193e+04 |   +0.15% |  1.19e-08 |      
+      360 |   0.3681 |  6.915516e+04 |   +0.89% |  1.94e-08 |      
+      370 |   0.3334 |  6.938265e+04 |   +0.33% |  3.07e-08 |      
+      380 |   0.3086 |  6.940913e+04 |   +0.04% |  4.52e-08 |      
+      390 |   0.2749 |  6.963581e+04 |   +0.33% |  6.65e-08 |      
+      400 |   0.2450 |  6.991632e+04 |   +0.40% |  9.80e-08 |      
+      410 |   0.2180 |  7.013177e+04 |   +0.31% |  1.44e-07 |      
+      420 |   0.1932 |  7.039721e+04 |   +0.38% |  2.13e-07 |      
+      430 |   0.1709 |  7.067341e+04 |   +0.39% |  3.13e-07 |      
+      440 |   0.1479 |  7.091781e+04 |   +0.35% |  4.61e-07 |      
+      450 |   0.1262 |  7.119186e+04 |   +0.39% |  6.80e-07 |      
+      460 |   0.1068 |  7.149895e+04 |   +0.43% |  1.00e-06 |      
+      464 |   0.0987 |  7.161920e+04 |          |  1.22e-06 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 464
+[INFO GPL-1002] Placed Cell Area            14595.8360
+[INFO GPL-1003] Available Free Area         37025.0720
+[INFO GPL-1004] Minimum Feasible Density        0.4000 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.4380
+[INFO GPL-1008]     - For 80% usage of free space: 0.4928
+[INFO GPL-1009]     - For 50% usage of free space: 0.7884
+[INFO GPL-1014] Final placement area: 14595.84 (+0.00%)
+[INFO GPL-1018] Final HPWL (um): 71748.41
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      9151
+    final |     +0.6% |      37 |      66 |             9 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 5 slew violations.
+[INFO RSZ-0035] Found 4 fanout violations.
+[INFO RSZ-0036] Found 5 capacitance violations.
+[INFO RSZ-0039] Resized 37 instances.
+[INFO RSZ-0038] Inserted 66 buffers in 9 nets.
+[INFO RSZ-0504] Runtime: 3.38s
+[INFO DPL-0006] Core area: 37025.07 um^2
+[INFO DPL-0007] Movable instances area: 13129.76 um^2
+[INFO DPL-0008] Fixed instances area within core: 0.00 um^2
+[INFO DPL-0009] Utilization: 35.5%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 7755 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |       2660 |       878 |      1773
+        1 |          4 |         2 |         2
+        2 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 2.
+[INFO DPL-0500] Runtime: 0.46s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                8195
+total displacement       9944.1 u
+average displacement        1.3 u
+max displacement            4.9 u
+original HPWL           76195.4 u
+legalized HPWL          82454.4 u
+delta HPWL                    8 %
+
+[INFO CTS-0050] Root buffer is CLKBUF_X3.
+[INFO CTS-0051] Sink buffer is CLKBUF_X3.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    CLKBUF_X3
+[INFO CTS-0049] Characterization buffer is CLKBUF_X3.
+[INFO CTS-0007] Net "CK" found for clock "core".
+[INFO CTS-0010]  Clock net "CK" has 1423 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 1 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net CK.
+[INFO CTS-0028]  Total number of sinks: 1423.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 14000  dbu (7 um).
+[INFO CTS-0206] Best clustering solution was found from max clustering size of 9 and max clustering diameter of 65.
+[INFO CTS-0019]  Total number of sinks after clustering: 212.
+[INFO CTS-0024]  Normalized sink region: [(0.765816, 2.20561), (27.3238, 27.496)].
+[INFO CTS-0025]     Width:  26.5580.
+[INFO CTS-0026]     Height: 25.2903.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 106
+    Sub-region size: 13.2790 X 25.2903
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 2
+    Direction: Vertical
+    Sinks per sub-region: 53
+    Sub-region size: 13.2790 X 12.6452
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 3
+    Direction: Horizontal
+    Sinks per sub-region: 27
+    Sub-region size: 6.6395 X 12.6452
+[INFO CTS-0034]     Segment length (rounded): 4.
+ Level 4
+    Direction: Vertical
+    Sinks per sub-region: 14
+    Sub-region size: 6.6395 X 6.3226
+[INFO CTS-0034]     Segment length (rounded): 4.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (591.189 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 212.
+[INFO CTS-0018]     Created 229 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 3.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 3.
+[INFO CTS-0015]     Created 229 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 3:1, 5:11, 6:66, 7:107, 8:23, 9:6, 11:2, 13:5, 14:4, 16:2, 19:1..
+[INFO CTS-0017]     Max level of the clock tree: 4.
+[INFO CTS-0098] Clock net "CK"
+[INFO CTS-0099]  Sinks 1618
+[INFO CTS-0100]  Leaf buffers 212
+[INFO CTS-0101]  Average sink wire length 308.89 um
+[INFO CTS-0102]  Path depth 2 - 3
+[INFO CTS-0207]  Dummy loads inserted 195
+[INFO CTS-0500] Runtime: 5.65s
+[INFO DPL-0006] Core area: 37025.07 um^2
+[INFO DPL-0007] Movable instances area: 13582.76 um^2
+[INFO DPL-0008] Fixed instances area within core: 0.00 um^2
+[INFO DPL-0009] Utilization: 36.7%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 8179 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |        371 |       113 |       258
+        1 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 1.
+[INFO DPL-0500] Runtime: 0.34s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                6886
+total displacement        650.7 u
+average displacement        0.1 u
+max displacement            4.3 u
+original HPWL           88061.3 u
+legalized HPWL          88160.1 u
+delta HPWL                    0 %
+
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 2.36s
+[INFO DPL-0006] Core area: 37025.07 um^2
+[INFO DPL-0007] Movable instances area: 13582.76 um^2
+[INFO DPL-0008] Fixed instances area within core: 0.00 um^2
+[INFO DPL-0009] Utilization: 36.7%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 8179 cells
+[INFO DPL-0500] Runtime: 0.22s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                   0
+total displacement          0.0 u
+average displacement        0.0 u
+max displacement            0.0 u
+original HPWL           88160.1 u
+legalized HPWL          88160.1 u
+delta HPWL                    0 %
+
+Clock core
+rise -> rise
+    min     max
+0.000000 0.000000 source latency
+0.209753         network latency _11806_/CK
+        0.225865 network latency _12520_/CK
+---------------
+0.209753 0.225865 latency
+        0.016112 skew
+
+fall -> fall
+    min     max
+0.000000 0.000000 source latency
+0.220436         network latency _11806_/CK
+        0.237471 network latency _12520_/CK
+---------------
+0.220436 0.237471 latency
+        0.017035 skew
+
+

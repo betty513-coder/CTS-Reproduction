@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+if [[ -d "$HOME/OpenROAD-runtime/rootfs" && "$PWD" == "$HOME/OpenROAD-flow-scripts/"* ]]; then
+ exec v2/runtime bash -c 'cd "/workspace/$1" && shift && exec env OMP_NUM_THREADS=2 OMP_THREAD_LIMIT=2 OMP_WAIT_POLICY=PASSIVE "$@"' bash "${PWD#"$HOME/OpenROAD-flow-scripts/"}" "$@"
+fi
+exec env OMP_NUM_THREADS=2 OMP_THREAD_LIMIT=2 OMP_WAIT_POLICY=PASSIVE "$@"

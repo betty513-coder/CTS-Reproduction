@@ -1,0 +1,2 @@
+replace_cell clkbuf_leaf_202_CK CLKBUF_X2
+replace_cell clkbuf_leaf_208_CK CLKBUF_X2

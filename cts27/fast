@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+for name in "$@"; do
+  dir=runs/$name/ref
+  for stage in cts grt; do
+    db=$dir/$stage.odb
+    if [[ "$stage" == cts ]]; then db=runs/$name/cts.odb; fi
+    ./or env CASE="$name" STAGE="$stage" INPUT_DB="$db" openroad -no_init -threads 1 -exit trial.tcl >"$dir/$stage.fast" 2>&1 || { tail -12 "$dir/$stage.fast"; exit 1; }
+  done
+done

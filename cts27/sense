@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+name=$1
+shift
+for stage in "$@"; do
+  dir=runs/$name/ref
+  mkdir -p "$dir"
+  db=$dir/$stage.odb
+  if [[ "$stage" == cts ]]; then db=runs/$name/cts.odb; fi
+  ./or env CASE="$name" STAGE="$stage" INPUT_DB="$db" openroad -no_init -threads 1 -exit sensitivity.tcl >"$dir/$stage.sense" 2>&1 || { tail -12 "$dir/$stage.sense"; exit 1; }
+done

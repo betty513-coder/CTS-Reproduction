@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+runtime=$HOME/OpenROAD-runtime
+exec unshare -Ur -m /bin/bash -euc '
+    root=$1
+    shift
+    mount --make-rprivate /
+    mount --bind "$HOME/OpenROAD-flow-scripts" "$root/workspace"
+    mount --rbind /proc "$root/proc"
+    for device in null zero random urandom; do
+        mount --bind "/dev/$device" "$root/dev/$device"
+    done
+    exec /usr/sbin/chroot "$root" /usr/bin/env -i \
+        HOME=/root USER=root LANG=C.UTF-8 TERM=dumb \
+        VIRTUAL_ENV=/opt/orfs-python \
+        PATH=/opt/orfs-python/bin:/OpenROAD-flow-scripts/tools/install/OpenROAD/bin:/OpenROAD-flow-scripts/tools/install/yosys/bin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+        OPENROAD_EXE=/OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad \
+        YOSYS_EXE=/OpenROAD-flow-scripts/tools/install/yosys/bin/yosys \
+        /bin/bash -c '"'"'cd /workspace/flow && exec "$@"'"'"' bash "$@"
+' bash "$runtime/rootfs" "$@"

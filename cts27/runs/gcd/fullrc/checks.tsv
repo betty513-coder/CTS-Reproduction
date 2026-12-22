@@ -1,0 +1,3 @@
+step	buf	cell	score	setup_ws	setup_tns	hold_ws	hold_tns	slew	cap	decision
+0	baseline	-	9.114827999999992	-209.27483	-6144.40393	29.73663	0.0	0	0	start
+1	clkbuf_2_3__f_clk	CLKBUF_X2	8.578939000000007	-209.25573	-6145.70427	29.75569	0.0	0	0	accept

@@ -1,0 +1,12 @@
+s38584 identical to routeopt
+VERIFY_MS 2554
+dynamic_node_top_wrap identical to routeopt
+VERIFY_MS 4475
+fifo_v3 identical to ref
+VERIFY_MS 213
+snitch_serial_divider identical to routeopt
+VERIFY_MS 753
+gcd identical to ref
+VERIFY_MS 76
+aes_cipher_top identical to routeopt
+VERIFY_MS 5892

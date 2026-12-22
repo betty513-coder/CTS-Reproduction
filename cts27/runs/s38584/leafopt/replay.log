@@ -1,0 +1,30 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+Clock core
+rise -> rise
+    min     max
+0.00000000 0.00000000 source latency
+0.19533958         network latency _12165_/CK
+        0.21140781 network latency _12215_/CK
+---------------
+0.19533958 0.21140781 latency
+        0.01606824 skew
+
+fall -> fall
+    min     max
+0.00000000 0.00000000 source latency
+0.20416513         network latency _12165_/CK
+        0.22092217 network latency _12215_/CK
+---------------
+0.20416513 0.22092217 latency
+        0.01675704 skew
+
+
+worst slack max 0.42515525
+worst slack min 0.07771521
+tns max 0.00000000
+tns min 0.00000000
+VERIFY_MS 2973

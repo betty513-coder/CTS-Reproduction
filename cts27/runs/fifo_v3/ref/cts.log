@@ -1,0 +1,56 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+Clock core
+rise -> rise
+    min     max
+0.00000000 0.00000000 source latency
+0.12535287         network latency _1359_/CK
+        0.12890005 network latency _1521_/CK
+---------------
+0.12535287 0.12890005 latency
+        0.00354718 skew
+
+fall -> fall
+    min     max
+0.00000000 0.00000000 source latency
+0.12940361         network latency _1359_/CK
+        0.13328539 network latency _1430_/CK
+---------------
+0.12940361 0.13328539 latency
+        0.00388178 skew
+
+
+Clock core
+0.12662168 source latency _1511_/CK ^
+-0.12890005 target latency _1521_/CK ^
+0.00000000 CRPR
+--------------
+-0.00227837 setup skew
+
+Clock core
+0.12662168 source latency _1511_/CK ^
+-0.12890005 target latency _1521_/CK ^
+0.00000000 CRPR
+--------------
+-0.00227837 hold skew
+
+worst slack max 2.11473465
+worst slack min 0.09272108
+tns max 0.00000000
+tns min 0.00000000
+[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.
+Group                     Internal     Switching       Leakage         Total
+                             Power         Power         Power         Power (Watts)
+----------------------------------------------------------------------------
+Sequential           4.8900611e-04 2.1933294e-05 2.1989183e-05 5.3292856e-04  56.1%
+Combinational        6.6169014e-05 5.2988667e-05 1.7354976e-05 1.3651265e-04  14.4%
+Clock                1.2842689e-04 1.5004401e-04 1.5751766e-06 2.8004611e-04  29.5%
+Macro                0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00   0.0%
+Pad                  0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00   0.0%
+----------------------------------------------------------------------------
+Total                6.8360195e-04 2.2496597e-04 4.0919364e-05 9.4948726e-04 100.0%
+                             72.0%         23.7%          4.3%
+DONE

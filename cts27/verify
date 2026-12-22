@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+stage="$1"
+shift
+for n in "$@"; do
+  for m in ref joint place global; do
+    dir=runs/$n/$m
+    [[ -e "$dir" ]] || exit 1
+    ./or env CASE="$n" MODE="$m" STAGE="$stage" openroad -no_init -threads 1 -exit verify.tcl >"$dir/$stage.log" 2>&1 || { tail -10 "$dir/$stage.log"; exit 1; }
+  done
+done

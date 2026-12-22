@@ -1,0 +1,5 @@
+replace_cell clkbuf_5_6__f_clk CLKBUF_X2
+replace_cell clkbuf_4_13_0_clk CLKBUF_X2
+replace_cell clkbuf_4_8_0_clk CLKBUF_X2
+replace_cell clkbuf_5_0__f_clk CLKBUF_X2
+replace_cell clkbuf_4_5_0_clk CLKBUF_X1

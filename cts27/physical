@@ -1,0 +1,13 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+mode="$1"
+shift
+for n in "$@"; do
+  d=runs/$n/$mode
+  grep -qs '^SEARCH_MS' "$d/search.log" || { echo "Incomplete search $d" >&2; exit 1; }
+  if [[ ! -s $d/edit.tcl ]]; then echo ref >"$d/reuse"; continue; fi
+  if [[ "$mode" == placeopt ]] && cmp -s "$d/edit.tcl" "runs/$n/routeopt/edit.tcl"; then echo routeopt >"$d/reuse"; continue; fi
+  if ! grep -qs '^RCX_MS' "$d/route.log"; then ./route "$mode" "$n"; fi
+  grep -q '^RCX_MS' "$d/route.log" || { echo "ERROR $n $mode"; exit 1; }
+done

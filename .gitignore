@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.odb
+*.spef
+*.spef.gz
+*.zip
+*.bundle
+*.aux
+*.synctex.gz
+.build/

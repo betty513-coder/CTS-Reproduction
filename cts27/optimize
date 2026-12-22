@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+for n in "$@"; do
+  for view in routeopt placeopt; do
+    d=runs/$n/$view
+    mkdir -p "$d"
+    ./or env CASE="$n" VIEW="$view" openroad -threads 1 -no_init -exit search.tcl >"$d/search.log" 2>&1 || { tail -12 "$d/search.log"; exit 1; }
+    echo "$n $view"
+    grep -E '^(START|FINAL|SEARCH)' "$d/search.log"
+  done
+done

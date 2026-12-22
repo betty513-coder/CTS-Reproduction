@@ -1,0 +1,14 @@
+gcd identical to ref
+VERIFY_MS 189
+fifo_v3 identical to ref
+VERIFY_MS 495
+snitch_serial_divider identical to routeopt
+VERIFY_MS 1547
+s38584 identical to routeopt
+VERIFY_MS 3870
+aes_cipher_top identical to routeopt
+VERIFY_MS 13020
+salsa20 identical to ref
+VERIFY_MS 12760
+ibex_core identical to guard
+VERIFY_MS 17432

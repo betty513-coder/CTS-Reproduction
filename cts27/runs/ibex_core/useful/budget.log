@@ -1,0 +1,14 @@
+ibex_core normal
+        0.03431439 skew
+        0.03636725 skew
+worst slack max -0.93675315
+tns max -463.41989136
+ENGINE_DONE
+ibex_core useful
+[WARNING CTS-0231] No useful skew delay buffers were inserted.
+        0.03431439 skew
+        0.03636725 skew
+worst slack max -0.93675315
+tns max -463.41989136
+ENGINE_DONE
+peak RSS (MiB) 7978

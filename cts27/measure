@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+mode=$1
+stage=$2
+shift 2
+for name in "$@"; do
+  out=runs/$name/$mode
+  mkdir -p "$out"
+  ./or env CASE="$name" MODE="$mode" STAGE="$stage" openroad -no_init -threads 1 -exit measure.tcl >"$out/$stage.log" 2>&1 || { tail -15 "$out/$stage.log"; exit 1; }
+done

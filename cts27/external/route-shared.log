@@ -1,0 +1,10 @@
+s38584 identical to routeopt
+VERIFY_MS 2083
+snitch_serial_divider identical to routeopt
+VERIFY_MS 850
+fifo_v3 identical to ref
+VERIFY_MS 353
+gcd identical to ref
+VERIFY_MS 116
+salsa20 identical to ref
+VERIFY_MS 7812

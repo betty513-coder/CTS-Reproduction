@@ -1,0 +1,66 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+[INFO GRT-0020] Min routing layer: metal2
+[INFO GRT-0021] Max routing layer: metal10
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer metal1  Track-Pitch = 0.1400  line-2-Via Pitch: 0.1350
+[INFO GRT-0088] Layer metal2  Track-Pitch = 0.1900  line-2-Via Pitch: 0.1400
+[INFO GRT-0088] Layer metal3  Track-Pitch = 0.1400  line-2-Via Pitch: 0.1400
+[INFO GRT-0088] Layer metal4  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal5  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal6  Track-Pitch = 0.2800  line-2-Via Pitch: 0.2800
+[INFO GRT-0088] Layer metal7  Track-Pitch = 0.8000  line-2-Via Pitch: 0.8000
+[INFO GRT-0088] Layer metal8  Track-Pitch = 0.8000  line-2-Via Pitch: 0.8000
+[INFO GRT-0088] Layer metal9  Track-Pitch = 1.6000  line-2-Via Pitch: 1.6000
+[INFO GRT-0088] Layer metal10 Track-Pitch = 1.6000  line-2-Via Pitch: 1.6000
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0004] Blockages: 0
+[INFO GRT-0019] Found 40 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 51
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+metal1     Horizontal          0             0          0.00%
+metal2     Vertical        23334         10963          53.02%
+metal3     Horizontal      32130         15771          50.92%
+metal4     Vertical        15842         11198          29.31%
+metal5     Horizontal      16058         11320          29.51%
+metal6     Vertical        16112         11366          29.46%
+metal7     Horizontal       4932          3371          31.65%
+metal8     Vertical         5616          4017          28.47%
+metal9     Horizontal       2808          1599          43.06%
+metal10    Vertical         2808          1599          43.06%
+---------------------------------------------------------------
+
+[INFO GRT-0197] Via related to pin nodes: 18371
+[INFO GRT-0198] Via related Steiner nodes: 231
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 23047
+[INFO GRT-0112] Final usage 3D: 84477
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Congestion
+---------------------------------------------------------------------------------------
+metal1               0             0            0.00%             0 /  0 /  0
+metal2           10963          4821           43.98%             0 /  0 /  0
+metal3           15771          5689           36.07%             0 /  0 /  0
+metal4           11198          2308           20.61%             0 /  0 /  0
+metal5           11320          1955           17.27%             0 /  0 /  0
+metal6           11366           463            4.07%             0 /  0 /  0
+metal7            3371           100            2.97%             0 /  0 /  0
+metal8            4017             0            0.00%             0 /  0 /  0
+metal9            1599             0            0.00%             0 /  0 /  0
+metal10           1599             0            0.00%             0 /  0 /  0
+---------------------------------------------------------------------------------------
+Total            71204         15336           21.54%             0 /  0 /  0
+
+[INFO GRT-0018] Total wirelength: 63879 um
+[INFO GRT-0014] Routed nets: 3247
+[INFO GRT-0303] Global routing runtime = 00:00:00

@@ -1,0 +1,55 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+Clock core
+rise -> rise
+    min     max
+0.00000000 0.00000000 source latency
+0.18520735         network latency _36939_/CK
+        0.21270289 network latency _37053_/CK
+---------------
+0.18520735 0.21270289 latency
+        0.02749554 skew
+
+fall -> fall
+    min     max
+0.00000000 0.00000000 source latency
+0.19433455         network latency _36939_/CK
+        0.22519854 network latency _37053_/CK
+---------------
+0.19433455 0.22519854 latency
+        0.03086398 skew
+
+
+Clock core
+0.21270289 source latency _37053_/CK ^
+-0.18604109 target latency _37203_/CK ^
+0.00000000 CRPR
+--------------
+0.02666180 setup skew
+
+Clock core
+0.21270289 source latency _37053_/CK ^
+-0.18604109 target latency _37203_/CK ^
+0.00000000 CRPR
+--------------
+0.02666180 hold skew
+
+worst slack max 0.86603540
+worst slack min 0.09694386
+tns max 0.00000000
+tns min 0.00000000
+Group                     Internal     Switching       Leakage         Total
+                             Power         Power         Power         Power (Watts)
+----------------------------------------------------------------------------
+Sequential           1.8217085e-03 9.3084696e-04 4.1906973e-05 2.7944625e-03  23.5%
+Combinational        3.3247792e-03 3.6912356e-03 6.0614612e-04 7.6221609e-03  64.0%
+Clock                6.9162546e-04 7.9708250e-04 5.1678280e-06 1.4938758e-03  12.5%
+Macro                0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00   0.0%
+Pad                  0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00   0.0%
+----------------------------------------------------------------------------
+Total                5.8381157e-03 5.4191663e-03 6.5321615e-04 1.1910498e-02 100.0%
+                             49.0%         45.5%          5.5%
+DONE

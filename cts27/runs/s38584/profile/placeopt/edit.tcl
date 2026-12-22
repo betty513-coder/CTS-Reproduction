@@ -1,0 +1,8 @@
+replace_cell clkbuf_leaf_208_CK CLKBUF_X2
+replace_cell clkbuf_leaf_207_CK CLKBUF_X2
+replace_cell clkbuf_leaf_202_CK CLKBUF_X2
+replace_cell clkbuf_leaf_205_CK CLKBUF_X2
+replace_cell clkbuf_leaf_204_CK CLKBUF_X2
+replace_cell clkbuf_leaf_209_CK CLKBUF_X2
+replace_cell clkbuf_leaf_1_CK CLKBUF_X2
+replace_cell clkbuf_leaf_206_CK CLKBUF_X2

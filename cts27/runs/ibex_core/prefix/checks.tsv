@@ -1,0 +1,17 @@
+step	buf	cell	score	setup_ws	setup_tns	hold_ws	hold_tns	slew	cap	decision
+0	baseline	-	79.79316200000004	-989.42679	-612194.64111	75.76084	0.0	3	28	start
+routeopt.1	clkbuf_6_19_0_clk_i	CLKBUF_X2	77.26541599999999	-997.75833	-626885.68115	75.76084	0.0	3	28	setup_ws|setup_tns
+routeopt.2	clkbuf_6_17_0_clk_i	CLKBUF_X2	76.33096000000002	-997.7428299999999	-626830.4443399999	75.76084	0.0	3	28	setup_ws|setup_tns
+routeopt.3	clkbuf_6_18_0_clk_i	CLKBUF_X2	75.44264800000003	-997.7268	-626576.5991199999	75.76084	0.0	3	28	setup_ws|setup_tns
+routeopt.4	clkbuf_6_27_0_clk_i	CLKBUF_X2	73.22218399999998	-997.71303	-626473.44971	75.76084	0.0	3	28	setup_ws|setup_tns
+routeopt.5	clkbuf_leaf_70_clk_i	CLKBUF_X1	72.66010000000003	-997.71303	-626462.7685499999	75.76084	0.0	3	28	setup_ws|setup_tns
+routeopt.6	clkbuf_leaf_180_clk_i	CLKBUF_X2	72.39370300000002	-997.71303	-626460.9375	75.76084	0.0	3	28	setup_ws|setup_tns
+routeopt.7	clkbuf_leaf_60_clk_i	BUF_X1	72.240283	-997.71303	-626456.6039999999	75.76084	0.0	3	28	setup_ws|setup_tns
+routeopt.8	clkbuf_6_25_0_clk_i	CLKBUF_X2	72.10404500000001	-997.69926	-626271.1181600001	74.10511	0.0	3	28	setup_ws|setup_tns
+routeopt.9	clkbuf_leaf_61_clk_i	CLKBUF_X1	71.977835	-997.69926	-626244.07959	69.55725	0.0	3	28	setup_ws|setup_tns
+routeopt.10	clkbuf_6_16_0_clk_i	CLKBUF_X2	71.74838100000002	-997.68329	-626061.64551	69.57289999999999	0.0	3	28	setup_ws|setup_tns
+routeopt.11	clkbuf_6_24_0_clk_i	CLKBUF_X2	69.67184499999996	-997.6691	-626017.3950199999	60.52059	0.0	3	28	setup_ws|setup_tns
+routeopt.12	clkbuf_leaf_68_clk_i	BUF_X1	69.61128300000001	-996.94347	-624742.00439	60.52059	0.0	3	28	setup_ws|setup_tns
+guard.1	clkbuf_leaf_68_clk_i	BUF_X1	79.45477599999998	-988.94185	-611345.8252000001	75.76084	0.0	3	28	pass
+guard.2	clkbuf_leaf_180_clk_i	CLKBUF_X2	79.18837899999997	-988.94185	-611343.99414	75.76084	0.0	3	28	pass
+guard.3	clkbuf_leaf_84_clk_i	BUF_X1	78.93579700000002	-988.45291	-610457.03125	75.76084	0.0	3	28	pass

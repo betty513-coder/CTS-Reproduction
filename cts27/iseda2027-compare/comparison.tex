@@ -1,0 +1,7 @@
+S exceeds both W and A by 2.75 percentage points under the original checks. All three retain identical results on seven designs. On Dynamic Node, eight existing capacitance violations worsen by at most $8.81\times10^{-5}$ fF under W. Raising the final tolerance from $10^{-5}$ to $10^{-4}$ fF reverses the ranking. W rises from 5.88\% to 9.58\% while S stays at 8.63\%. At 0.01 fF, P also rises from 5.40\% to 7.93\%. The smaller threshold has no established physical significance.
+
+Only Dynamic Node has a tie for best feasible score. On the first move, CLKBUF\_X2 and BUF\_X1 both give $J=58.741431$ ps. S selects the former and stops after five edits. A selects the latter and makes twelve. Its fixed-wire replay adds no capacitance violations, but rerouting adds 12 and clears nine.
+
+We tested both tie choices in both searches. With matched choices, S and A retain identical gains, 8.63\% with CLKBUF\_X2 and 5.88\% with BUF\_X1. S uses four reroutes in either case. A uses five because it also tries three edits on Ibex that fail the final load check.
+
+D matches S after rollback but uses 62 candidate checks and five reroutes. All 33 seeds match exhaustive one-step selection. In 15 of 18 rounds with feasible edits, setup loss is constant and $J$ decides. The other three produce W's rejected Ibex edits. This control does not test joint placement and sizing.

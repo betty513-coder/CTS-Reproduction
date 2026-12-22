@@ -1,0 +1,5 @@
+step	buf	cell	score	setup_ws	setup_tns	hold_ws	hold_tns	slew	cap	decision
+0	baseline	-	53.139918	-2948.6804	-373515.13672	76.48124	0.0	0	7	start
+1	clkbuf_leaf_343_clk,clkbuf_leaf_62_clk	BUF_X2,CLKBUF_X2	51.839288000000025	-2948.6804	-373538.60474	76.48124	0.0	0	7	setup_tns
+1	clkbuf_leaf_343_clk,clkbuf_leaf_62_clk	BUF_X2,BUF_X2	51.839288000000025	-2948.6804	-373580.23071000003	76.48124	0.0	0	7	setup_tns
+1	clkbuf_leaf_343_clk,clkbuf_leaf_62_clk	BUF_X2,BUF_X1	51.839288000000025	-2948.6804	-373491.08887	76.48124	0.0	0	7	accept

@@ -1,0 +1,7 @@
+max_delay/setup group core
+
+                                          Required        Actual
+Endpoint                                     Delay         Delay         Slack
+------------------------------------------------------------------------------
+res_o[63] (output)                      3.19999981    3.21468949   -0.01468958 (VIOLATED)
+

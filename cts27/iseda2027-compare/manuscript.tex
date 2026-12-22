@@ -1,0 +1,339 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,graphicx,booktabs,url,microtype,balance}
+\usepackage{color}
+\makeatletter\let\rawrows\@@input\makeatother
+\definecolor{reject}{rgb}{.62,.20,.04}
+\newcommand{\reverted}[1]{\textcolor{reject}{#1\rlap{$^{\dagger}$}}}
+\newcommand{\compacttable}{\small\setlength{\tabcolsep}{1.8pt}\renewcommand{\arraystretch}{1.04}}
+\title{Timing-Constrained Clock Buffer Resizing\\with Early Stopping and Post-Route Verification}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Clock buffer resizing can lower skew while degrading the timing of data paths. Verifying each modified tree by detailed routing and extraction can be expensive. We ask whether an optimizer can avoid some of these trials by stopping when its best clock edit first fails a timing or electrical check. At each step we rank substitutions along the earliest and latest clock paths using global-route parasitics. We compare stopping with continued search, timing-driven sizing and paired edits. On eight Nangate45 designs with 12,140 clock sinks, optimizing clock metrics alone reduces extracted rising-edge skew by 20.41\% on average. Reverting three designs with regressions leaves an 8.63\% reduction. Early stopping retains the same 15 substitutions with four reroutes instead of seven. On Salsa20, a compensating pair improves setup total negative slack by 25 ps on fixed wires but worsens it by 317 ps relative to baseline after rerouting. Early stopping matches a restricted timing-driven sizing search in retained gain with one fewer reroute. The ranking against slack-based selection depends on the capacitance tolerance.
+\end{abstract}
+\begin{IEEEkeywords}Clock tree synthesis, clock skew, buffer sizing, static timing analysis, parasitic extraction.\end{IEEEkeywords}
+
+\section{Introduction}
+A single buffer substitution on GCD cuts rising-edge clock skew from 1.51 to 0.73 ps after detailed routing. The worst setup slack improves as well. Yet eight endpoints lose enough slack to worsen setup total negative slack (TNS) by 3.18 ps. An optimizer that checks both metrics must undo the change. Could it have avoided routing this tree in the first place?
+
+After clock tree synthesis (CTS), a buffer replacement changes the load on its parent, the slew at its children and potentially the router's access to its pins. Multiple data paths can be affected even when no cell moves.
+
+We study this engineering change order (ECO) with cell origins, sink assignments and the data netlist fixed. In Fig.~\ref{fig:overview}, different searches retain identical edits. What differs is how often a modified tree must be routed and then discarded.
+
+Our study makes three contributions.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item We compare stopping at a failed check, trying the next candidate and jointly modifying a capture branch.
+\item We measure rerouting cost and the gain that survives verification, counting a rollback as zero gain.
+\item By replaying edits on the original wires, we isolate changes in timing that emerge during rerouting.
+\end{itemize}
+
+\begin{figure}[t]
+\centering\includegraphics[width=.98\linewidth]{overview.pdf}
+\caption{Each square denotes one reroute. Crosses mark rollbacks. Both columns give mean skew reduction across eight designs, counting zero gain for unchanged designs.}
+\label{fig:overview}
+\end{figure}
+\section{Related Work}
+
+Hierarchical CTS combines clustering, tree construction and buffering \cite{icts}. Prior methods address obstacles in three-dimensional networks \cite{ran} and group registers on Manhattan rings \cite{zhou}. We begin with a fixed tree.
+
+Earlier work studies buffer sizing under skew constraints \cite{wang}, limited delay buffering at leaves \cite{lu}, and resizing with relocation \cite{punia}. DiffCCD jointly optimizes clock sizing and data placement \cite{diffccd}. We hold the edit space constant to study when to terminate the search.
+
+Clock delay and skew depend on voltage and process variation \cite{ntv,stat}. Even at a fixed corner, timing can change between global and detailed routing \cite{consistency}, and clock routing shorts can appear late in implementation \cite{exposure}.
+
+Du et al.\ evaluate gate sizing with timing, slew and load checks after global routing \cite{du}. Liu et al.\ evaluate delay models by both accuracy and the quality of the optimizations they guide \cite{liu}. We follow each selected tree through detailed routing and identify individual pins that prevent acceptance.
+
+\section{Clock Buffer Selection}
+\subsection{Clock paths and data constraints}
+For a single-cycle path from register $i$ to $j$, let $a_i$ and $a_j$ denote clock arrivals and $P$ the clock period. With the sequential cell delays and timing checks absorbed into effective data terms $D_{ij}^{\max}$ and $D_{ij}^{\min}$, the slacks are
+\begin{align}
+s_{ij}^{\rm setup}&=P+a_j-a_i-D_{ij}^{\max},\\
+s_{ij}^{\rm hold}&=D_{ij}^{\min}+a_i-a_j.
+\end{align}
+With data terms fixed, delaying capture helps setup and consumes hold margin. A shared driver can shift several launches or captures together. In Fig.~\ref{fig:tree}, delaying one leaf saves just 1 ps of skew. The same delay at its parent saves 10 ps.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.96\linewidth]{paths.pdf}
+\caption{Illustrative four-sink tree. Adding 10 ps at the leaf feeding Q1 makes Q2 earliest. Adding 10 ps at A delays both early sinks.}
+\label{fig:tree}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=.98\linewidth]{flow.pdf}
+\caption{Early stopping (S). The first stage reuses estimated parasitics. The second stage verifies the accumulated edits together.}
+\label{fig:flow}
+\end{figure}
+\subsection{Candidate generation and ranking}
+Let $K$ be the maximum minus minimum rising clock arrival across all sequential clock pins of one clock. Let $F$ be the falling-edge range and $T$ the maximum rising arrival. We use ps and minimize the score
+\begin{equation}
+ J=K+0.2F+0.1T.
+ \label{eq:score}
+\end{equation}
+Each round traces the earliest and latest rising-edge sinks back to the source. We exclude the root and previously edited drivers but keep shared ancestors, whose slew changes may affect children unequally. We cache paths and recompute the extreme sinks after each edit.
+
+All initial drivers are CLKBUF\_X3. In order, we try CLKBUF\_X2, CLKBUF\_X1, BUF\_X2 and BUF\_X1. All are non-inverting, retain the pin names and fit within the original width. We allow general-purpose buffers on clock nets.
+
+We evaluate the whole tree for each trial, including the effects of changed loads on sibling paths. A prime denotes the trial, and subscript zero denotes the unmodified input under the same parasitic estimate. A trial qualifies if
+\begin{align}
+ K'&<K,\qquad J-J'\geq 0.05,\\
+ F'&\leq F_0+1,\qquad T'\leq T_0+0.5.
+ \label{eq:bounds}
+\end{align}
+These thresholds are fixed engineering choices. We rank trials by increasing $J'$, breaking ties by instance name and cell order. After each probe we restore the driver and verify score recovery to within 0.005 ps.
+
+\subsection{Testing data timing and pin loads}
+We read estimated parasitics in Standard Parasitic Exchange Format (SPEF) for the entire design. Static timing analysis (STA) updates cell and downstream timing during each trial. The estimated wires remain fixed throughout a search.
+
+For setup and hold, we check both worst slack and TNS, the sum of negative worst slacks over endpoints. Each metric $q$ in ps must satisfy
+\begin{equation}
+ q'\geq \min(0,q_0)-\epsilon(q_0),
+ \quad \epsilon(q_0)=\max(10^{-4},10^{-6}|q_0|).
+ \label{eq:guard}
+\end{equation}
+Thus a trial can spend positive slack. A negative baseline permits only numerical tolerance.
+
+For maximum transition and capacitance, we reject new violating pins and increases in existing excesses above a tolerance of $10^{-5}$ report units (ns or fF).
+
+\subsection{Stopping and continuation}
+Algorithm~1 compares four policies. Clock-only search (R) commits the best qualifying edit. S stops if that edit fails the full check (Fig.~\ref{fig:flow}). Continued search (G) tests lower-ranked proposals until one passes. H adds a compensating pair search if every qualifying first-round proposal fails.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small\hrule\smallskip
+\textbf{Algorithm 1}\quad Clock buffer selection for R, S, G and H\par\smallskip\hrule\smallskip
+\newcommand{\step}[3]{\noindent\makebox[1.5em][r]{#1.}\hspace{.55em}\hspace{#2em}#3\par}
+\step{1}{0}{Record baseline metrics. Set $E\gets\emptyset$.}
+\step{2}{0}{\textbf{while} $|E|<12$ \textbf{do}}
+\step{3}{1}{Trace both extreme paths. Skip locked drivers.}
+\step{4}{1}{Probe and restore each trial. Rank survivors in $C$.}
+\step{5}{1}{\textbf{if} $C=\emptyset$ \textbf{then return} $E$}
+\step{6}{1}{\textbf{for} $c\in C$ in increasing score order \textbf{do}}
+\step{7}{2}{Apply $c$ temporarily.}
+\step{8}{2}{\textbf{if} policy is R or $c$ passes all checks \textbf{then}}
+\step{9}{3}{Append $c$ to $E$, lock its driver and go to 2.}
+\step{10}{2}{Undo $c$. \textbf{If} policy is S, \textbf{return} $E$.}
+\step{11}{1}{\textbf{if} policy is H and $E=\emptyset$ \textbf{then try} capture pairs.}
+\step{12}{1}{\textbf{return} $E$ including any accepted pair}
+\step{13}{0}{\textbf{return} $E$}
+\smallskip\hrule\end{minipage}\par\smallskip
+
+With at most $h$ eligible drivers per path, ranking single edits takes at most $8h$ probes per round and $O(h\log h)$ sorting work in addition to STA. S performs at most one full check per round. G may check every qualifying trial.
+
+\subsection{Compensating an initially blocked move}
+To compensate for delayed launches, H samples up to 256 worst setup endpoints, one path each. Each violating register endpoint votes for its capture leaf. We omit primary outputs and select the six leaves with most votes, breaking ties by instance name.
+
+For each rejected proposal, H probes four replacements per selected leaf, excluding the original driver, for at most 24 extra probes per proposal. We rank pairs by joint clock score and return the first pair passing all checks. If none passes, H returns the original tree.
+
+\section{Experimental Protocol}
+\subsection{Designs and common checkpoint}
+We use OpenROAD 26Q4-2853-g93e80ffb10 with the Nangate45 typical library \cite{or,drt,docs}. GCD, AES, Dynamic Node and Ibex are mapped netlists from the OpenROAD 26Q1 global placement tests. We synthesize ISCAS'89 S38584, the PULP common\_cells FIFO, the Snitch serial divider and Secworks Salsa20 with Yosys 0.68+post (a5af9d690). Undefined values are tied to zero before tie-cell mapping. 
+
+Each design has one clock, one square floorplan and no hard macros. We target 35\% core utilization and 0.50 placement density. Power uses metals 1, 4 and 7, with a smaller grid for GCD. Signals use metals 2--10 and clocks use metals 4--10. Input and output delays are 20\% of the periods in Table~\ref{tab:initial}. We retain the same constraints even when the input misses setup timing.
+
+All policies start from OpenROAD tree B after sink clustering, clock-net repair, legalization and hold repair. We freeze data paths, allow 50 global-routing congestion iterations and use single-threaded detailed routing. OpenSTA reads OpenRCX SPEF and uses propagated clocks.
+
+\begin{table}[!t]\centering
+\caption{Benchmark sizes and baseline rising-edge skew}\label{tab:initial}
+\compacttable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{Clock network}&\multicolumn{3}{c}{Skew (ps)}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Design & Sinks & Buffers & Period (ns) & CTS & GR & DR\\\midrule
+\rawrows bench.tex 
+\bottomrule\end{tabular*}\end{table}
+Table~\ref{tab:initial} compares placement estimates (CTS), global-route estimates (GR) and extracted skew after detailed routing (DR). GR underestimates Ibex skew by 10.28 ps and overestimates AES skew by 2.72 ps.
+
+\subsection{Controls and measurement}
+L restricts R to leaves. P searches full paths with placement estimates. L, P and R use clock-only SPEF. Disabling full checks recovers R's lists. Repeating G reproduces its lists.
+
+W adapts the sizing preference in \cite{punia} without insertion or relocation. Our rule maximizes signed worst setup slack, then setup TNS, then minimizes $J$. A uses AIMA hill climbing \cite{aima} with value $-J$ and random ties (seed 2027). W, A and D check all qualifying neighbors under G's constraints and budget.
+
+D adapts the sizing step of DiffCCD \cite{diffccd} to fixed placement and one edit per round. We sample feasible sizes and the original cell by Gumbel-softmax (256 steps, initial logits 1 and 2 respectively, temperature $3000(0.98)^t$). We use OpenSTA loss $-0.1\min(0,\mathrm{WS})-0.001\,\mathrm{TNS}$ for setup. We differentiate its expectation over measured sizes instead of modeling RC gradients. We keep the best sampled loss including the original, breaking ties by $J$.
+
+We developed S and H after examining failures and verified that S returns a prefix of R. Searches never read detailed-route parasitics. These eight designs form a development suite.
+
+The 80 cases share 29 physical implementations including B. We reuse routes for identical edit sequences or byte-identical global-route databases on the same design. We check placement, connectivity, sink positions, fanout and cell origins.
+
+\subsection{Final decision and reported gain}
+We require lower extracted rising skew and enforce the falling-skew and maximum-arrival bounds relative to routed B. We repeat the pin checks, reject any increase in routing violations and enforce (\ref{eq:guard}) with zero timing tolerance on reported values. Failure restores the entire baseline.
+
+For design $i$ and policy $v$, let $K_{i,v}$ be the extracted trial skew, using the baseline for an empty edit list. Let $A_i(v)$ equal one for an accepted tree and zero otherwise. The per-design raw reduction and mean retained reduction in percent are
+\begin{align}
+g_i(v)&=100(1-K_{i,v}/K_{i,B}),\\
+\bar g_{\mathrm{keep}}(v)&=\frac{1}{8}\sum_{i=1}^8 A_i(v)g_i(v).
+\end{align}
+The raw mean averages $g_i(v)$ over the same eight designs. Assuming B is available, each nonempty list costs one reroute per policy, even when results are shared. A rollback removes the gain but still incurs this cost.
+
+\begin{table*}[!t]\centering
+\caption{Extracted rising-edge skew and final decisions for each design}\label{tab:skews}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrrrrr@{}}\toprule
+& \multicolumn{1}{c}{Base} & \multicolumn{9}{c}{Trial skew before verification (ps)} & \multicolumn{4}{c}{Early stopping after verification}\\
+\cmidrule(lr){2-2}\cmidrule(lr){3-11}\cmidrule(l){12-15}
+Design & B & L & P & R & G & H & W & A & D & S & Edits & Skew (ps) & Saved (ps) & Gain\\
+\midrule
+\rawrows skew.tex 
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize
+A dash denotes no trial and a dagger ($\dagger$) marks rollback. Trial means include the baseline for unedited designs. Gains use unrounded values.
+\end{minipage}
+\end{table*}
+
+\section{Results}\label{sec:results}
+\subsection{Which changes survive routing?}
+\begin{table}[!t]\centering
+\caption{Search cost and mean skew reduction}\label{tab:policies}
+\footnotesize\setlength{\tabcolsep}{1.2pt}\renewcommand{\arraystretch}{1.07}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+&\multicolumn{2}{c}{Edits}&\multicolumn{2}{c}{Designs}&\multicolumn{3}{c}{Skew gain (\%)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-8}
+Policy & Tried & Kept & Routed & Reverted & Raw & Final & Relaxed\\\midrule
+\rawrows summary.tex 
+\bottomrule\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize
+Tried counts edits submitted for routing. Relaxed changes only the final tolerance for worsening existing capacitance violations to 0.01 fF.
+\end{minipage}
+\end{table}
+
+R resizes 38 of 2,064 buffers and improves skew on seven designs (Table~\ref{tab:skews}). After three rollbacks its mean gain falls from 20.41\% to 8.63\%. S retains the same 15 substitutions in four reroutes. G and H require one and two additional reroutes, respectively (Table~\ref{tab:policies}).
+
+S stops immediately on GCD, Ibex and Salsa20. FIFO has no improving proposal. All selected edits pass elsewhere.
+
+The median gain of S is 1.90\%. Leaving out one design at a time gives means of 4.70--9.86\%, with the minimum when AES is omitted. AES and Dynamic Node account for 15.53 of the 16.63 ps total reduction.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.98\linewidth]{aes.pdf}
+\caption{Rising arrivals at the same 530 AES registers after routing. Crosses locate the six resized buffers. Both maps share a color scale.}
+\label{fig:aes}
+\end{figure}
+
+On AES (Fig.~\ref{fig:aes}), minimum arrival rises by 8.93 ps while maximum arrival falls by 0.05 ps. Three of six edits affect internal drivers.
+\subsection{Internal drivers and routing information}
+Nine retained edits are internal. Leaf-only L retains 0.89\% mean gain and finds no edit on Dynamic Node. Five internal edits reduce its estimated skew from 29.96 to 23.01 ps, close to the extracted 23.22 ps.
+
+Global-route estimates alone give inconsistent benefits. R saves 1.79 ps over P on Ibex but loses 2.34 ps on Salsa20. The mean raw skew difference is only 0.11 ps.
+
+\subsection{Sensitivity to ranking and verification}
+\input{comparison.tex}
+
+\begin{table*}[!t]\centering
+\caption{Timing and electrical changes on trees rejected after routing under R, G and H}\label{tab:effects}
+\small\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrrrrrrrrr@{}}\toprule
+\multicolumn{3}{c}{Routed trial}&\multicolumn{2}{c}{After routing}&\multicolumn{4}{c}{Change in setup TNS (ps)}&\multicolumn{3}{c}{Capacitance violations}\\
+\cmidrule(r){1-3}\cmidrule(lr){4-5}\cmidrule(lr){6-9}\cmidrule(l){10-12}
+Design & Policy & Edits & Skew gain & $\Delta$WS (ps) & Estimated & Fixed wires & Residual & Final & New & Cleared & Worse\\\midrule
+\rawrows rejections.tex 
+\bottomrule\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize
+Positive slack changes indicate improvement. Final TNS change equals the fixed-wire change plus the rerouting residual up to rounding. Worse counts increased violations. H shares the Ibex result of G. S has no rejected routed tree.
+\end{minipage}
+\end{table*}
+\subsection{What the timing checks reject}
+In Table~\ref{tab:effects}, every rejected tree reduces skew and four also improve worst setup slack (WS). GCD fails solely because of TNS. Four baselines miss setup timing. On Ibex, R makes two previously clean endpoints negative and worsens 1,716 of 1,833 negative endpoints by over 0.001 ps.
+
+S accepts 15 of 18 candidates and G accepts 18 of 28. All ten G rejections involve setup TNS. Five also involve worst setup slack. On full estimated parasitics, 17 of 38 R prefixes fail while all 18 G prefixes pass. Prefixes share edits.
+
+Ibex alone distinguishes G from S. The first choice would cost 14.69 ns of estimated setup TNS. G instead accepts three leaf edits. After extraction, both WS and TNS improve.
+
+The same 51 pins violate maximum capacitance and the worst excess remains 15.49 fF. Yet 15 violations worsen, six by over 0.01 fF and one by 0.156 fF. A count-only test would retain this tree for an 8.69\% mean gain. Per-pin checks remove that apparent advantage over S.
+
+\section{Why a Feasible Edit Can Fail After Routing}
+\subsection{The cost of stopping early}
+Only GCD and Salsa20 trigger pair search. No pair among 12 tested on GCD qualifies. On Salsa20, both initial proposals fail TNS. Of 48 possible pairs, 35 meet the clock conditions. The third pair in score order passes all estimated checks.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.97\linewidth]{trajectory.pdf}
+\caption{Estimated setup TNS relative to the unmodified Salsa20 tree. A capture edit restores feasibility at step two. Clock-only search recovers at step five.}
+\label{fig:prefix}
+\end{figure}
+
+The first edit in the pair cuts estimated skew from 19.93 to 18.94 ps but costs 27.13 ps of setup TNS. Resizing a leaf driving seven sampled capture endpoints restores TNS without changing skew at report precision.
+
+R also recovers TNS after five edits (Fig.~\ref{fig:prefix}) and improves it by 1.80 ns after routing. Six new capacitance violations force rollback. The early TNS loss and the final capacitance failure thus lead to the same decision for different reasons.
+
+\subsection{Separating substitution and rerouting effects}
+To locate a regression, we apply the edit list to the original routed database and read back its unchanged extracted SPEF. We denote this fixed-wire measurement by $M_f$ and the value after rerouting by $M_r$. For a baseline measurement $M_B$,
+\begin{equation}
+ M_r-M_B=(M_f-M_B)+(M_r-M_f).
+ \label{eq:replay}
+\end{equation}
+The first difference measures the effect of the substitutions at fixed parasitics. The residual combines pin access, routing and extraction effects. This diagnostic cannot establish the physical legality of the old wires after resizing.
+
+On Ibex, R loses 12.22 ns of setup TNS in the fixed-wire replay, close to the estimated loss of 12.55 ns. Rerouting accounts for a further 44.00 ns loss. The direction is predicted correctly but the final magnitude is substantially larger.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.97\linewidth]{endpoints.pdf}
+\caption{Salsa20 setup slack changes after rerouting the pair, sorted across the 281 endpoints with negative slack in both trees.}
+\label{fig:ep}
+\end{figure}
+
+On Salsa20, H improves setup TNS by 24.05 ps in the estimate and 25.02 ps in the fixed-wire replay. Rerouting costs 341.55 ps, leaving a net loss of 316.53 ps. Worst setup slack improves by 1.07 ps. Fig.~\ref{fig:ep} explains the discrepancy. The 150 endpoints that improve gain 183.59 ps in total, while the other 131 lose 500.12 ps. The same 21 pins violate maximum capacitance and 12 violations worsen. The 3.61\% reduction in extracted skew is therefore lost on rollback.
+
+\section{Search Cost and Limitations}
+\subsection{Where does early stopping save work?}
+\begin{table}[!t]\centering
+\caption{Search effort per design and replay of R}\label{tab:effort}
+\compacttable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+&\multicolumn{2}{c}{R prefixes}&\multicolumn{2}{c}{Full checks}&\multicolumn{2}{c}{Search CPU (s)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Design & All & Failed & S & G & S & G\\\midrule
+\rawrows effort.tex
+\bottomrule\end{tabular*}
+\end{table}
+
+G adds nine checks on Ibex and one on Salsa20 (Table~\ref{tab:effort}). Ibex accounts for 18.56 of the 21.45 extra CPU seconds. These are individual runs.
+
+Median search CPU time on two virtual CPUs is 5.83 s for S and 6.41 s for G. W and A make 79 and 78 candidate checks, respectively, including lower-ranked alternatives. Search times include loading and STA but exclude routing, extraction and final verification.
+
+\begin{table}[t]\centering
+\caption{Post-route cost on the four designs edited by S}\label{tab:cost}
+\compacttable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+&\multicolumn{2}{c}{Clock (ps)}&\multicolumn{2}{c}{Worst slack (ps)}&\multicolumn{2}{c}{Physical}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Design & $\Delta T$ & $\Delta F$ & Setup & Hold & Cap & $\Delta$WL ($\mu$m)\\\midrule
+\rawrows cost.tex 
+\bottomrule\end{tabular*}\end{table}
+
+\subsection{Physical impact of the accepted edits}
+Table~\ref{tab:cost} gives changes in maximum rising arrival $T$, falling skew $F$ and clock wire length (WL) relative to B. Cap counts remaining maximum capacitance violations. AES spends 0.12 ps of positive setup slack to gain 8.98 ps in rising skew. Dynamic Node improves both measures. Divider retains its setup violation. Setup and hold TNS remain unchanged on all four designs.
+
+S preserves buffer count, changes clock wire length by less than 0.14\% and leaves zero router violation markers. Vectorless activity failed to converge on five R designs, precluding power conclusions.
+
+\subsection{Additional controls and limits}
+OpenROAD useful skew inserted no delay buffers in seven controls. The auxiliary Salsa20 run exceeded 8 GiB. These runs cannot assess active useful-skew optimization.
+
+All policies assume a routed and extracted B.
+
+We test one placement and corner per design. Shared branches preclude treating individual sinks as independent samples. No later check fails after a successful first edit in S. Testing the first proposal alone before running R would give identical lists here.
+
+\balance
+\section{Conclusion}
+Early stopping retains 8.63\% mean skew reduction with four reroutes versus seven for R. It saves one reroute at equal gain against D and against hill climbing with matched ties. The ranking against slack-based sizing reverses with load tolerance.
+
+\section*{Acknowledgment}
+OpenAI Codex assisted with experimental design, script generation, tool execution, analysis, writing and figures. Measurements come from the reported tool runs.
+
+\begin{thebibliography}{99}
+\bibitem{icts}W. Li et al., ``iCTS: Iterative and Hierarchical Clock Tree Synthesis With Skew-Latency-Load Tree,'' IEEE Trans. Comput.-Aided Design Integr. Circuits Syst., vol. 44, no. 10, pp. 3948--3961, 2025. doi: 10.1109/TCAD.2025.3549355.
+\bibitem{ran}C. Ran, Q. Zeng, and Y. Cheng, ``A hierarchical clock network synthesis method for 3D integrated circuits with obstacle avoidance,'' in \emph{Proc. ISEDA}, 2023, pp. 345--350. doi: 10.1109/ISEDA59274.2023.10218627.
+\bibitem{zhou}Z. Zhou, Z. Xie, and M. Shen, ``A novel VLSI clock tree synthesis method based on Manhattan ring clustering,'' in \emph{Proc. ISEDA}, 2025, pp. 412--417. doi: 10.1109/ISEDA65950.2025.11100942.
+\bibitem{wang}K. Wang and M. Marek-Sadowska, ``Buffer sizing for clock power minimization subject to general skew constraints,'' in \emph{Proc. DAC}, 2004, pp. 159--164.
+\bibitem{lu}J. Lu and B. Taskin, ``Post-CTS clock skew scheduling with limited delay buffering,'' in \emph{Proc. MWSCAS}, 2009, pp. 224--227. doi: 10.1109/MWSCAS.2009.5236113.
+\bibitem{punia}P. Punia et al., ``Minimizing Skew and Delay with Buffer Resizing and Relocation during Clock Tree Synthesis,'' Int. J. Comput. Appl., vol. 95, no. 23, pp. 30--35, 2014. doi: 10.5120/16737-7023.
+\bibitem{diffccd}Y. Ji, Y. Lu, Z. Zhang, Z. Guo, Y. Lin, and B. Yu, ``DiffCCD: Differentiable concurrent clock and data optimization,'' in \emph{Proc. ICCAD}, 2025, pp. 1--9. doi: 10.1109/ICCAD66269.2025.11240631.
+\bibitem{ntv}L.-J. Liu, H. Zhang, and X.-X. Wang, ``Variation-aware clock path timing model in near-threshold voltage,'' in \emph{Proc. ISEDA}, 2023, pp. 379--384. doi: 10.1109/ISEDA59274.2023.10218702.
+\bibitem{stat}Z. Cui, T. Zhang, Y. Cai, P. Cao, T.-J. Lin, and L. He, ``An efficient statistical clock skew analysis method for clock trees,'' in \emph{Proc. ISEDA}, 2024, pp. 416--420. doi: 10.1109/ISEDA62518.2024.10617702.
+\bibitem{consistency}V. A. Chhabria, W. Jiang, A. B. Kahng, and S. S. Sapatnekar, ``A Machine Learning Approach to Improving Timing Consistency between Global Route and Detailed Route,'' ACM Trans. Des. Autom. Electron. Syst., vol. 29, no. 1, art. 18, 2023. doi: 10.1145/3626959.
+\bibitem{exposure}Q. Liu and M. Ling, ``Delayed exposure of clock routing short risk across technology nodes under PDN configuration variations,'' in \emph{Proc. ISEDA}, 2026, pp. 453--459. doi: 10.1109/ISEDA70083.2026.11751496.
+\bibitem{du}Y. Du et al., ``Addressing continuity and expressivity limitations in differentiable physical optimization: A case study in gate sizing,'' in \emph{Proc. ISEDA}, 2025, pp. 375--380. doi: 10.1109/ISEDA65950.2025.11100319.
+\bibitem{liu}H. Liu, Z. Guo, R. Wang, and Y. Lin, ``ElmoreCeff: A GPU-friendly Elmore-like delay calculator with a closed-form effective capacitance model,'' in \emph{Proc. ISEDA}, 2026, pp. 317--323. doi: 10.1109/\allowbreak ISEDA70083.\allowbreak 2026.11751490.
+\bibitem{or}T. Ajayi et al., ``Toward an Open-Source Digital Flow: First Learnings from the OpenROAD Project,'' in \emph{Proc. DAC}, 2019, pp. 1--4. doi: 10.1145/3316781.3326334.
+\bibitem{drt}A. B. Kahng, L. Wang, and B. Xu, ``TritonRoute: The Open-Source Detailed Router,'' IEEE Trans. Comput.-Aided Design Integr. Circuits Syst., vol. 40, no. 3, pp. 547--559, 2021. doi: 10.1109/TCAD.2020.3003234.
+\bibitem{docs}The OpenROAD Project, ``Clock Tree Synthesis,'' ``Parasitics Estimation,'' and ``Parasitics Extraction,'' OpenROAD documentation. \url{https://openroad.readthedocs.io/en/latest/}
+\bibitem{aima}AIMA-Python contributors, ``Hill climbing,'' \texttt{aima/search.py}, rev. f2b817e, \url{https://github.com/aimacode/aima-python}.
+\end{thebibliography}
+\end{document}

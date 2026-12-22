@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mode=guard
+for n in "$@"; do
+  d=runs/$n/$mode
+  mkdir -p "$d"
+  [[ ! -f "$d/route.log" && ! -f "$d/reuse" ]] || { echo "Already evaluated $n"; exit 1; }
+  /usr/bin/time -f '%U %S %e' -o "$d/search.time" v2/or env CASE="$n" VIEW="$mode" openroad -no_init -threads 1 -exit v2/guard.tcl >"$d/search.log" 2>&1 || { tail -16 "$d/search.log"; exit 1; }
+  grep '^SEARCH_MS' "$d/search.log"
+  echo "$n $(wc -l <"$d/edit.tcl") accepted"
+  if cmp -s "$d/edit.tcl" "runs/$n/routeopt/edit.tcl"; then echo 'same R'; fi
+done

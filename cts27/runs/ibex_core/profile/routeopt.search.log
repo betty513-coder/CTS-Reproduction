@@ -1,0 +1,8 @@
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+START 79.79316200000004 39.73508000000003 41.34905 317.88272 _55739_/CK _53435_/CK
+FINAL 69.61128300000001 31.354280000000013 32.45902 317.65199 _57021_/CK _53435_/CK probes 285
+SEARCH_MS 33309

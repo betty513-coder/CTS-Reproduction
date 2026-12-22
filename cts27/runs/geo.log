@@ -1,0 +1,40 @@
+Mon Dec 21 23:56:00 CST 2026 s38584 geometry
+
+real	0m2.365s
+user	0m0.311s
+sys	0m0.129s
+Mon Dec 21 23:56:03 CST 2026 dynamic_node_top_wrap geometry
+
+real	0m1.509s
+user	0m0.275s
+sys	0m0.044s
+Mon Dec 21 23:56:04 CST 2026 fifo_v3 geometry
+
+real	0m1.672s
+user	0m0.267s
+sys	0m0.061s
+Mon Dec 21 23:56:06 CST 2026 snitch_serial_divider geometry
+
+real	0m1.681s
+user	0m0.251s
+sys	0m0.095s
+Mon Dec 21 23:56:07 CST 2026 gcd geometry
+
+real	0m1.463s
+user	0m0.249s
+sys	0m0.050s
+Mon Dec 21 23:56:09 CST 2026 aes_cipher_top geometry
+
+real	0m2.148s
+user	0m0.292s
+sys	0m0.104s
+Mon Dec 21 23:56:11 CST 2026 ibex_core geometry
+
+real	0m2.408s
+user	0m0.335s
+sys	0m0.172s
+Mon Dec 21 23:56:13 CST 2026 salsa20 geometry
+
+real	0m2.673s
+user	0m0.345s
+sys	0m0.188s

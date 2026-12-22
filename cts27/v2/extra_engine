@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+for n in "$@"; do
+ mkdir -p "runs/$n/useful"
+ if python3 v2/bounded.py v2/engine "$n" >"runs/$n/useful/budget.log" 2>&1; then
+   v2/compare_engine "$n"
+ else
+   echo "$n incomplete optional control" >&2
+ fi
+done
+python3 v2/engine_audit.py

@@ -1,0 +1,2460 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.68+post (git sha1 a5af9d690, Release, GNU /usr/local/bin/wrapped-cc/g++ 15.2.0)
+
+-- Running command `read_slang -Iinputs/sv -DCOMMON_CELLS_ASSERTS_OFF --top salsa20 inputs/salsa20.v; synth -flatten -top salsa20 -noabc; dfflibmap -liberty ../flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib; abc -liberty ../flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib; setundef -zero; hilomap -hicell LOGIC1_X1 Z -locell LOGIC0_X1 Z; splitnets; clean; write_verilog -noattr -noexpr -nohex -nodec inputs/salsa20_map.v' --
+
+1. Executing SLANG frontend.
+Top level design units:
+    salsa20
+
+
+Build succeeded: 0 errors, 0 warnings
+
+1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\salsa20.$1699'.
+Found and cleaned up 1 empty switch in `\salsa20.$1603'.
+Found and cleaned up 1 empty switch in `\salsa20.$1546'.
+Found and cleaned up 1 empty switch in `\salsa20.$1533'.
+Found and cleaned up 1 empty switch in `\salsa20.$1526'.
+Found and cleaned up 1 empty switch in `\salsa20.$1519'.
+Found and cleaned up 1 empty switch in `\salsa20.$1501'.
+Found and cleaned up 1 empty switch in `\salsa20.$1362'.
+Found and cleaned up 1 empty switch in `\salsa20.$1348'.
+Found and cleaned up 1 empty switch in `\salsa20.$206'.
+Found and cleaned up 1 empty switch in `\salsa20.$100'.
+Removing empty process `salsa20.$79'.
+Removing empty process `salsa20.$57'.
+Removing empty process `salsa20.$35'.
+Removing empty process `salsa20.$13'.
+Cleaned up 11 empty switches.
+<suppressed ~409 debug messages>
+
+1.2. Executing TRIBUF pass.
+
+1.3. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $1526 in module salsa20.
+Marked 1 switch rules as full_case in process $1519 in module salsa20.
+Marked 1 switch rules as full_case in process $1501 in module salsa20.
+Marked 6 switch rules as full_case in process $1362 in module salsa20.
+Marked 27 switch rules as full_case in process $100 in module salsa20.
+Marked 6 switch rules as full_case in process $1699 in module salsa20.
+Marked 31 switch rules as full_case in process $1603 in module salsa20.
+Marked 6 switch rules as full_case in process $1546 in module salsa20.
+Marked 2 switch rules as full_case in process $1533 in module salsa20.
+Removed a total of 0 dead cases.
+
+1.4. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 193 redundant assignments.
+Promoted 0 assignments to connections.
+
+1.5. Executing PROC_INIT pass (extract init attributes).
+
+1.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~153 debug messages>
+
+1.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\salsa20.$1526'.
+     1/4: $core.dr_ctr_we$1531
+     2/4: $core.dr_ctr_new$1530
+     3/4: $core.dr_ctr_we$1528
+     4/4: $core.dr_ctr_new$1527
+Creating decoders for process `\salsa20.$1519'.
+     1/4: $core.qr_ctr_we$1524
+     2/4: $core.qr_ctr_new$1523
+     3/4: $core.qr_ctr_we$1521
+     4/4: $core.qr_ctr_new$1520
+Creating decoders for process `\salsa20.$1501'.
+     1/16: $core.qr3_d$1517
+     2/16: $core.qr3_c$1516
+     3/16: $core.qr3_b$1515
+     4/16: $core.qr3_a$1514
+     5/16: $core.qr2_d$1513
+     6/16: $core.qr2_c$1512
+     7/16: $core.qr2_b$1511
+     8/16: $core.qr2_a$1510
+     9/16: $core.qr1_d$1509
+    10/16: $core.qr1_c$1508
+    11/16: $core.qr1_b$1507
+    12/16: $core.qr1_a$1506
+    13/16: $core.qr0_d$1505
+    14/16: $core.qr0_c$1504
+    15/16: $core.qr0_b$1503
+    16/16: $core.qr0_a$1502
+Creating decoders for process `\salsa20.$1362'.
+     1/137: $core.x15_we$1402
+     2/137: $core.x15_new$1401
+     3/137: $core.x14_we$1400
+     4/137: $core.x14_new$1399
+     5/137: $core.x13_we$1398
+     6/137: $core.x13_new$1397
+     7/137: $core.x12_we$1396
+     8/137: $core.x12_new$1395
+     9/137: $core.x11_we$1394
+    10/137: $core.x11_new$1393
+    11/137: $core.x10_we$1392
+    12/137: $core.x10_new$1391
+    13/137: $core.x9_we$1390
+    14/137: $core.x9_new$1389
+    15/137: $core.x8_we$1388
+    16/137: $core.x8_new$1387
+    17/137: $core.x7_we$1386
+    18/137: $core.x7_new$1385
+    19/137: $core.x6_we$1384
+    20/137: $core.x6_new$1383
+    21/137: $core.x5_we$1382
+    22/137: $core.x5_new$1381
+    23/137: $core.x4_we$1380
+    24/137: $core.x4_new$1379
+    25/137: $core.x3_we$1378
+    26/137: $core.x3_new$1377
+    27/137: $core.x2_we$1376
+    28/137: $core.x2_new$1375
+    29/137: $core.x1_we$1374
+    30/137: $core.x1_new$1373
+    31/137: $core.x0_we$1372
+    32/137: $core.x0_new$1371
+    33/137: $core.x15_we$1434
+    34/137: $core.x15_new$1433
+    35/137: $core.x14_we$1432
+    36/137: $core.x14_new$1431
+    37/137: $core.x13_we$1430
+    38/137: $core.x13_new$1429
+    39/137: $core.x12_we$1428
+    40/137: $core.x12_new$1427
+    41/137: $core.x11_we$1426
+    42/137: $core.x11_new$1425
+    43/137: $core.x10_we$1424
+    44/137: $core.x10_new$1423
+    45/137: $core.x9_we$1422
+    46/137: $core.x9_new$1421
+    47/137: $core.x8_we$1420
+    48/137: $core.x8_new$1419
+    49/137: $core.x7_we$1418
+    50/137: $core.x7_new$1417
+    51/137: $core.x6_we$1416
+    52/137: $core.x6_new$1415
+    53/137: $core.x5_we$1414
+    54/137: $core.x5_new$1413
+    55/137: $core.x4_we$1412
+    56/137: $core.x4_new$1411
+    57/137: $core.x3_we$1410
+    58/137: $core.x3_new$1409
+    59/137: $core.x2_we$1408
+    60/137: $core.x2_new$1407
+    61/137: $core.x1_we$1406
+    62/137: $core.x1_new$1405
+    63/137: $core.x0_we$1404
+    64/137: $core.x0_new$1403
+    65/137: $core.x15_we$1483
+    66/137: $core.x15_new$1482
+    67/137: $core.x14_we$1481
+    68/137: $core.x14_new$1480
+    69/137: $core.x13_we$1479
+    70/137: $core.x13_new$1478
+    71/137: $core.x12_we$1477
+    72/137: $core.x12_new$1476
+    73/137: $core.x11_we$1475
+    74/137: $core.x11_new$1474
+    75/137: $core.x10_we$1473
+    76/137: $core.x10_new$1472
+    77/137: $core.x9_we$1471
+    78/137: $core.x9_new$1470
+    79/137: $core.x8_we$1469
+    80/137: $core.x8_new$1468
+    81/137: $core.x7_we$1467
+    82/137: $core.x7_new$1466
+    83/137: $core.x6_we$1465
+    84/137: $core.x6_new$1464
+    85/137: $core.x5_we$1463
+    86/137: $core.x5_new$1462
+    87/137: $core.x4_we$1461
+    88/137: $core.x4_new$1460
+    89/137: $core.x3_we$1459
+    90/137: $core.x3_new$1458
+    91/137: $core.x2_we$1457
+    92/137: $core.x2_new$1456
+    93/137: $core.x1_we$1455
+    94/137: $core.x1_new$1454
+    95/137: $core.x0_we$1453
+    96/137: $core.x0_new$1452
+    97/137: $core.state_logic.new_state_word11$1370
+    98/137: $core.state_logic.new_state_word10$1369
+    99/137: $core.state_logic.new_state_word9$1368
+   100/137: $core.state_logic.new_state_word8$1367
+   101/137: $core.state_logic.new_state_word3$1366
+   102/137: $core.state_logic.new_state_word2$1365
+   103/137: $core.state_logic.new_state_word1$1364
+   104/137: $core.state_logic.new_state_word0$1363
+   105/137: $core.state_logic.new_state_word15$1499
+   106/137: $core.state_logic.new_state_word14$1498
+   107/137: $core.state_logic.new_state_word13$1497
+   108/137: $core.state_logic.new_state_word12$1496
+   109/137: $core.state_logic.new_state_word11$1495
+   110/137: $core.state_logic.new_state_word10$1494
+   111/137: $core.state_logic.new_state_word9$1493
+   112/137: $core.state_logic.new_state_word8$1492
+   113/137: $core.state_logic.new_state_word7$1491
+   114/137: $core.state_logic.new_state_word6$1490
+   115/137: $core.state_logic.new_state_word5$1489
+   116/137: $core.state_logic.new_state_word4$1488
+   117/137: $core.state_logic.new_state_word3$1487
+   118/137: $core.state_logic.new_state_word2$1486
+   119/137: $core.state_logic.new_state_word1$1485
+   120/137: $core.state_logic.new_state_word0$1484
+   121/137: $core.state_we$1451
+   122/137: $core.state15_new$1450
+   123/137: $core.state14_new$1449
+   124/137: $core.state13_new$1448
+   125/137: $core.state12_new$1447
+   126/137: $core.state11_new$1446
+   127/137: $core.state10_new$1445
+   128/137: $core.state9_new$1444
+   129/137: $core.state8_new$1443
+   130/137: $core.state7_new$1442
+   131/137: $core.state6_new$1441
+   132/137: $core.state5_new$1440
+   133/137: $core.state4_new$1439
+   134/137: $core.state3_new$1438
+   135/137: $core.state2_new$1437
+   136/137: $core.state1_new$1436
+   137/137: $core.state0_new$1435
+Creating decoders for process `\salsa20.$1348'.
+     1/12: $core.rounds_new$1360
+     2/12: $core.iv1_new$1359
+     3/12: $core.iv0_new$1358
+     4/12: $core.keylen_new$1357
+     5/12: $core.key7_new$1356
+     6/12: $core.key6_new$1355
+     7/12: $core.key5_new$1354
+     8/12: $core.key4_new$1353
+     9/12: $core.key3_new$1352
+    10/12: $core.key2_new$1351
+    11/12: $core.key1_new$1350
+    12/12: $core.key0_new$1349
+Creating decoders for process `\salsa20.$206'.
+     1/99: $1313
+     2/99: $1279
+     3/99: $1280
+     4/99: $1245
+     5/99: $1246
+     6/99: $1211
+     7/99: $1212
+     8/99: $1177
+     9/99: $1178
+    10/99: $1143
+    11/99: $1144
+    12/99: $1109
+    13/99: $1110
+    14/99: $1075
+    15/99: $1076
+    16/99: $1041
+    17/99: $1042
+    18/99: $1007
+    19/99: $1008
+    20/99: $973
+    21/99: $974
+    22/99: $939
+    23/99: $940
+    24/99: $905
+    25/99: $906
+    26/99: $871
+    27/99: $872
+    28/99: $837
+    29/99: $838
+    30/99: $803
+    31/99: $804
+    32/99: $769
+    33/99: $770
+    34/99: $735
+    35/99: $736
+    36/99: $701
+    37/99: $702
+    38/99: $667
+    39/99: $668
+    40/99: $633
+    41/99: $634
+    42/99: $599
+    43/99: $600
+    44/99: $565
+    45/99: $566
+    46/99: $531
+    47/99: $532
+    48/99: $497
+    49/99: $498
+    50/99: $463
+    51/99: $464
+    52/99: $429
+    53/99: $430
+    54/99: $395
+    55/99: $396
+    56/99: $361
+    57/99: $362
+    58/99: $327
+    59/99: $328
+    60/99: $293
+    61/99: $294
+    62/99: $259
+    63/99: $260
+    64/99: $core.data_out_logic.lsb_block_state15$257
+    65/99: $core.data_out_logic.lsb_block_state14$256
+    66/99: $core.data_out_logic.lsb_block_state13$255
+    67/99: $core.data_out_logic.lsb_block_state12$254
+    68/99: $core.data_out_logic.lsb_block_state11$253
+    69/99: $core.data_out_logic.lsb_block_state10$252
+    70/99: $core.data_out_logic.lsb_block_state9$251
+    71/99: $core.data_out_logic.lsb_block_state8$250
+    72/99: $core.data_out_logic.lsb_block_state7$249
+    73/99: $core.data_out_logic.lsb_block_state6$248
+    74/99: $core.data_out_logic.lsb_block_state5$247
+    75/99: $core.data_out_logic.lsb_block_state4$246
+    76/99: $core.data_out_logic.lsb_block_state3$245
+    77/99: $core.data_out_logic.lsb_block_state2$244
+    78/99: $core.data_out_logic.lsb_block_state1$243
+    79/99: $core.data_out_logic.lsb_block_state0$242
+    80/99: $core.data_out_logic.msb_block_state15$241
+    81/99: $core.data_out_logic.msb_block_state14$240
+    82/99: $core.data_out_logic.msb_block_state13$239
+    83/99: $core.data_out_logic.msb_block_state12$238
+    84/99: $core.data_out_logic.msb_block_state11$237
+    85/99: $core.data_out_logic.msb_block_state10$236
+    86/99: $core.data_out_logic.msb_block_state9$235
+    87/99: $core.data_out_logic.msb_block_state8$234
+    88/99: $core.data_out_logic.msb_block_state7$233
+    89/99: $core.data_out_logic.msb_block_state6$232
+    90/99: $core.data_out_logic.msb_block_state5$231
+    91/99: $core.data_out_logic.msb_block_state4$230
+    92/99: $core.data_out_logic.msb_block_state3$229
+    93/99: $core.data_out_logic.msb_block_state2$228
+    94/99: $core.data_out_logic.msb_block_state1$227
+    95/99: $core.data_out_logic.msb_block_state0$226
+    96/99: $core.data_out_we$225
+    97/99: $core.data_out_new$224
+    98/99: $core.data_out_logic.lsb_block_state$258
+    99/99: $1314
+Creating decoders for process `\salsa20.$100'.
+     1/104: $core.salsa20_ctrl_reg$153
+     2/104: $core.block1_ctr_reg$152
+     3/104: $core.block0_ctr_reg$151
+     4/104: $core.dr_ctr_reg$150
+     5/104: $core.qr_ctr_reg$149
+     6/104: $core.data_out_valid_reg$148
+     7/104: $core.data_out_reg$147
+     8/104: $core.x15_reg$146
+     9/104: $core.x14_reg$145
+    10/104: $core.x13_reg$144
+    11/104: $core.x12_reg$143
+    12/104: $core.x11_reg$142
+    13/104: $core.x10_reg$141
+    14/104: $core.x9_reg$140
+    15/104: $core.x8_reg$139
+    16/104: $core.x7_reg$138
+    17/104: $core.x6_reg$137
+    18/104: $core.x5_reg$136
+    19/104: $core.x4_reg$135
+    20/104: $core.x3_reg$134
+    21/104: $core.x2_reg$133
+    22/104: $core.x1_reg$132
+    23/104: $core.x0_reg$131
+    24/104: $core.state15_reg$130
+    25/104: $core.state14_reg$129
+    26/104: $core.state13_reg$128
+    27/104: $core.state12_reg$127
+    28/104: $core.state11_reg$126
+    29/104: $core.state10_reg$125
+    30/104: $core.state9_reg$124
+    31/104: $core.state8_reg$123
+    32/104: $core.state7_reg$122
+    33/104: $core.state6_reg$121
+    34/104: $core.state5_reg$120
+    35/104: $core.state4_reg$119
+    36/104: $core.state3_reg$118
+    37/104: $core.state2_reg$117
+    38/104: $core.state1_reg$116
+    39/104: $core.state0_reg$115
+    40/104: $core.data_in_reg$114
+    41/104: $core.rounds_reg$113
+    42/104: $core.iv1_reg$112
+    43/104: $core.iv0_reg$111
+    44/104: $core.keylen_reg$110
+    45/104: $core.key7_reg$109
+    46/104: $core.key6_reg$108
+    47/104: $core.key5_reg$107
+    48/104: $core.key4_reg$106
+    49/104: $core.key3_reg$105
+    50/104: $core.key2_reg$104
+    51/104: $core.key1_reg$103
+    52/104: $core.key0_reg$102
+    53/104: $core.salsa20_ctrl_reg$205
+    54/104: $core.block1_ctr_reg$204
+    55/104: $core.block0_ctr_reg$203
+    56/104: $core.dr_ctr_reg$202
+    57/104: $core.qr_ctr_reg$201
+    58/104: $core.data_out_valid_reg$200
+    59/104: $core.data_out_reg$199
+    60/104: $core.data_in_reg$198
+    61/104: $core.rounds_reg$197
+    62/104: $core.x15_reg$196
+    63/104: $core.x14_reg$195
+    64/104: $core.x13_reg$194
+    65/104: $core.x12_reg$193
+    66/104: $core.x11_reg$192
+    67/104: $core.x10_reg$191
+    68/104: $core.x9_reg$190
+    69/104: $core.x8_reg$189
+    70/104: $core.x7_reg$188
+    71/104: $core.x6_reg$187
+    72/104: $core.x5_reg$186
+    73/104: $core.x4_reg$185
+    74/104: $core.x3_reg$184
+    75/104: $core.x2_reg$183
+    76/104: $core.x1_reg$182
+    77/104: $core.x0_reg$181
+    78/104: $core.state15_reg$180
+    79/104: $core.state14_reg$179
+    80/104: $core.state13_reg$178
+    81/104: $core.state12_reg$177
+    82/104: $core.state11_reg$176
+    83/104: $core.state10_reg$175
+    84/104: $core.state9_reg$174
+    85/104: $core.state8_reg$173
+    86/104: $core.state7_reg$172
+    87/104: $core.state6_reg$171
+    88/104: $core.state5_reg$170
+    89/104: $core.state4_reg$169
+    90/104: $core.state3_reg$168
+    91/104: $core.state2_reg$167
+    92/104: $core.state1_reg$166
+    93/104: $core.state0_reg$165
+    94/104: $core.iv1_reg$164
+    95/104: $core.iv0_reg$163
+    96/104: $core.key7_reg$161
+    97/104: $core.key6_reg$160
+    98/104: $core.key5_reg$159
+    99/104: $core.key4_reg$158
+   100/104: $core.key3_reg$157
+   101/104: $core.key2_reg$156
+   102/104: $core.key1_reg$155
+   103/104: $core.key0_reg$154
+   104/104: $core.keylen_reg$162
+Creating decoders for process `\salsa20.$1699'.
+     1/94: $tmp_error$1731
+     2/94: $tmp_read_data$1730
+     3/94: $tmp_error$1762
+     4/94: $tmp_error$1729
+     5/94: $data_in15_we$1728
+     6/94: $data_in14_we$1727
+     7/94: $data_in13_we$1726
+     8/94: $data_in12_we$1725
+     9/94: $data_in11_we$1724
+    10/94: $data_in10_we$1723
+    11/94: $data_in9_we$1722
+    12/94: $data_in8_we$1721
+    13/94: $data_in7_we$1720
+    14/94: $data_in6_we$1719
+    15/94: $data_in5_we$1718
+    16/94: $data_in4_we$1717
+    17/94: $data_in3_we$1716
+    18/94: $data_in2_we$1715
+    19/94: $data_in1_we$1714
+    20/94: $data_in0_we$1713
+    21/94: $iv1_we$1712
+    22/94: $iv0_we$1711
+    23/94: $key7_we$1710
+    24/94: $key6_we$1709
+    25/94: $key5_we$1708
+    26/94: $key4_we$1707
+    27/94: $key3_we$1706
+    28/94: $key2_we$1705
+    29/94: $key1_we$1704
+    30/94: $key0_we$1703
+    31/94: $rounds_we$1702
+    32/94: $keylen_we$1701
+    33/94: $ctrl_we$1700
+    34/94: $tmp_read_data$1761
+    35/94: $data_in15_we$1760
+    36/94: $data_in14_we$1759
+    37/94: $data_in13_we$1758
+    38/94: $data_in12_we$1757
+    39/94: $data_in11_we$1756
+    40/94: $data_in10_we$1755
+    41/94: $data_in9_we$1754
+    42/94: $data_in8_we$1753
+    43/94: $data_in7_we$1752
+    44/94: $data_in6_we$1751
+    45/94: $data_in5_we$1750
+    46/94: $data_in4_we$1749
+    47/94: $data_in3_we$1748
+    48/94: $data_in2_we$1747
+    49/94: $data_in1_we$1746
+    50/94: $data_in0_we$1745
+    51/94: $iv1_we$1744
+    52/94: $iv0_we$1743
+    53/94: $key7_we$1742
+    54/94: $key6_we$1741
+    55/94: $key5_we$1740
+    56/94: $key4_we$1739
+    57/94: $key3_we$1738
+    58/94: $key2_we$1737
+    59/94: $key1_we$1736
+    60/94: $key0_we$1735
+    61/94: $rounds_we$1734
+    62/94: $keylen_we$1733
+    63/94: $ctrl_we$1732
+    64/94: $tmp_error$1793
+    65/94: $tmp_read_data$1792
+    66/94: $data_in15_we$1791
+    67/94: $data_in14_we$1790
+    68/94: $data_in13_we$1789
+    69/94: $data_in12_we$1788
+    70/94: $data_in11_we$1787
+    71/94: $data_in10_we$1786
+    72/94: $data_in9_we$1785
+    73/94: $data_in8_we$1784
+    74/94: $data_in7_we$1783
+    75/94: $data_in6_we$1782
+    76/94: $data_in5_we$1781
+    77/94: $data_in4_we$1780
+    78/94: $data_in3_we$1779
+    79/94: $data_in2_we$1778
+    80/94: $data_in1_we$1777
+    81/94: $data_in0_we$1776
+    82/94: $iv1_we$1775
+    83/94: $iv0_we$1774
+    84/94: $key7_we$1773
+    85/94: $key6_we$1772
+    86/94: $key5_we$1771
+    87/94: $key4_we$1770
+    88/94: $key3_we$1769
+    89/94: $key2_we$1768
+    90/94: $key1_we$1767
+    91/94: $key0_we$1766
+    92/94: $rounds_we$1765
+    93/94: $keylen_we$1764
+    94/94: $ctrl_we$1763
+Creating decoders for process `\salsa20.$1603'.
+     1/94: $data_out15_reg$1650
+     2/94: $data_out14_reg$1649
+     3/94: $data_out13_reg$1648
+     4/94: $data_out12_reg$1647
+     5/94: $data_out11_reg$1646
+     6/94: $data_out10_reg$1645
+     7/94: $data_out9_reg$1644
+     8/94: $data_out8_reg$1643
+     9/94: $data_out7_reg$1642
+    10/94: $data_out6_reg$1641
+    11/94: $data_out5_reg$1640
+    12/94: $data_out4_reg$1639
+    13/94: $data_out3_reg$1638
+    14/94: $data_out2_reg$1637
+    15/94: $data_out1_reg$1636
+    16/94: $data_out0_reg$1635
+    17/94: $data_in15_reg$1634
+    18/94: $data_in14_reg$1633
+    19/94: $data_in13_reg$1632
+    20/94: $data_in12_reg$1631
+    21/94: $data_in11_reg$1630
+    22/94: $data_in10_reg$1629
+    23/94: $data_in9_reg$1628
+    24/94: $data_in8_reg$1627
+    25/94: $data_in7_reg$1626
+    26/94: $data_in6_reg$1625
+    27/94: $data_in5_reg$1624
+    28/94: $data_in4_reg$1623
+    29/94: $data_in3_reg$1622
+    30/94: $data_in2_reg$1621
+    31/94: $data_in1_reg$1620
+    32/94: $data_in0_reg$1619
+    33/94: $iv1_reg$1618
+    34/94: $iv0_reg$1617
+    35/94: $key7_reg$1616
+    36/94: $key6_reg$1615
+    37/94: $key5_reg$1614
+    38/94: $key4_reg$1613
+    39/94: $key3_reg$1612
+    40/94: $key2_reg$1611
+    41/94: $key1_reg$1610
+    42/94: $key0_reg$1609
+    43/94: $rounds_reg$1608
+    44/94: $keylen_reg$1607
+    45/94: $next_reg$1606
+    46/94: $init_reg$1605
+    47/94: $data_out15_reg$1698
+    48/94: $data_out14_reg$1697
+    49/94: $data_out13_reg$1696
+    50/94: $data_out12_reg$1695
+    51/94: $data_out11_reg$1694
+    52/94: $data_out10_reg$1693
+    53/94: $data_out9_reg$1692
+    54/94: $data_out8_reg$1691
+    55/94: $data_out7_reg$1690
+    56/94: $data_out6_reg$1689
+    57/94: $data_out5_reg$1688
+    58/94: $data_out4_reg$1687
+    59/94: $data_out3_reg$1686
+    60/94: $data_out2_reg$1685
+    61/94: $data_out1_reg$1684
+    62/94: $data_out0_reg$1683
+    63/94: $data_in15_reg$1682
+    64/94: $data_in14_reg$1681
+    65/94: $data_in13_reg$1680
+    66/94: $data_in12_reg$1679
+    67/94: $data_in11_reg$1678
+    68/94: $data_in10_reg$1677
+    69/94: $data_in9_reg$1676
+    70/94: $data_in8_reg$1675
+    71/94: $data_in7_reg$1674
+    72/94: $data_in6_reg$1673
+    73/94: $data_in5_reg$1672
+    74/94: $data_in4_reg$1671
+    75/94: $data_in3_reg$1670
+    76/94: $data_in2_reg$1669
+    77/94: $data_in1_reg$1668
+    78/94: $data_in0_reg$1667
+    79/94: $iv1_reg$1666
+    80/94: $iv0_reg$1665
+    81/94: $key7_reg$1664
+    82/94: $key6_reg$1663
+    83/94: $key5_reg$1662
+    84/94: $key4_reg$1661
+    85/94: $key3_reg$1660
+    86/94: $key2_reg$1659
+    87/94: $key1_reg$1658
+    88/94: $key0_reg$1657
+    89/94: $data_out_valid_reg$1656
+    90/94: $rounds_reg$1655
+    91/94: $keylen_reg$1654
+    92/94: $ready_reg$1653
+    93/94: $next_reg$1652
+    94/94: $init_reg$1651
+Creating decoders for process `\salsa20.$1546'.
+     1/40: $core.salsa20_ctrl_we$1565
+     2/40: $core.salsa20_ctrl_new$1564
+     3/40: $core.block_ctr_inc$1563
+     4/40: $core.data_out_valid_we$1562
+     5/40: $core.data_out_valid_new$1561
+     6/40: $core.data_in_we$1560
+     7/40: $core.salsa20_ctrl_we$1572
+     8/40: $core.salsa20_ctrl_new$1571
+     9/40: $core.data_out_valid_we$1568
+    10/40: $core.data_out_valid_new$1567
+    11/40: $core.data_in_we$1566
+    12/40: $core.sample_params$1573
+    13/40: $core.block_ctr_rst$1570
+    14/40: $core.block_ctr_inc$1569
+    15/40: $core.salsa20_ctrl_we$1556
+    16/40: $core.salsa20_ctrl_new$1555
+    17/40: $core.salsa20_ctrl_we$1559
+    18/40: $core.salsa20_ctrl_new$1558
+    19/40: $core.dr_ctr_inc$1557
+    20/40: $core.sample_params$1551
+    21/40: $core.salsa20_ctrl_we$1550
+    22/40: $core.salsa20_ctrl_new$1549
+    23/40: $core.block_ctr_rst$1548
+    24/40: $core.data_in_we$1547
+    25/40: $core.ready_wire$1589
+    26/40: $core.update_output$1588
+    27/40: $core.update_state$1587
+    28/40: $core.init_state$1586
+    29/40: $core.sample_params$1585
+    30/40: $core.salsa20_ctrl_we$1584
+    31/40: $core.salsa20_ctrl_new$1583
+    32/40: $core.block_ctr_rst$1582
+    33/40: $core.block_ctr_inc$1581
+    34/40: $core.dr_ctr_rst$1580
+    35/40: $core.dr_ctr_inc$1579
+    36/40: $core.qr_ctr_rst$1578
+    37/40: $core.qr_ctr_inc$1577
+    38/40: $core.data_out_valid_we$1576
+    39/40: $core.data_out_valid_new$1575
+    40/40: $core.data_in_we$1574
+Creating decoders for process `\salsa20.$1533'.
+     1/8: $core.block1_ctr_we$1540
+     2/8: $core.block1_ctr_new$1539
+     3/8: $core.block1_ctr_we$1544
+     4/8: $core.block1_ctr_new$1543
+     5/8: $core.block0_ctr_we$1542
+     6/8: $core.block0_ctr_new$1541
+     7/8: $core.block1_ctr_we$1535
+     8/8: $core.block0_ctr_we$1534
+
+1.8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\salsa20.$1526'.
+Removing empty process `salsa20.$1526'.
+Found and cleaned up 3 empty switches in `\salsa20.$1519'.
+Removing empty process `salsa20.$1519'.
+Found and cleaned up 1 empty switch in `\salsa20.$1501'.
+Removing empty process `salsa20.$1501'.
+Found and cleaned up 7 empty switches in `\salsa20.$1362'.
+Removing empty process `salsa20.$1362'.
+Found and cleaned up 1 empty switch in `\salsa20.$1348'.
+Removing empty process `salsa20.$1348'.
+Found and cleaned up 1 empty switch in `\salsa20.$206'.
+Removing empty process `salsa20.$206'.
+Found and cleaned up 53 empty switches in `\salsa20.$100'.
+Removing empty process `salsa20.$100'.
+Found and cleaned up 7 empty switches in `\salsa20.$1699'.
+Removing empty process `salsa20.$1699'.
+Found and cleaned up 61 empty switches in `\salsa20.$1603'.
+Removing empty process `salsa20.$1603'.
+Found and cleaned up 11 empty switches in `\salsa20.$1546'.
+Removing empty process `salsa20.$1546'.
+Found and cleaned up 5 empty switches in `\salsa20.$1533'.
+Removing empty process `salsa20.$1533'.
+Cleaned up 153 empty switches.
+
+1.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+<suppressed ~262 debug messages>
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \salsa20
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \salsa20
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+
+2.3. Executing CHECK pass (checking for obvious problems).
+Checking module salsa20...
+Found and reported 0 problems.
+
+2.4. Executing FLATTEN pass (flatten design).
+
+2.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+
+2.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+Removed 1139 unused cells and 1809 unused wires.
+<suppressed ~1290 debug messages>
+
+2.7. Executing CHECK pass (checking for obvious problems).
+Checking module salsa20...
+Found and reported 0 problems.
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\salsa20'.
+Computing hashes of 1201 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Computing hashes of 1033 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+<suppressed ~504 debug messages>
+Removed a total of 168 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \salsa20..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$393.
+    dead port 1/2 on $mux $procmux$399.
+    dead port 1/2 on $mux $procmux$405.
+    dead port 1/2 on $mux $procmux$411.
+    dead port 1/2 on $mux $procmux$417.
+    dead port 1/2 on $mux $procmux$423.
+    dead port 1/2 on $mux $procmux$429.
+    dead port 1/2 on $mux $procmux$435.
+    dead port 1/2 on $mux $procmux$441.
+    dead port 1/2 on $mux $procmux$447.
+    dead port 1/2 on $mux $procmux$453.
+    dead port 1/2 on $mux $procmux$459.
+    dead port 1/2 on $mux $procmux$465.
+    dead port 1/2 on $mux $procmux$471.
+    dead port 1/2 on $mux $procmux$477.
+    dead port 1/2 on $mux $procmux$483.
+    dead port 1/2 on $mux $procmux$489.
+    dead port 1/2 on $mux $procmux$495.
+    dead port 1/2 on $mux $procmux$501.
+    dead port 1/2 on $mux $procmux$507.
+    dead port 1/2 on $mux $procmux$513.
+    dead port 2/2 on $mux $procmux$679.
+    dead port 2/2 on $mux $procmux$685.
+    dead port 2/2 on $mux $procmux$691.
+    dead port 2/2 on $mux $procmux$697.
+    dead port 2/2 on $mux $procmux$702.
+    dead port 2/2 on $mux $procmux$708.
+    dead port 2/2 on $mux $procmux$714.
+    dead port 2/2 on $mux $procmux$719.
+    dead port 2/2 on $mux $procmux$102.
+    dead port 1/2 on $mux $procmux$105.
+    dead port 2/2 on $mux $procmux$110.
+    dead port 1/2 on $mux $procmux$113.
+    dead port 2/2 on $mux $procmux$853.
+    dead port 2/2 on $mux $procmux$855.
+    dead port 2/2 on $mux $procmux$857.
+    dead port 2/2 on $mux $procmux$859.
+    dead port 2/2 on $mux $procmux$861.
+    dead port 2/2 on $mux $procmux$863.
+    dead port 2/2 on $mux $procmux$865.
+    dead port 2/2 on $mux $procmux$867.
+    dead port 2/2 on $mux $procmux$869.
+    dead port 2/2 on $mux $procmux$871.
+    dead port 2/2 on $mux $procmux$873.
+    dead port 2/2 on $mux $procmux$875.
+    dead port 2/2 on $mux $procmux$118.
+    dead port 1/2 on $mux $procmux$121.
+    dead port 2/2 on $mux $procmux$3329.
+    dead port 2/2 on $mux $procmux$3325.
+    dead port 2/2 on $mux $procmux$126.
+    dead port 1/2 on $mux $procmux$129.
+    dead port 2/2 on $mux $procmux$134.
+    dead port 1/2 on $mux $procmux$137.
+    dead port 2/2 on $mux $procmux$142.
+    dead port 1/2 on $mux $procmux$145.
+    dead port 2/2 on $mux $procmux$1079.
+    dead port 2/2 on $mux $procmux$1085.
+    dead port 2/2 on $mux $procmux$1091.
+    dead port 2/2 on $mux $procmux$1097.
+    dead port 2/2 on $mux $procmux$1103.
+    dead port 2/2 on $mux $procmux$1109.
+    dead port 2/2 on $mux $procmux$1115.
+    dead port 2/2 on $mux $procmux$1121.
+    dead port 2/2 on $mux $procmux$1127.
+    dead port 2/2 on $mux $procmux$1133.
+    dead port 2/2 on $mux $procmux$1139.
+    dead port 2/2 on $mux $procmux$1145.
+    dead port 2/2 on $mux $procmux$1151.
+    dead port 2/2 on $mux $procmux$1157.
+    dead port 2/2 on $mux $procmux$1163.
+    dead port 2/2 on $mux $procmux$1169.
+    dead port 2/2 on $mux $procmux$1175.
+    dead port 2/2 on $mux $procmux$1181.
+    dead port 2/2 on $mux $procmux$1187.
+    dead port 2/2 on $mux $procmux$1193.
+    dead port 2/2 on $mux $procmux$1199.
+    dead port 2/2 on $mux $procmux$1205.
+    dead port 2/2 on $mux $procmux$1211.
+    dead port 2/2 on $mux $procmux$1217.
+    dead port 2/2 on $mux $procmux$1223.
+    dead port 2/2 on $mux $procmux$1229.
+    dead port 2/2 on $mux $procmux$1235.
+    dead port 2/2 on $mux $procmux$1241.
+    dead port 2/2 on $mux $procmux$1247.
+    dead port 2/2 on $mux $procmux$1253.
+    dead port 2/2 on $mux $procmux$1259.
+    dead port 2/2 on $mux $procmux$1265.
+    dead port 2/2 on $mux $procmux$1271.
+    dead port 2/2 on $mux $procmux$1277.
+    dead port 2/2 on $mux $procmux$1283.
+    dead port 2/2 on $mux $procmux$1289.
+    dead port 2/2 on $mux $procmux$1295.
+    dead port 2/2 on $mux $procmux$1301.
+    dead port 2/2 on $mux $procmux$1307.
+    dead port 2/2 on $mux $procmux$1313.
+    dead port 2/2 on $mux $procmux$1318.
+    dead port 2/2 on $mux $procmux$1323.
+    dead port 2/2 on $mux $procmux$1328.
+    dead port 2/2 on $mux $procmux$1333.
+    dead port 2/2 on $mux $procmux$1338.
+    dead port 2/2 on $mux $procmux$1343.
+    dead port 2/2 on $mux $procmux$1348.
+    dead port 2/2 on $mux $procmux$1353.
+    dead port 2/2 on $mux $procmux$1358.
+    dead port 2/2 on $mux $procmux$1363.
+    dead port 2/2 on $mux $procmux$1368.
+    dead port 2/2 on $mux $procmux$1373.
+    dead port 1/2 on $mux $procmux$1616.
+    dead port 2/2 on $mux $procmux$1618.
+    dead port 2/2 on $mux $procmux$150.
+    dead port 1/2 on $mux $procmux$153.
+    dead port 2/2 on $mux $procmux$158.
+    dead port 1/2 on $mux $procmux$161.
+    dead port 2/2 on $mux $procmux$166.
+    dead port 1/2 on $mux $procmux$169.
+    dead port 2/2 on $mux $procmux$174.
+    dead port 1/2 on $mux $procmux$177.
+    dead port 2/2 on $mux $procmux$182.
+    dead port 1/2 on $mux $procmux$185.
+    dead port 2/2 on $mux $procmux$190.
+    dead port 1/2 on $mux $procmux$193.
+    dead port 2/2 on $mux $procmux$198.
+    dead port 1/2 on $mux $procmux$201.
+    dead port 2/2 on $mux $procmux$70.
+    dead port 2/2 on $mux $procmux$206.
+    dead port 1/2 on $mux $procmux$209.
+    dead port 1/2 on $mux $procmux$1653.
+    dead port 2/2 on $mux $procmux$1655.
+    dead port 2/2 on $mux $procmux$1662.
+    dead port 1/2 on $mux $procmux$73.
+    dead port 2/2 on $mux $procmux$214.
+    dead port 1/2 on $mux $procmux$217.
+    dead port 2/2 on $mux $procmux$222.
+    dead port 1/2 on $mux $procmux$225.
+    dead port 2/2 on $mux $procmux$230.
+    dead port 1/2 on $mux $procmux$233.
+    dead port 2/2 on $mux $procmux$1696.
+    dead port 2/2 on $mux $procmux$1698.
+    dead port 2/2 on $mux $procmux$78.
+    dead port 2/2 on $mux $procmux$1704.
+    dead port 2/2 on $mux $procmux$1706.
+    dead port 2/2 on $mux $procmux$238.
+    dead port 2/2 on $mux $procmux$1713.
+    dead port 2/2 on $mux $procmux$1715.
+    dead port 1/2 on $mux $procmux$241.
+    dead port 2/2 on $mux $procmux$1723.
+    dead port 2/2 on $mux $procmux$1725.
+    dead port 2/2 on $mux $procmux$1734.
+    dead port 2/2 on $mux $procmux$1736.
+    dead port 1/2 on $mux $procmux$81.
+    dead port 2/2 on $mux $procmux$1746.
+    dead port 2/2 on $mux $procmux$1748.
+    dead port 2/2 on $mux $procmux$246.
+    dead port 2/2 on $mux $procmux$1759.
+    dead port 2/2 on $mux $procmux$1761.
+    dead port 1/2 on $mux $procmux$249.
+    dead port 2/2 on $mux $procmux$1773.
+    dead port 2/2 on $mux $procmux$1775.
+    dead port 2/2 on $mux $procmux$1788.
+    dead port 2/2 on $mux $procmux$1790.
+    dead port 2/2 on $mux $procmux$1804.
+    dead port 2/2 on $mux $procmux$1806.
+    dead port 2/2 on $mux $procmux$254.
+    dead port 2/2 on $mux $procmux$1821.
+    dead port 2/2 on $mux $procmux$1823.
+    dead port 1/2 on $mux $procmux$257.
+    dead port 2/2 on $mux $procmux$1839.
+    dead port 2/2 on $mux $procmux$1841.
+    dead port 2/2 on $mux $procmux$1858.
+    dead port 2/2 on $mux $procmux$1860.
+    dead port 2/2 on $mux $procmux$1878.
+    dead port 2/2 on $mux $procmux$1880.
+    dead port 2/2 on $mux $procmux$262.
+    dead port 2/2 on $mux $procmux$1899.
+    dead port 2/2 on $mux $procmux$1901.
+    dead port 1/2 on $mux $procmux$265.
+    dead port 2/2 on $mux $procmux$1921.
+    dead port 2/2 on $mux $procmux$1923.
+    dead port 2/2 on $mux $procmux$1944.
+    dead port 2/2 on $mux $procmux$1946.
+    dead port 2/2 on $mux $procmux$86.
+    dead port 2/2 on $mux $procmux$1968.
+    dead port 2/2 on $mux $procmux$1970.
+    dead port 2/2 on $mux $procmux$270.
+    dead port 2/2 on $mux $procmux$1993.
+    dead port 2/2 on $mux $procmux$1995.
+    dead port 1/2 on $mux $procmux$273.
+    dead port 2/2 on $mux $procmux$2019.
+    dead port 2/2 on $mux $procmux$2021.
+    dead port 2/2 on $mux $procmux$2046.
+    dead port 2/2 on $mux $procmux$2048.
+    dead port 1/2 on $mux $procmux$89.
+    dead port 2/2 on $mux $procmux$2074.
+    dead port 2/2 on $mux $procmux$2076.
+    dead port 2/2 on $mux $procmux$278.
+    dead port 2/2 on $mux $procmux$2103.
+    dead port 2/2 on $mux $procmux$2105.
+    dead port 1/2 on $mux $procmux$281.
+    dead port 2/2 on $mux $procmux$2133.
+    dead port 2/2 on $mux $procmux$2135.
+    dead port 2/2 on $mux $procmux$2164.
+    dead port 2/2 on $mux $procmux$2166.
+    dead port 2/2 on $mux $procmux$2196.
+    dead port 2/2 on $mux $procmux$2198.
+    dead port 2/2 on $mux $procmux$286.
+    dead port 2/2 on $mux $procmux$2229.
+    dead port 2/2 on $mux $procmux$2231.
+    dead port 1/2 on $mux $procmux$289.
+    dead port 2/2 on $mux $procmux$2263.
+    dead port 2/2 on $mux $procmux$2265.
+    dead port 2/2 on $mux $procmux$2298.
+    dead port 2/2 on $mux $procmux$2300.
+    dead port 2/2 on $mux $procmux$2334.
+    dead port 2/2 on $mux $procmux$2336.
+    dead port 2/2 on $mux $procmux$2342.
+    dead port 2/2 on $mux $procmux$2348.
+    dead port 2/2 on $mux $procmux$2354.
+    dead port 2/2 on $mux $procmux$2360.
+    dead port 2/2 on $mux $procmux$2366.
+    dead port 2/2 on $mux $procmux$2372.
+    dead port 2/2 on $mux $procmux$2378.
+    dead port 2/2 on $mux $procmux$2384.
+    dead port 2/2 on $mux $procmux$2390.
+    dead port 2/2 on $mux $procmux$2396.
+    dead port 2/2 on $mux $procmux$2402.
+    dead port 2/2 on $mux $procmux$2408.
+    dead port 2/2 on $mux $procmux$2414.
+    dead port 2/2 on $mux $procmux$2420.
+    dead port 2/2 on $mux $procmux$2426.
+    dead port 2/2 on $mux $procmux$2432.
+    dead port 2/2 on $mux $procmux$2438.
+    dead port 2/2 on $mux $procmux$2444.
+    dead port 2/2 on $mux $procmux$2450.
+    dead port 2/2 on $mux $procmux$2456.
+    dead port 2/2 on $mux $procmux$2462.
+    dead port 2/2 on $mux $procmux$2468.
+    dead port 2/2 on $mux $procmux$2474.
+    dead port 2/2 on $mux $procmux$2480.
+    dead port 2/2 on $mux $procmux$2486.
+    dead port 2/2 on $mux $procmux$2492.
+    dead port 2/2 on $mux $procmux$2498.
+    dead port 2/2 on $mux $procmux$2504.
+    dead port 2/2 on $mux $procmux$2510.
+    dead port 2/2 on $mux $procmux$2516.
+    dead port 2/2 on $mux $procmux$2615.
+    dead port 2/2 on $mux $procmux$2621.
+    dead port 2/2 on $mux $procmux$2627.
+    dead port 2/2 on $mux $procmux$2633.
+    dead port 2/2 on $mux $procmux$2639.
+    dead port 2/2 on $mux $procmux$2645.
+    dead port 2/2 on $mux $procmux$2651.
+    dead port 2/2 on $mux $procmux$2657.
+    dead port 2/2 on $mux $procmux$2663.
+    dead port 2/2 on $mux $procmux$2669.
+    dead port 2/2 on $mux $procmux$2675.
+    dead port 2/2 on $mux $procmux$2681.
+    dead port 2/2 on $mux $procmux$2687.
+    dead port 2/2 on $mux $procmux$2693.
+    dead port 2/2 on $mux $procmux$2699.
+    dead port 2/2 on $mux $procmux$2705.
+    dead port 2/2 on $mux $procmux$2711.
+    dead port 2/2 on $mux $procmux$2717.
+    dead port 2/2 on $mux $procmux$2723.
+    dead port 2/2 on $mux $procmux$2729.
+    dead port 2/2 on $mux $procmux$2735.
+    dead port 2/2 on $mux $procmux$2741.
+    dead port 2/2 on $mux $procmux$2747.
+    dead port 2/2 on $mux $procmux$2753.
+    dead port 2/2 on $mux $procmux$2759.
+    dead port 2/2 on $mux $procmux$2765.
+    dead port 2/2 on $mux $procmux$2771.
+    dead port 2/2 on $mux $procmux$2777.
+    dead port 2/2 on $mux $procmux$2783.
+    dead port 2/2 on $mux $procmux$2789.
+    dead port 2/2 on $mux $procmux$2795.
+    dead port 2/2 on $mux $procmux$2801.
+    dead port 2/2 on $mux $procmux$2807.
+    dead port 2/2 on $mux $procmux$2813.
+    dead port 2/2 on $mux $procmux$2819.
+    dead port 2/2 on $mux $procmux$2825.
+    dead port 2/2 on $mux $procmux$2831.
+    dead port 2/2 on $mux $procmux$2837.
+    dead port 2/2 on $mux $procmux$2843.
+    dead port 2/2 on $mux $procmux$2849.
+    dead port 2/2 on $mux $procmux$2855.
+    dead port 2/2 on $mux $procmux$2861.
+    dead port 2/2 on $mux $procmux$2867.
+    dead port 2/2 on $mux $procmux$2873.
+    dead port 2/2 on $mux $procmux$2878.
+    dead port 2/2 on $mux $procmux$2883.
+    dead port 1/2 on $mux $procmux$3080.
+    dead port 2/2 on $mux $procmux$294.
+    dead port 2/2 on $mux $procmux$3082.
+    dead port 1/2 on $mux $procmux$3087.
+    dead port 1/2 on $mux $procmux$297.
+    dead port 2/2 on $mux $procmux$3089.
+    dead port 1/2 on $mux $procmux$3094.
+    dead port 2/2 on $mux $procmux$3096.
+    dead port 1/2 on $mux $procmux$3101.
+    dead port 2/2 on $mux $procmux$94.
+    dead port 2/2 on $mux $procmux$3103.
+    dead port 1/2 on $mux $procmux$3107.
+    dead port 2/2 on $mux $procmux$302.
+    dead port 2/2 on $mux $procmux$3109.
+    dead port 1/2 on $mux $procmux$3114.
+    dead port 1/2 on $mux $procmux$305.
+    dead port 2/2 on $mux $procmux$3116.
+    dead port 2/2 on $mux $procmux$3122.
+    dead port 1/2 on $mux $procmux$97.
+    dead port 2/2 on $mux $procmux$3128.
+    dead port 2/2 on $mux $procmux$310.
+    dead port 2/2 on $mux $procmux$3134.
+    dead port 1/2 on $mux $procmux$313.
+    dead port 2/2 on $mux $procmux$318.
+    dead port 1/2 on $mux $procmux$321.
+    dead port 1/2 on $mux $procmux$327.
+    dead port 1/2 on $mux $procmux$333.
+    dead port 1/2 on $mux $procmux$339.
+    dead port 2/2 on $mux $procmux$3239.
+    dead port 1/2 on $mux $procmux$345.
+    dead port 2/2 on $mux $procmux$3231.
+    dead port 2/2 on $mux $procmux$3223.
+    dead port 1/2 on $mux $procmux$351.
+    dead port 2/2 on $mux $procmux$3215.
+    dead port 2/2 on $mux $procmux$3207.
+    dead port 1/2 on $mux $procmux$357.
+    dead port 2/2 on $mux $procmux$3199.
+    dead port 2/2 on $mux $procmux$3192.
+    dead port 1/2 on $mux $procmux$363.
+    dead port 2/2 on $mux $procmux$3185.
+    dead port 2/2 on $mux $procmux$3178.
+    dead port 1/2 on $mux $procmux$369.
+    dead port 2/2 on $mux $procmux$3176.
+    dead port 2/2 on $mux $procmux$3170.
+    dead port 2/2 on $mux $procmux$3168.
+    dead port 2/2 on $mux $procmux$3162.
+    dead port 1/2 on $mux $procmux$375.
+    dead port 2/2 on $mux $procmux$3156.
+    dead port 2/2 on $mux $procmux$3151.
+    dead port 1/2 on $mux $procmux$381.
+    dead port 2/2 on $mux $procmux$3146.
+    dead port 2/2 on $mux $procmux$3140.
+    dead port 1/2 on $mux $procmux$387.
+Removed 343 multiplexer ports.
+<suppressed ~1046 debug messages>
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \salsa20.
+    New ctrl vector for $pmux cell $procmux$1584: $auto$opt_reduce.cc:137:opt_pmux$3352
+    New ctrl vector for $pmux cell $procmux$163: $auto$opt_reduce.cc:137:opt_pmux$3354
+    New ctrl vector for $pmux cell $procmux$64: $auto$opt_reduce.cc:137:opt_pmux$3356
+    New ctrl vector for $pmux cell $procmux$179: $auto$opt_reduce.cc:137:opt_pmux$3358
+    New ctrl vector for $pmux cell $procmux$67: $auto$opt_reduce.cc:137:opt_pmux$3360
+    New ctrl vector for $pmux cell $procmux$195: $auto$opt_reduce.cc:137:opt_pmux$3362
+    New ctrl vector for $pmux cell $procmux$1666: $auto$opt_reduce.cc:137:opt_pmux$3364
+    New ctrl vector for $pmux cell $procmux$211: $auto$opt_reduce.cc:137:opt_pmux$3366
+    New ctrl vector for $pmux cell $procmux$227: $auto$opt_reduce.cc:137:opt_pmux$3368
+    New ctrl vector for $pmux cell $procmux$28: $auto$opt_reduce.cc:137:opt_pmux$3370
+    New ctrl vector for $pmux cell $procmux$243: $auto$opt_reduce.cc:137:opt_pmux$3372
+    New ctrl vector for $pmux cell $procmux$83: $auto$opt_reduce.cc:137:opt_pmux$3374
+    New ctrl vector for $pmux cell $procmux$131: $auto$opt_reduce.cc:137:opt_pmux$3376
+    New ctrl vector for $pmux cell $procmux$259: $auto$opt_reduce.cc:137:opt_pmux$3378
+    New ctrl vector for $pmux cell $procmux$267: $auto$opt_reduce.cc:137:opt_pmux$3380
+    New ctrl vector for $pmux cell $procmux$275: $auto$opt_reduce.cc:137:opt_pmux$3382
+    New ctrl vector for $pmux cell $procmux$283: $auto$opt_reduce.cc:137:opt_pmux$3384
+    New ctrl vector for $pmux cell $procmux$291: $auto$opt_reduce.cc:137:opt_pmux$3386
+    New ctrl vector for $pmux cell $procmux$147: $auto$opt_reduce.cc:137:opt_pmux$3388
+    New ctrl vector for $pmux cell $procmux$299: $auto$opt_reduce.cc:137:opt_pmux$3390
+    New ctrl vector for $pmux cell $procmux$52: $auto$opt_reduce.cc:137:opt_pmux$3392
+    New ctrl vector for $pmux cell $procmux$307: $auto$opt_reduce.cc:137:opt_pmux$3394
+    New ctrl vector for $pmux cell $procmux$315: $auto$opt_reduce.cc:137:opt_pmux$3396
+    New ctrl vector for $pmux cell $procmux$99: $auto$opt_reduce.cc:137:opt_pmux$3398
+    New ctrl vector for $pmux cell $procmux$3265: { $procmux$3275_CMP $auto$opt_reduce.cc:137:opt_pmux$3400 $procmux$3278_CMP $procmux$3281_CMP }
+    New ctrl vector for $pmux cell $procmux$40: $auto$opt_reduce.cc:137:opt_pmux$3402
+    New ctrl vector for $pmux cell $procmux$3242: $auto$opt_reduce.cc:137:opt_pmux$3404
+    New ctrl vector for $pmux cell $procmux$115: $auto$opt_reduce.cc:137:opt_pmux$3406
+    New ctrl vector for $pmux cell $procmux$3315: $procmux$3276_CMP
+  Optimizing cells in module \salsa20.
+Performed a total of 30 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\salsa20'.
+Computing hashes of 717 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Computing hashes of 681 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Computing hashes of 661 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Computing hashes of 646 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Computing hashes of 631 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+<suppressed ~258 debug messages>
+Removed a total of 86 cells.
+
+2.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+Removed 0 unused cells and 566 unused wires.
+<suppressed ~1 debug messages>
+
+2.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+<suppressed ~10 debug messages>
+
+2.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \salsa20..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~605 debug messages>
+
+2.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \salsa20.
+    New ctrl vector for $pmux cell $procmux$3283: $auto$opt_reduce.cc:137:opt_pmux$3408
+  Optimizing cells in module \salsa20.
+Performed a total of 1 changes.
+
+2.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\salsa20'.
+Computing hashes of 622 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Computing hashes of 621 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+2.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+
+2.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \salsa20..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~604 debug messages>
+
+2.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \salsa20.
+Performed a total of 0 changes.
+
+2.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\salsa20'.
+Computing hashes of 621 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Removed a total of 0 cells.
+
+2.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+
+2.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+
+2.8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+2.9. Executing FSM pass (extract and optimize FSM).
+
+2.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register salsa20.core.salsa20_ctrl_reg.
+Not marking salsa20.core.state3_reg as FSM state register:
+    Users of register don't seem to benefit from recoding.
+Not marking salsa20.core.state2_reg as FSM state register:
+    Users of register don't seem to benefit from recoding.
+Not marking salsa20.core.state1_reg as FSM state register:
+    Users of register don't seem to benefit from recoding.
+Not marking salsa20.core.state0_reg as FSM state register:
+    Users of register don't seem to benefit from recoding.
+
+2.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\core.salsa20_ctrl_reg' from module `\salsa20'.
+  found $dff cell for state register: $driver$core.salsa20_ctrl_reg
+  root of input selection tree: $core.salsa20_ctrl_reg$205
+  found reset state: 3'000 (guessed from mux tree)
+  found ctrl input: \reset_n
+  found state code: 3'000
+  found ctrl input: \core.salsa20_ctrl_we
+  found ctrl input: $procmux$3083_CMP
+  found ctrl input: $procmux$3248_CMP
+  found ctrl input: $procmux$3171_CMP
+  found ctrl input: $procmux$3258_CMP
+  found ctrl input: $procmux$3208_CMP
+  found ctrl input: \init_reg
+  found ctrl input: \next_reg
+  found state code: 3'001
+  found state code: 3'100
+  found ctrl input: \core.qr_ctr_reg
+  found ctrl input: $1554y
+  found state code: 3'011
+  found state code: 3'010
+  found ctrl output: $procmux$3083_CMP
+  found ctrl output: $procmux$3248_CMP
+  found ctrl output: $procmux$3171_CMP
+  found ctrl output: $procmux$3258_CMP
+  found ctrl output: $procmux$3208_CMP
+  ctrl inputs: { $1554y \core.salsa20_ctrl_we \core.qr_ctr_reg \next_reg \init_reg \reset_n }
+  ctrl outputs: { $procmux$3258_CMP $procmux$3248_CMP $procmux$3208_CMP $procmux$3171_CMP $procmux$3083_CMP $core.salsa20_ctrl_reg$205 }
+  transition:      3'000 6'-----0 ->      3'000 8'00100000
+  transition:      3'000 6'-0---1 ->      3'000 8'00100000
+  transition:      3'000 6'-1--01 ->      3'000 8'00100000
+  transition:      3'000 6'-1--11 ->      3'001 8'00100001
+  transition:      3'100 6'-----0 ->      3'000 8'00001000
+  transition:      3'100 6'-0---1 ->      3'100 8'00001100
+  transition:      3'100 6'-1-001 ->      3'000 8'00001000
+  transition:      3'100 6'-1-101 ->      3'001 8'00001001
+  transition:      3'100 6'-1--11 ->      3'001 8'00001001
+  transition:      3'010 6'-----0 ->      3'000 8'00010000
+  transition:      3'010 6'-0---1 ->      3'010 8'00010010
+  transition:      3'010 6'-10--1 ->      3'000 8'00010000
+  transition:      3'010 6'011--1 ->      3'000 8'00010000
+  transition:      3'010 6'111--1 ->      3'011 8'00010011
+  transition:      3'001 6'-----0 ->      3'000 8'10000000
+  transition:      3'001 6'-----1 ->      3'010 8'10000010
+  transition:      3'011 6'-----0 ->      3'000 8'01000000
+  transition:      3'011 6'-----1 ->      3'100 8'01000100
+
+2.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\core.salsa20_ctrl_reg$3409' from module `\salsa20'.
+
+2.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+Removed 14 unused cells and 14 unused wires.
+<suppressed ~16 debug messages>
+
+2.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\core.salsa20_ctrl_reg$3409' from module `\salsa20'.
+  Removing unused output signal $core.salsa20_ctrl_reg$205 [0].
+  Removing unused output signal $core.salsa20_ctrl_reg$205 [1].
+  Removing unused output signal $core.salsa20_ctrl_reg$205 [2].
+
+2.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\core.salsa20_ctrl_reg$3409' from module `\salsa20' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  000 -> ----1
+  100 -> ---1-
+  010 -> --1--
+  001 -> -1---
+  011 -> 1----
+
+2.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\core.salsa20_ctrl_reg$3409' from module `salsa20':
+-------------------------------------
+
+  Information on FSM $fsm$\core.salsa20_ctrl_reg$3409 (\core.salsa20_ctrl_reg):
+
+  Number of input signals:    6
+  Number of output signals:   5
+  Number of state bits:       5
+
+  Input signals:
+    0: \reset_n
+    1: \init_reg
+    2: \next_reg
+    3: \core.qr_ctr_reg
+    4: \core.salsa20_ctrl_we
+    5: $1554y
+
+  Output signals:
+    0: $procmux$3083_CMP
+    1: $procmux$3171_CMP
+    2: $procmux$3208_CMP
+    3: $procmux$3248_CMP
+    4: $procmux$3258_CMP
+
+  State encoding:
+    0:    5'----1  <RESET STATE>
+    1:    5'---1-
+    2:    5'--1--
+    3:    5'-1---
+    4:    5'1----
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 6'-----0   ->     0 5'00100
+      1:     0 6'-1--01   ->     0 5'00100
+      2:     0 6'-0---1   ->     0 5'00100
+      3:     0 6'-1--11   ->     3 5'00100
+      4:     1 6'-----0   ->     0 5'00001
+      5:     1 6'-1-001   ->     0 5'00001
+      6:     1 6'-0---1   ->     1 5'00001
+      7:     1 6'-1-101   ->     3 5'00001
+      8:     1 6'-1--11   ->     3 5'00001
+      9:     2 6'-----0   ->     0 5'00010
+     10:     2 6'-10--1   ->     0 5'00010
+     11:     2 6'011--1   ->     0 5'00010
+     12:     2 6'-0---1   ->     2 5'00010
+     13:     2 6'111--1   ->     4 5'00010
+     14:     3 6'-----0   ->     0 5'10000
+     15:     3 6'-----1   ->     2 5'10000
+     16:     4 6'-----0   ->     0 5'01000
+     17:     4 6'-----1   ->     1 5'01000
+
+-------------------------------------
+
+2.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\core.salsa20_ctrl_reg$3409' from module `\salsa20'.
+
+2.10. Executing OPT pass (performing simple optimizations).
+
+2.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+<suppressed ~3 debug messages>
+
+2.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\salsa20'.
+Computing hashes of 636 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Computing hashes of 633 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+2.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \salsa20..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~595 debug messages>
+
+2.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \salsa20.
+Performed a total of 0 changes.
+
+2.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\salsa20'.
+Computing hashes of 633 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Removed a total of 0 cells.
+
+2.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $driver$core.key0_reg ($dff) from module salsa20 (D = $core.key0_reg$102, Q = \core.key0_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3476 ($sdff) from module salsa20 (D = { \key0_reg [7:0] \key0_reg [15:8] \key0_reg [23:16] \key0_reg [31:24] }, Q = \core.key0_reg).
+Adding SRST signal on $driver$core.key1_reg ($dff) from module salsa20 (D = $core.key1_reg$103, Q = \core.key1_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3478 ($sdff) from module salsa20 (D = { \key1_reg [7:0] \key1_reg [15:8] \key1_reg [23:16] \key1_reg [31:24] }, Q = \core.key1_reg).
+Adding SRST signal on $driver$core.key2_reg ($dff) from module salsa20 (D = $core.key2_reg$104, Q = \core.key2_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3480 ($sdff) from module salsa20 (D = { \key2_reg [7:0] \key2_reg [15:8] \key2_reg [23:16] \key2_reg [31:24] }, Q = \core.key2_reg).
+Adding SRST signal on $driver$core.key3_reg ($dff) from module salsa20 (D = $core.key3_reg$105, Q = \core.key3_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3482 ($sdff) from module salsa20 (D = { \key3_reg [7:0] \key3_reg [15:8] \key3_reg [23:16] \key3_reg [31:24] }, Q = \core.key3_reg).
+Adding SRST signal on $driver$core.key4_reg ($dff) from module salsa20 (D = $core.key4_reg$106, Q = \core.key4_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3484 ($sdff) from module salsa20 (D = { \key4_reg [7:0] \key4_reg [15:8] \key4_reg [23:16] \key4_reg [31:24] }, Q = \core.key4_reg).
+Adding SRST signal on $driver$core.key5_reg ($dff) from module salsa20 (D = $core.key5_reg$107, Q = \core.key5_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3486 ($sdff) from module salsa20 (D = { \key5_reg [7:0] \key5_reg [15:8] \key5_reg [23:16] \key5_reg [31:24] }, Q = \core.key5_reg).
+Adding SRST signal on $driver$core.key6_reg ($dff) from module salsa20 (D = $core.key6_reg$108, Q = \core.key6_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3488 ($sdff) from module salsa20 (D = { \key6_reg [7:0] \key6_reg [15:8] \key6_reg [23:16] \key6_reg [31:24] }, Q = \core.key6_reg).
+Adding SRST signal on $driver$core.key7_reg ($dff) from module salsa20 (D = $core.key7_reg$109, Q = \core.key7_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3490 ($sdff) from module salsa20 (D = { \key7_reg [7:0] \key7_reg [15:8] \key7_reg [23:16] \key7_reg [31:24] }, Q = \core.key7_reg).
+Adding EN signal on $driver$core.keylen_reg ($dff) from module salsa20 (D = \keylen_reg, Q = \core.keylen_reg).
+Adding SRST signal on $driver$core.iv0_reg ($dff) from module salsa20 (D = $core.iv0_reg$111, Q = \core.iv0_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3495 ($sdff) from module salsa20 (D = { \iv0_reg [7:0] \iv0_reg [15:8] \iv0_reg [23:16] \iv0_reg [31:24] }, Q = \core.iv0_reg).
+Adding SRST signal on $driver$core.iv1_reg ($dff) from module salsa20 (D = $core.iv1_reg$112, Q = \core.iv1_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3497 ($sdff) from module salsa20 (D = { \iv1_reg [7:0] \iv1_reg [15:8] \iv1_reg [23:16] \iv1_reg [31:24] }, Q = \core.iv1_reg).
+Adding SRST signal on $driver$core.state0_reg ($dff) from module salsa20 (D = $core.state0_reg$115, Q = \core.state0_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3499 ($sdff) from module salsa20 (D = \core.state0_new, Q = \core.state0_reg).
+Adding SRST signal on $driver$core.state1_reg ($dff) from module salsa20 (D = $core.state1_reg$116, Q = \core.state1_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3501 ($sdff) from module salsa20 (D = \core.state1_new, Q = \core.state1_reg).
+Adding SRST signal on $driver$core.state2_reg ($dff) from module salsa20 (D = $core.state2_reg$117, Q = \core.state2_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3503 ($sdff) from module salsa20 (D = \core.state2_new, Q = \core.state2_reg).
+Adding SRST signal on $driver$core.state3_reg ($dff) from module salsa20 (D = $core.state3_reg$118, Q = \core.state3_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3505 ($sdff) from module salsa20 (D = \core.state3_new, Q = \core.state3_reg).
+Adding SRST signal on $driver$core.state4_reg ($dff) from module salsa20 (D = $core.state4_reg$119, Q = \core.state4_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3507 ($sdff) from module salsa20 (D = \core.state4_new, Q = \core.state4_reg).
+Adding SRST signal on $driver$core.state5_reg ($dff) from module salsa20 (D = $core.state5_reg$120, Q = \core.state5_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3509 ($sdff) from module salsa20 (D = \core.state5_new, Q = \core.state5_reg).
+Adding SRST signal on $driver$core.state6_reg ($dff) from module salsa20 (D = $core.state6_reg$121, Q = \core.state6_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3511 ($sdff) from module salsa20 (D = \core.state6_new, Q = \core.state6_reg).
+Adding SRST signal on $driver$core.state7_reg ($dff) from module salsa20 (D = $core.state7_reg$122, Q = \core.state7_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3513 ($sdff) from module salsa20 (D = \core.state7_new, Q = \core.state7_reg).
+Adding SRST signal on $driver$core.state8_reg ($dff) from module salsa20 (D = $core.state8_reg$123, Q = \core.state8_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3515 ($sdff) from module salsa20 (D = \core.state8_new, Q = \core.state8_reg).
+Adding SRST signal on $driver$core.state9_reg ($dff) from module salsa20 (D = $core.state9_reg$124, Q = \core.state9_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3517 ($sdff) from module salsa20 (D = \core.state9_new, Q = \core.state9_reg).
+Adding SRST signal on $driver$core.state10_reg ($dff) from module salsa20 (D = $core.state10_reg$125, Q = \core.state10_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3519 ($sdff) from module salsa20 (D = \core.state10_new, Q = \core.state10_reg).
+Adding SRST signal on $driver$core.state11_reg ($dff) from module salsa20 (D = $core.state11_reg$126, Q = \core.state11_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3521 ($sdff) from module salsa20 (D = \core.state11_new, Q = \core.state11_reg).
+Adding SRST signal on $driver$core.state12_reg ($dff) from module salsa20 (D = $core.state12_reg$127, Q = \core.state12_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3523 ($sdff) from module salsa20 (D = \core.state12_new, Q = \core.state12_reg).
+Adding SRST signal on $driver$core.state13_reg ($dff) from module salsa20 (D = $core.state13_reg$128, Q = \core.state13_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3525 ($sdff) from module salsa20 (D = \core.state13_new, Q = \core.state13_reg).
+Adding SRST signal on $driver$core.state14_reg ($dff) from module salsa20 (D = $core.state14_reg$129, Q = \core.state14_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3527 ($sdff) from module salsa20 (D = \core.state14_new, Q = \core.state14_reg).
+Adding SRST signal on $driver$core.state15_reg ($dff) from module salsa20 (D = $core.state15_reg$130, Q = \core.state15_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3529 ($sdff) from module salsa20 (D = \core.state15_new, Q = \core.state15_reg).
+Adding SRST signal on $driver$core.x0_reg ($dff) from module salsa20 (D = $core.x0_reg$131, Q = \core.x0_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3531 ($sdff) from module salsa20 (D = \core.x0_new, Q = \core.x0_reg).
+Adding SRST signal on $driver$core.x1_reg ($dff) from module salsa20 (D = $core.x1_reg$132, Q = \core.x1_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3533 ($sdff) from module salsa20 (D = \core.x1_new, Q = \core.x1_reg).
+Adding SRST signal on $driver$core.x2_reg ($dff) from module salsa20 (D = $core.x2_reg$133, Q = \core.x2_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3535 ($sdff) from module salsa20 (D = \core.x2_new, Q = \core.x2_reg).
+Adding SRST signal on $driver$core.x3_reg ($dff) from module salsa20 (D = $core.x3_reg$134, Q = \core.x3_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3537 ($sdff) from module salsa20 (D = \core.x3_new, Q = \core.x3_reg).
+Adding SRST signal on $driver$core.x4_reg ($dff) from module salsa20 (D = $core.x4_reg$135, Q = \core.x4_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3539 ($sdff) from module salsa20 (D = \core.x4_new, Q = \core.x4_reg).
+Adding SRST signal on $driver$core.x5_reg ($dff) from module salsa20 (D = $core.x5_reg$136, Q = \core.x5_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3541 ($sdff) from module salsa20 (D = \core.x5_new, Q = \core.x5_reg).
+Adding SRST signal on $driver$core.x6_reg ($dff) from module salsa20 (D = $core.x6_reg$137, Q = \core.x6_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3543 ($sdff) from module salsa20 (D = \core.x6_new, Q = \core.x6_reg).
+Adding SRST signal on $driver$core.x7_reg ($dff) from module salsa20 (D = $core.x7_reg$138, Q = \core.x7_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3545 ($sdff) from module salsa20 (D = \core.x7_new, Q = \core.x7_reg).
+Adding SRST signal on $driver$core.x8_reg ($dff) from module salsa20 (D = $core.x8_reg$139, Q = \core.x8_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3547 ($sdff) from module salsa20 (D = \core.x8_new, Q = \core.x8_reg).
+Adding SRST signal on $driver$core.x9_reg ($dff) from module salsa20 (D = $core.x9_reg$140, Q = \core.x9_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3549 ($sdff) from module salsa20 (D = \core.x9_new, Q = \core.x9_reg).
+Adding SRST signal on $driver$core.x10_reg ($dff) from module salsa20 (D = $core.x10_reg$141, Q = \core.x10_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3551 ($sdff) from module salsa20 (D = \core.x10_new, Q = \core.x10_reg).
+Adding SRST signal on $driver$core.x11_reg ($dff) from module salsa20 (D = $core.x11_reg$142, Q = \core.x11_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3553 ($sdff) from module salsa20 (D = \core.x11_new, Q = \core.x11_reg).
+Adding SRST signal on $driver$core.x12_reg ($dff) from module salsa20 (D = $core.x12_reg$143, Q = \core.x12_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3555 ($sdff) from module salsa20 (D = \core.x12_new, Q = \core.x12_reg).
+Adding SRST signal on $driver$core.x13_reg ($dff) from module salsa20 (D = $core.x13_reg$144, Q = \core.x13_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3557 ($sdff) from module salsa20 (D = \core.x13_new, Q = \core.x13_reg).
+Adding SRST signal on $driver$core.x14_reg ($dff) from module salsa20 (D = $core.x14_reg$145, Q = \core.x14_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3559 ($sdff) from module salsa20 (D = \core.x14_new, Q = \core.x14_reg).
+Adding SRST signal on $driver$core.x15_reg ($dff) from module salsa20 (D = $core.x15_reg$146, Q = \core.x15_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3561 ($sdff) from module salsa20 (D = \core.x15_new, Q = \core.x15_reg).
+Adding SRST signal on $driver$core.rounds_reg ($dff) from module salsa20 (D = $core.rounds_reg$113, Q = \core.rounds_reg, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$3563 ($sdff) from module salsa20 (D = \rounds_reg [4:1], Q = \core.rounds_reg).
+Adding SRST signal on $driver$core.data_in_reg ($dff) from module salsa20 (D = $core.data_in_reg$114, Q = \core.data_in_reg, rval = 512'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3565 ($sdff) from module salsa20 (D = { \data_in0_reg \data_in1_reg \data_in2_reg \data_in3_reg \data_in4_reg \data_in5_reg \data_in6_reg \data_in7_reg \data_in8_reg \data_in9_reg \data_in10_reg \data_in11_reg \data_in12_reg \data_in13_reg \data_in14_reg \data_in15_reg }, Q = \core.data_in_reg).
+Adding SRST signal on $driver$core.data_out_reg ($dff) from module salsa20 (D = $core.data_out_reg$147, Q = \core.data_out_reg, rval = 512'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3567 ($sdff) from module salsa20 (D = \core.data_out_new, Q = \core.data_out_reg).
+Adding SRST signal on $driver$core.data_out_valid_reg ($dff) from module salsa20 (D = $core.data_out_valid_reg$148, Q = \core.data_out_valid_reg, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3569 ($sdff) from module salsa20 (D = \core.data_out_valid_new, Q = \core.data_out_valid_reg).
+Adding SRST signal on $driver$core.qr_ctr_reg ($dff) from module salsa20 (D = $core.qr_ctr_reg$149, Q = \core.qr_ctr_reg, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3571 ($sdff) from module salsa20 (D = \core.qr_ctr_new, Q = \core.qr_ctr_reg).
+Adding SRST signal on $driver$core.dr_ctr_reg ($dff) from module salsa20 (D = $core.dr_ctr_reg$150, Q = \core.dr_ctr_reg, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$3573 ($sdff) from module salsa20 (D = \core.dr_ctr_new, Q = \core.dr_ctr_reg).
+Adding SRST signal on $driver$core.block0_ctr_reg ($dff) from module salsa20 (D = $core.block0_ctr_reg$151, Q = \core.block0_ctr_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3575 ($sdff) from module salsa20 (D = \core.block0_ctr_new, Q = \core.block0_ctr_reg).
+Adding SRST signal on $driver$core.block1_ctr_reg ($dff) from module salsa20 (D = $core.block1_ctr_reg$152, Q = \core.block1_ctr_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3577 ($sdff) from module salsa20 (D = \core.block1_ctr_new, Q = \core.block1_ctr_reg).
+Adding SRST signal on $driver$init_reg ($dff) from module salsa20 (D = $init_reg$1605, Q = \init_reg, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3579 ($sdff) from module salsa20 (D = \write_data [0], Q = \init_reg).
+Adding SRST signal on $driver$next_reg ($dff) from module salsa20 (D = $next_reg$1606, Q = \next_reg, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3581 ($sdff) from module salsa20 (D = \write_data [1], Q = \next_reg).
+Adding SRST signal on $driver$ready_reg ($dff) from module salsa20 (D = \core_ready, Q = \ready_reg, rval = 1'0).
+Adding SRST signal on $driver$keylen_reg ($dff) from module salsa20 (D = $keylen_reg$1607, Q = \keylen_reg, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3584 ($sdff) from module salsa20 (D = \write_data [0], Q = \keylen_reg).
+Adding SRST signal on $driver$rounds_reg ($dff) from module salsa20 (D = $procmux$2864_Y, Q = \rounds_reg, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$3586 ($sdff) from module salsa20 (D = \write_data [4:0], Q = \rounds_reg).
+Adding SRST signal on $driver$data_out_valid_reg ($dff) from module salsa20 (D = \core.data_out_valid_reg, Q = \data_out_valid_reg, rval = 1'0).
+Adding SRST signal on $driver$key0_reg ($dff) from module salsa20 (D = $key0_reg$1609, Q = \key0_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3589 ($sdff) from module salsa20 (D = \write_data, Q = \key0_reg).
+Adding SRST signal on $driver$key1_reg ($dff) from module salsa20 (D = $key1_reg$1610, Q = \key1_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3591 ($sdff) from module salsa20 (D = \write_data, Q = \key1_reg).
+Adding SRST signal on $driver$key2_reg ($dff) from module salsa20 (D = $key2_reg$1611, Q = \key2_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3593 ($sdff) from module salsa20 (D = \write_data, Q = \key2_reg).
+Adding SRST signal on $driver$key3_reg ($dff) from module salsa20 (D = $key3_reg$1612, Q = \key3_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3595 ($sdff) from module salsa20 (D = \write_data, Q = \key3_reg).
+Adding SRST signal on $driver$key4_reg ($dff) from module salsa20 (D = $key4_reg$1613, Q = \key4_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3597 ($sdff) from module salsa20 (D = \write_data, Q = \key4_reg).
+Adding SRST signal on $driver$key5_reg ($dff) from module salsa20 (D = $key5_reg$1614, Q = \key5_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3599 ($sdff) from module salsa20 (D = \write_data, Q = \key5_reg).
+Adding SRST signal on $driver$key6_reg ($dff) from module salsa20 (D = $key6_reg$1615, Q = \key6_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3601 ($sdff) from module salsa20 (D = \write_data, Q = \key6_reg).
+Adding SRST signal on $driver$key7_reg ($dff) from module salsa20 (D = $key7_reg$1616, Q = \key7_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3603 ($sdff) from module salsa20 (D = \write_data, Q = \key7_reg).
+Adding SRST signal on $driver$iv0_reg ($dff) from module salsa20 (D = $iv0_reg$1617, Q = \iv0_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3605 ($sdff) from module salsa20 (D = \write_data, Q = \iv0_reg).
+Adding SRST signal on $driver$iv1_reg ($dff) from module salsa20 (D = $iv1_reg$1618, Q = \iv1_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3607 ($sdff) from module salsa20 (D = \write_data, Q = \iv1_reg).
+Adding SRST signal on $driver$data_in0_reg ($dff) from module salsa20 (D = $data_in0_reg$1619, Q = \data_in0_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3609 ($sdff) from module salsa20 (D = \write_data, Q = \data_in0_reg).
+Adding SRST signal on $driver$data_in1_reg ($dff) from module salsa20 (D = $data_in1_reg$1620, Q = \data_in1_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3611 ($sdff) from module salsa20 (D = \write_data, Q = \data_in1_reg).
+Adding SRST signal on $driver$data_in2_reg ($dff) from module salsa20 (D = $data_in2_reg$1621, Q = \data_in2_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3613 ($sdff) from module salsa20 (D = \write_data, Q = \data_in2_reg).
+Adding SRST signal on $driver$data_in3_reg ($dff) from module salsa20 (D = $data_in3_reg$1622, Q = \data_in3_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3615 ($sdff) from module salsa20 (D = \write_data, Q = \data_in3_reg).
+Adding SRST signal on $driver$data_in4_reg ($dff) from module salsa20 (D = $data_in4_reg$1623, Q = \data_in4_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3617 ($sdff) from module salsa20 (D = \write_data, Q = \data_in4_reg).
+Adding SRST signal on $driver$data_in5_reg ($dff) from module salsa20 (D = $data_in5_reg$1624, Q = \data_in5_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3619 ($sdff) from module salsa20 (D = \write_data, Q = \data_in5_reg).
+Adding SRST signal on $driver$data_in6_reg ($dff) from module salsa20 (D = $data_in6_reg$1625, Q = \data_in6_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3621 ($sdff) from module salsa20 (D = \write_data, Q = \data_in6_reg).
+Adding SRST signal on $driver$data_in7_reg ($dff) from module salsa20 (D = $data_in7_reg$1626, Q = \data_in7_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3623 ($sdff) from module salsa20 (D = \write_data, Q = \data_in7_reg).
+Adding SRST signal on $driver$data_in8_reg ($dff) from module salsa20 (D = $data_in8_reg$1627, Q = \data_in8_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3625 ($sdff) from module salsa20 (D = \write_data, Q = \data_in8_reg).
+Adding SRST signal on $driver$data_in9_reg ($dff) from module salsa20 (D = $data_in9_reg$1628, Q = \data_in9_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3627 ($sdff) from module salsa20 (D = \write_data, Q = \data_in9_reg).
+Adding SRST signal on $driver$data_in10_reg ($dff) from module salsa20 (D = $data_in10_reg$1629, Q = \data_in10_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3629 ($sdff) from module salsa20 (D = \write_data, Q = \data_in10_reg).
+Adding SRST signal on $driver$data_in11_reg ($dff) from module salsa20 (D = $data_in11_reg$1630, Q = \data_in11_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3631 ($sdff) from module salsa20 (D = \write_data, Q = \data_in11_reg).
+Adding SRST signal on $driver$data_in12_reg ($dff) from module salsa20 (D = $data_in12_reg$1631, Q = \data_in12_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3633 ($sdff) from module salsa20 (D = \write_data, Q = \data_in12_reg).
+Adding SRST signal on $driver$data_in13_reg ($dff) from module salsa20 (D = $data_in13_reg$1632, Q = \data_in13_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3635 ($sdff) from module salsa20 (D = \write_data, Q = \data_in13_reg).
+Adding SRST signal on $driver$data_in14_reg ($dff) from module salsa20 (D = $data_in14_reg$1633, Q = \data_in14_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3637 ($sdff) from module salsa20 (D = \write_data, Q = \data_in14_reg).
+Adding SRST signal on $driver$data_in15_reg ($dff) from module salsa20 (D = $data_in15_reg$1634, Q = \data_in15_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3639 ($sdff) from module salsa20 (D = \write_data, Q = \data_in15_reg).
+Adding SRST signal on $driver$data_out0_reg ($dff) from module salsa20 (D = $data_out0_reg$1635, Q = \data_out0_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3641 ($sdff) from module salsa20 (D = \core.data_out_reg [511:480], Q = \data_out0_reg).
+Adding SRST signal on $driver$data_out1_reg ($dff) from module salsa20 (D = $data_out1_reg$1636, Q = \data_out1_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3643 ($sdff) from module salsa20 (D = \core.data_out_reg [479:448], Q = \data_out1_reg).
+Adding SRST signal on $driver$data_out2_reg ($dff) from module salsa20 (D = $data_out2_reg$1637, Q = \data_out2_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3645 ($sdff) from module salsa20 (D = \core.data_out_reg [447:416], Q = \data_out2_reg).
+Adding SRST signal on $driver$data_out3_reg ($dff) from module salsa20 (D = $data_out3_reg$1638, Q = \data_out3_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3647 ($sdff) from module salsa20 (D = \core.data_out_reg [415:384], Q = \data_out3_reg).
+Adding SRST signal on $driver$data_out4_reg ($dff) from module salsa20 (D = $data_out4_reg$1639, Q = \data_out4_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3649 ($sdff) from module salsa20 (D = \core.data_out_reg [383:352], Q = \data_out4_reg).
+Adding SRST signal on $driver$data_out5_reg ($dff) from module salsa20 (D = $data_out5_reg$1640, Q = \data_out5_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3651 ($sdff) from module salsa20 (D = \core.data_out_reg [351:320], Q = \data_out5_reg).
+Adding SRST signal on $driver$data_out6_reg ($dff) from module salsa20 (D = $data_out6_reg$1641, Q = \data_out6_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3653 ($sdff) from module salsa20 (D = \core.data_out_reg [319:288], Q = \data_out6_reg).
+Adding SRST signal on $driver$data_out7_reg ($dff) from module salsa20 (D = $data_out7_reg$1642, Q = \data_out7_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3655 ($sdff) from module salsa20 (D = \core.data_out_reg [287:256], Q = \data_out7_reg).
+Adding SRST signal on $driver$data_out8_reg ($dff) from module salsa20 (D = $data_out8_reg$1643, Q = \data_out8_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3657 ($sdff) from module salsa20 (D = \core.data_out_reg [255:224], Q = \data_out8_reg).
+Adding SRST signal on $driver$data_out9_reg ($dff) from module salsa20 (D = $data_out9_reg$1644, Q = \data_out9_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3659 ($sdff) from module salsa20 (D = \core.data_out_reg [223:192], Q = \data_out9_reg).
+Adding SRST signal on $driver$data_out10_reg ($dff) from module salsa20 (D = $data_out10_reg$1645, Q = \data_out10_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3661 ($sdff) from module salsa20 (D = \core.data_out_reg [191:160], Q = \data_out10_reg).
+Adding SRST signal on $driver$data_out11_reg ($dff) from module salsa20 (D = $data_out11_reg$1646, Q = \data_out11_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3663 ($sdff) from module salsa20 (D = \core.data_out_reg [159:128], Q = \data_out11_reg).
+Adding SRST signal on $driver$data_out12_reg ($dff) from module salsa20 (D = $data_out12_reg$1647, Q = \data_out12_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3665 ($sdff) from module salsa20 (D = \core.data_out_reg [127:96], Q = \data_out12_reg).
+Adding SRST signal on $driver$data_out13_reg ($dff) from module salsa20 (D = $data_out13_reg$1648, Q = \data_out13_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3667 ($sdff) from module salsa20 (D = \core.data_out_reg [95:64], Q = \data_out13_reg).
+Adding SRST signal on $driver$data_out14_reg ($dff) from module salsa20 (D = $data_out14_reg$1649, Q = \data_out14_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3669 ($sdff) from module salsa20 (D = \core.data_out_reg [63:32], Q = \data_out14_reg).
+Adding SRST signal on $driver$data_out15_reg ($dff) from module salsa20 (D = $data_out15_reg$1650, Q = \data_out15_reg, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$3671 ($sdff) from module salsa20 (D = \core.data_out_reg [31:0], Q = \data_out15_reg).
+
+2.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+Removed 196 unused cells and 209 unused wires.
+<suppressed ~197 debug messages>
+
+2.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+
+2.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \salsa20..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~338 debug messages>
+
+2.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \salsa20.
+Performed a total of 0 changes.
+
+2.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\salsa20'.
+Computing hashes of 438 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Removed a total of 0 cells.
+
+2.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+
+2.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+
+2.10.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell salsa20.$auto$fsm_map.cc:77:implement_pattern_cache$3453 ($eq).
+Removed top 1 bits (of 4) from port B of cell salsa20.$auto$fsm_map.cc:77:implement_pattern_cache$3435 ($eq).
+Removed top 3 bits (of 4) from port B of cell salsa20.$1529 ($add).
+Removed top 31 bits (of 32) from port B of cell salsa20.$1536 ($add).
+Removed top 31 bits (of 32) from port B of cell salsa20.$1538 ($add).
+Removed top 28 bits (of 32) from port A of cell salsa20.$1553 ($sub).
+Removed top 31 bits (of 32) from port B of cell salsa20.$1553 ($sub).
+Removed top 27 bits (of 32) from port Y of cell salsa20.$1553 ($sub).
+Removed top 28 bits (of 32) from port A of cell salsa20.$1554 ($eq).
+Removed top 29 bits (of 32) from mux cell salsa20.$procmux$706 ($mux).
+Removed top 6 bits (of 32) from mux cell salsa20.$procmux$712 ($mux).
+Removed top 1 bits (of 32) from mux cell salsa20.$procmux$839 ($mux).
+Removed top 1 bits (of 32) from mux cell salsa20.$procmux$843 ($mux).
+Removed top 2 bits (of 32) from mux cell salsa20.$procmux$847 ($mux).
+Removed top 1 bits (of 32) from mux cell salsa20.$procmux$851 ($mux).
+Removed top 2 bits (of 8) from port B of cell salsa20.$procmux$1601_CMP0 ($eq).
+Removed top 2 bits (of 8) from port B of cell salsa20.$procmux$1602_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell salsa20.$procmux$1603_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell salsa20.$procmux$1604_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell salsa20.$procmux$1605_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell salsa20.$procmux$1606_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell salsa20.$procmux$1607_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell salsa20.$procmux$1608_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell salsa20.$procmux$1609_CMP0 ($eq).
+Removed top 3 bits (of 8) from port B of cell salsa20.$procmux$1610_CMP0 ($eq).
+Removed top 4 bits (of 8) from port B of cell salsa20.$procmux$1611_CMP0 ($eq).
+Removed top 4 bits (of 8) from port B of cell salsa20.$procmux$1612_CMP0 ($eq).
+Removed top 7 bits (of 8) from port B of cell salsa20.$procmux$1613_CMP0 ($eq).
+Removed top 1 bits (of 8) from port B of cell salsa20.$procmux$1667_CMP0 ($eq).
+Removed top 1 bits (of 8) from port B of cell salsa20.$procmux$1668_CMP0 ($eq).
+Removed top 1 bits (of 8) from port B of cell salsa20.$procmux$1669_CMP0 ($eq).
+Removed top 1 bits (of 8) from port B of cell salsa20.$procmux$1670_CMP0 ($eq).
+Removed top 1 bits (of 8) from port B of cell salsa20.$procmux$1671_CMP0 ($eq).
+Removed top 1 bits (of 8) from port B of cell salsa20.$procmux$1672_CMP0 ($eq).
+Removed top 1 bits (of 8) from port B of cell salsa20.$procmux$1673_CMP0 ($eq).
+Removed top 1 bits (of 8) from port B of cell salsa20.$procmux$1674_CMP0 ($eq).
+Removed top 1 bits (of 8) from port B of cell salsa20.$procmux$1675_CMP0 ($eq).
+Removed top 1 bits (of 8) from port B of cell salsa20.$procmux$1676_CMP0 ($eq).
+Removed top 1 bits (of 8) from port B of cell salsa20.$procmux$1677_CMP0 ($eq).
+Removed top 1 bits (of 8) from port B of cell salsa20.$procmux$1678_CMP0 ($eq).
+Removed top 1 bits (of 8) from port B of cell salsa20.$procmux$1679_CMP0 ($eq).
+Removed top 1 bits (of 8) from port B of cell salsa20.$procmux$1680_CMP0 ($eq).
+Removed top 1 bits (of 8) from port B of cell salsa20.$procmux$1681_CMP0 ($eq).
+Removed top 1 bits (of 8) from port B of cell salsa20.$procmux$1682_CMP0 ($eq).
+Removed top 6 bits (of 32) from wire salsa20.$core.state_logic.new_state_word1$1364.
+Removed top 29 bits (of 32) from wire salsa20.$core.state_logic.new_state_word2$1365.
+
+2.12. Executing PEEPOPT pass (run peephole optimizers).
+
+2.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+2.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module salsa20:
+  creating $macc model for $1522 ($add).
+  creating $macc model for $1553 ($sub).
+  creating $macc model for $1538 ($add).
+  creating $macc model for $1536 ($add).
+  creating $macc model for $222 ($add).
+  creating $macc model for $221 ($add).
+  creating $macc model for $220 ($add).
+  creating $macc model for $219 ($add).
+  creating $macc model for $218 ($add).
+  creating $macc model for $217 ($add).
+  creating $macc model for $216 ($add).
+  creating $macc model for $215 ($add).
+  creating $macc model for $214 ($add).
+  creating $macc model for $213 ($add).
+  creating $macc model for $212 ($add).
+  creating $macc model for $211 ($add).
+  creating $macc model for $210 ($add).
+  creating $macc model for $209 ($add).
+  creating $macc model for $208 ($add).
+  creating $macc model for $207 ($add).
+  creating $macc model for $86 ($add).
+  creating $macc model for $84 ($add).
+  creating $macc model for $82 ($add).
+  creating $macc model for $80 ($add).
+  creating $macc model for $64 ($add).
+  creating $macc model for $62 ($add).
+  creating $macc model for $60 ($add).
+  creating $macc model for $58 ($add).
+  creating $macc model for $1529 ($add).
+  creating $macc model for $42 ($add).
+  creating $macc model for $40 ($add).
+  creating $macc model for $38 ($add).
+  creating $macc model for $36 ($add).
+  creating $macc model for $20 ($add).
+  creating $macc model for $18 ($add).
+  creating $macc model for $16 ($add).
+  creating $macc model for $14 ($add).
+  creating $alu model for $macc $14.
+  creating $alu model for $macc $16.
+  creating $alu model for $macc $18.
+  creating $alu model for $macc $20.
+  creating $alu model for $macc $36.
+  creating $alu model for $macc $38.
+  creating $alu model for $macc $40.
+  creating $alu model for $macc $42.
+  creating $alu model for $macc $1529.
+  creating $alu model for $macc $58.
+  creating $alu model for $macc $60.
+  creating $alu model for $macc $62.
+  creating $alu model for $macc $64.
+  creating $alu model for $macc $80.
+  creating $alu model for $macc $82.
+  creating $alu model for $macc $84.
+  creating $alu model for $macc $86.
+  creating $alu model for $macc $207.
+  creating $alu model for $macc $208.
+  creating $alu model for $macc $209.
+  creating $alu model for $macc $210.
+  creating $alu model for $macc $211.
+  creating $alu model for $macc $212.
+  creating $alu model for $macc $213.
+  creating $alu model for $macc $214.
+  creating $alu model for $macc $215.
+  creating $alu model for $macc $216.
+  creating $alu model for $macc $217.
+  creating $alu model for $macc $218.
+  creating $alu model for $macc $219.
+  creating $alu model for $macc $220.
+  creating $alu model for $macc $221.
+  creating $alu model for $macc $222.
+  creating $alu model for $macc $1536.
+  creating $alu model for $macc $1538.
+  creating $alu model for $macc $1553.
+  creating $alu model for $macc $1522.
+  creating $alu cell for $1522: $auto$alumacc.cc:548:replace_alu$3675
+  creating $alu cell for $1553: $auto$alumacc.cc:548:replace_alu$3678
+  creating $alu cell for $1538: $auto$alumacc.cc:548:replace_alu$3681
+  creating $alu cell for $1536: $auto$alumacc.cc:548:replace_alu$3684
+  creating $alu cell for $222: $auto$alumacc.cc:548:replace_alu$3687
+  creating $alu cell for $221: $auto$alumacc.cc:548:replace_alu$3690
+  creating $alu cell for $220: $auto$alumacc.cc:548:replace_alu$3693
+  creating $alu cell for $219: $auto$alumacc.cc:548:replace_alu$3696
+  creating $alu cell for $218: $auto$alumacc.cc:548:replace_alu$3699
+  creating $alu cell for $217: $auto$alumacc.cc:548:replace_alu$3702
+  creating $alu cell for $216: $auto$alumacc.cc:548:replace_alu$3705
+  creating $alu cell for $215: $auto$alumacc.cc:548:replace_alu$3708
+  creating $alu cell for $214: $auto$alumacc.cc:548:replace_alu$3711
+  creating $alu cell for $213: $auto$alumacc.cc:548:replace_alu$3714
+  creating $alu cell for $212: $auto$alumacc.cc:548:replace_alu$3717
+  creating $alu cell for $211: $auto$alumacc.cc:548:replace_alu$3720
+  creating $alu cell for $210: $auto$alumacc.cc:548:replace_alu$3723
+  creating $alu cell for $209: $auto$alumacc.cc:548:replace_alu$3726
+  creating $alu cell for $208: $auto$alumacc.cc:548:replace_alu$3729
+  creating $alu cell for $207: $auto$alumacc.cc:548:replace_alu$3732
+  creating $alu cell for $86: $auto$alumacc.cc:548:replace_alu$3735
+  creating $alu cell for $84: $auto$alumacc.cc:548:replace_alu$3738
+  creating $alu cell for $82: $auto$alumacc.cc:548:replace_alu$3741
+  creating $alu cell for $80: $auto$alumacc.cc:548:replace_alu$3744
+  creating $alu cell for $64: $auto$alumacc.cc:548:replace_alu$3747
+  creating $alu cell for $62: $auto$alumacc.cc:548:replace_alu$3750
+  creating $alu cell for $60: $auto$alumacc.cc:548:replace_alu$3753
+  creating $alu cell for $58: $auto$alumacc.cc:548:replace_alu$3756
+  creating $alu cell for $1529: $auto$alumacc.cc:548:replace_alu$3759
+  creating $alu cell for $42: $auto$alumacc.cc:548:replace_alu$3762
+  creating $alu cell for $40: $auto$alumacc.cc:548:replace_alu$3765
+  creating $alu cell for $38: $auto$alumacc.cc:548:replace_alu$3768
+  creating $alu cell for $36: $auto$alumacc.cc:548:replace_alu$3771
+  creating $alu cell for $20: $auto$alumacc.cc:548:replace_alu$3774
+  creating $alu cell for $18: $auto$alumacc.cc:548:replace_alu$3777
+  creating $alu cell for $16: $auto$alumacc.cc:548:replace_alu$3780
+  creating $alu cell for $14: $auto$alumacc.cc:548:replace_alu$3783
+  created 37 $alu and 0 $macc cells.
+
+2.15. Executing SHARE pass (SAT-based resource sharing).
+
+2.16. Executing OPT pass (performing simple optimizations).
+
+2.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+
+2.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\salsa20'.
+Computing hashes of 438 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Removed a total of 0 cells.
+
+2.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \salsa20..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~338 debug messages>
+
+2.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \salsa20.
+Performed a total of 0 changes.
+
+2.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\salsa20'.
+Computing hashes of 438 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Removed a total of 0 cells.
+
+2.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3506 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3504 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$3502 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3502 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$3500 ($sdffe) from module salsa20.
+
+2.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+
+2.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+
+2.16.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.16.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \salsa20..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~338 debug messages>
+
+2.16.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \salsa20.
+Performed a total of 0 changes.
+
+2.16.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\salsa20'.
+Computing hashes of 438 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Removed a total of 0 cells.
+
+2.16.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.16.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+
+2.16.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+
+2.16.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.17. Executing MEMORY pass.
+
+2.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+
+2.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+
+2.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+
+2.19. Executing OPT pass (performing simple optimizations).
+
+2.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+<suppressed ~138 debug messages>
+
+2.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\salsa20'.
+Computing hashes of 397 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Computing hashes of 396 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+Removed 1 unused cells and 37 unused wires.
+<suppressed ~2 debug messages>
+
+2.19.5. Finished fast OPT passes.
+
+2.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.21. Executing OPT pass (performing simple optimizations).
+
+2.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+
+2.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\salsa20'.
+Computing hashes of 395 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Removed a total of 0 cells.
+
+2.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \salsa20..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~165 debug messages>
+
+2.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \salsa20.
+    Consolidated identical input bits for $mux cell $procmux$706:
+      Old ports: A=3'110, B=3'010, Y=$auto$wreduce.cc:514:run$3674 [2:0]
+      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:514:run$3674 [2]
+      New connections: $auto$wreduce.cc:514:run$3674 [1:0] = 2'10
+    Consolidated identical input bits for $mux cell $procmux$712:
+      Old ports: A=26'01001000000110010001101110, B=26'11001000000110010001101110, Y=$auto$wreduce.cc:514:run$3673 [25:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$3673 [25]
+      New connections: $auto$wreduce.cc:514:run$3673 [24:0] = 25'1001000000110010001101110
+    Consolidated identical input bits for $mux cell $procmux$839:
+      Old ports: A=31'0000000000000000000000000000000, B=31'1101011001000000110010101110100, Y=\core.state3_new [30:0]
+      New ports: A=1'0, B=1'1, Y=\core.state3_new [2]
+      New connections: { \core.state3_new [30:3] \core.state3_new [1:0] } = { \core.state3_new [2] \core.state3_new [2] 1'0 \core.state3_new [2] 1'0 \core.state3_new [2] \core.state3_new [2] 2'00 \core.state3_new [2] 6'000000 \core.state3_new [2] \core.state3_new [2] 2'00 \core.state3_new [2] 1'0 \core.state3_new [2] 1'0 \core.state3_new [2] \core.state3_new [2] \core.state3_new [2] 3'000 }
+    Consolidated identical input bits for $mux cell $procmux$843:
+      Old ports: A=31'0000000000000000000000000000000, B={ 28'1111001011000100010110100110 $auto$wreduce.cc:514:run$3674 [2:0] }, Y=\core.state2_new [30:0]
+      New ports: A=4'0000, B={ 1'1 $auto$wreduce.cc:514:run$3674 [2:0] }, Y={ \core.state2_new [4] \core.state2_new [2:0] }
+      New connections: { \core.state2_new [30:5] \core.state2_new [3] } = { \core.state2_new [4] \core.state2_new [4] \core.state2_new [4] \core.state2_new [4] 2'00 \core.state2_new [4] 1'0 \core.state2_new [4] \core.state2_new [4] 3'000 \core.state2_new [4] 3'000 \core.state2_new [4] 1'0 \core.state2_new [4] \core.state2_new [4] 1'0 \core.state2_new [4] 2'00 \core.state2_new [4] 1'0 }
+    Consolidated identical input bits for $mux cell $procmux$847:
+      Old ports: A=30'000000000000000000000000000000, B={ 4'1100 $auto$wreduce.cc:514:run$3673 [25:0] }, Y=\core.state1_new [29:0]
+      New ports: A=27'000000000000000000000000000, B={ 1'1 $auto$wreduce.cc:514:run$3673 [25:0] }, Y={ \core.state1_new [28] \core.state1_new [25:0] }
+      New connections: { \core.state1_new [29] \core.state1_new [27:26] } = { \core.state1_new [28] 2'00 }
+    Consolidated identical input bits for $mux cell $procmux$851:
+      Old ports: A=31'0000000000000000000000000000000, B=31'1100001011100000111100001100101, Y=\core.state0_new [30:0]
+      New ports: A=1'0, B=1'1, Y=\core.state0_new [0]
+      New connections: \core.state0_new [30:1] = { \core.state0_new [0] \core.state0_new [0] 4'0000 \core.state0_new [0] 1'0 \core.state0_new [0] \core.state0_new [0] \core.state0_new [0] 5'00000 \core.state0_new [0] \core.state0_new [0] \core.state0_new [0] \core.state0_new [0] 4'0000 \core.state0_new [0] \core.state0_new [0] 2'00 \core.state0_new [0] 1'0 }
+  Optimizing cells in module \salsa20.
+    Consolidated identical input bits for $mux cell $procmux$843:
+      Old ports: A=4'0000, B={ 1'1 $auto$wreduce.cc:514:run$3674 [2:0] }, Y={ \core.state2_new [4] \core.state2_new [2:0] }
+      New ports: A=2'00, B={ $auto$wreduce.cc:514:run$3674 [2] 1'1 }, Y=\core.state2_new [2:1]
+      New connections: { \core.state2_new [4] \core.state2_new [0] } = { \core.state2_new [1] 1'0 }
+    Consolidated identical input bits for $mux cell $procmux$847:
+      Old ports: A=27'000000000000000000000000000, B={ 1'1 $auto$wreduce.cc:514:run$3673 [25:0] }, Y={ \core.state1_new [28] \core.state1_new [25:0] }
+      New ports: A=2'00, B={ $auto$wreduce.cc:514:run$3673 [25] 1'1 }, Y={ \core.state1_new [25] \core.state1_new [1] }
+      New connections: { \core.state1_new [28] \core.state1_new [24:2] \core.state1_new [0] } = { \core.state1_new [1] \core.state1_new [1] 2'00 \core.state1_new [1] 6'000000 \core.state1_new [1] \core.state1_new [1] 2'00 \core.state1_new [1] 3'000 \core.state1_new [1] \core.state1_new [1] 1'0 \core.state1_new [1] \core.state1_new [1] 1'0 }
+  Optimizing cells in module \salsa20.
+Performed a total of 8 changes.
+
+2.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\salsa20'.
+Computing hashes of 395 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Computing hashes of 394 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.21.6. Executing OPT_SHARE pass.
+
+2.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+
+2.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+<suppressed ~3 debug messages>
+
+2.21.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.21.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \salsa20..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~153 debug messages>
+
+2.21.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \salsa20.
+Performed a total of 0 changes.
+
+2.21.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\salsa20'.
+Computing hashes of 392 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Removed a total of 0 cells.
+
+2.21.14. Executing OPT_SHARE pass.
+
+2.21.15. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$3786 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$3786 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$3786 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$3786 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$3786 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$3786 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$3786 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$3786 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$3786 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$3786 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$3786 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$3786 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$3786 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$3786 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$3786 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$3786 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$3786 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$3787 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$3787 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$3787 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$3787 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$3787 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$3787 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$3787 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$3787 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$3787 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$3787 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$3787 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$3787 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$3787 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$3787 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$3787 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$3788 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$3788 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$3788 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$3788 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$3788 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$3788 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$3788 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$3788 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$3788 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$3788 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$3788 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$3788 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$3788 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$3788 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$3788 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$3788 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$3788 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$3789 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$3789 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$3789 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$3789 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$3789 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$3789 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$3789 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$3789 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$3789 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$3789 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$3789 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$3789 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$3789 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$3789 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$3789 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$3789 ($sdffe) from module salsa20.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$3789 ($sdffe) from module salsa20.
+
+2.21.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.21.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+<suppressed ~3 debug messages>
+
+2.21.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.21.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \salsa20..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~153 debug messages>
+
+2.21.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \salsa20.
+Performed a total of 0 changes.
+
+2.21.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\salsa20'.
+Computing hashes of 392 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Computing hashes of 391 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.21.22. Executing OPT_SHARE pass.
+
+2.21.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+
+2.21.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+
+2.21.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.21.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \salsa20..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~153 debug messages>
+
+2.21.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \salsa20.
+Performed a total of 0 changes.
+
+2.21.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\salsa20'.
+Computing hashes of 391 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Removed a total of 0 cells.
+
+2.21.30. Executing OPT_SHARE pass.
+
+2.21.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+
+2.21.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+
+2.21.34. Finished fast OPT passes. (There is nothing left to do.)
+
+2.22. Executing TECHMAP pass (map to technology primitives).
+
+2.22.1. Executing Verilog-2005 frontend: /OpenROAD-flow-scripts/tools/install/yosys/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/OpenROAD-flow-scripts/tools/install/yosys/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.22.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $sdffe.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$ebf89ea36a793f0f77858f212141d47c833068ad\_90_alu for cells of type $alu.
+Using template $paramod$403d07c18de10cda2ac652a859c56aea81aaf9b5\_90_alu for cells of type $alu.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_90_alu for cells of type $alu.
+Using template $paramod$dde52db7035cb02b3cc5e73865788532339e3bcb\_90_alu for cells of type $alu.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011110 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011111 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~6666 debug messages>
+
+2.23. Executing OPT pass (performing simple optimizations).
+
+2.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module salsa20.
+<suppressed ~5820 debug messages>
+
+2.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\salsa20'.
+Computing hashes of 18703 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Computing hashes of 18398 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Computing hashes of 18284 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+Computing hashes of 18219 cells of `\salsa20'.
+Finding duplicate cells in `\salsa20'.
+<suppressed ~1452 debug messages>
+Removed a total of 484 cells.
+
+2.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \salsa20..
+Removed 1505 unused cells and 2602 unused wires.
+<suppressed ~1506 debug messages>
+
+2.23.5. Finished fast OPT passes.
+
+2.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `salsa20'. Setting top module to salsa20.
+
+2.24.1. Analyzing design hierarchy..
+Top module:  \salsa20
+
+2.24.2. Analyzing design hierarchy..
+Top module:  \salsa20
+Removed 0 unused modules.
+
+2.25. Printing statistics.
+
+=== salsa20 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     4773 wires
+    22838 wire bits
+      359 public wires
+    12202 public wire bits
+        8 ports
+       77 port bits
+    16714 cells
+     4283   $_AND_
+        1   $_DFFE_PP_
+        5   $_DFF_P_
+     3020   $_MUX_
+      111   $_NOT_
+     2586   $_OR_
+     3669   $_SDFFE_PN0P_
+        2   $_SDFF_PN0_
+     3037   $_XOR_
+
+2.26. Executing CHECK pass (checking for obvious problems).
+Checking module salsa20...
+Found and reported 0 problems.
+
+3. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell DFF_X1 (noninv, pins=4, area=4.52) is a direct match for cell type $_DFF_P_.
+  cell DFFR_X1 (noninv, pins=5, area=5.32) is a direct match for cell type $_DFF_PN0_.
+  cell DFFS_X1 (noninv, pins=5, area=5.32) is a direct match for cell type $_DFF_PN1_.
+  cell DFFRS_X1 (noninv, pins=6, area=6.38) is a direct match for cell type $_DFFSR_PNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \DFF_X1 _DFF_P_ (.CK( C), .D( D), .Q( Q), .QN(~Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \DFFR_X1 _DFF_PN0_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN( R));
+    \DFFS_X1 _DFF_PN1_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .SN( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    unmapped dff cell: $_DFFSR_NNN_
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \DFFRS_X1 _DFFSR_PNN_ (.CK( C), .D( D), .Q( Q), .QN(~Q), .RN( R), .SN( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+3.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+<suppressed ~8 debug messages>
+Mapping DFF cells in module `\salsa20':
+  mapped 3677 $_DFF_P_ cells to \DFF_X1 cells.
+
+4. Executing ABC pass (technology mapping using ABC).
+
+4.1. Extracting gate netlist of module `\salsa20' to `<abc-temp-dir>/input.blif'..
+ABC: using cached merged SCL: /tmp/yosys-liberty-scl-cache/yosys_merged_1430fb59.scl (1 files)
+
+4.1.1. Executed ABC.
+Extracted 20378 gates and 24142 wires to a netlist network with 3762 inputs and 3710 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled 0 0)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_scl /tmp/yosys-liberty-scl-cache/yosys_merged_1430fb59.scl 
+ABC: Warning: Detected 2 multi-output cells (for example, "FA_X1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+
+4.1.2. Re-integrating ABC results.
+ABC RESULTS:           AND2_X1 cells:      334
+ABC RESULTS:           AND3_X1 cells:      126
+ABC RESULTS:           AND4_X1 cells:       17
+ABC RESULTS:         AOI211_X1 cells:      728
+ABC RESULTS:          AOI21_X1 cells:     2885
+ABC RESULTS:         AOI221_X1 cells:      168
+ABC RESULTS:         AOI222_X1 cells:      144
+ABC RESULTS:          AOI22_X1 cells:      634
+ABC RESULTS:            INV_X1 cells:     2362
+ABC RESULTS:           MUX2_X1 cells:      545
+ABC RESULTS:          NAND2_X1 cells:      893
+ABC RESULTS:          NAND3_X1 cells:      276
+ABC RESULTS:          NAND4_X1 cells:      103
+ABC RESULTS:           NOR2_X1 cells:     1778
+ABC RESULTS:           NOR3_X1 cells:       86
+ABC RESULTS:           NOR4_X1 cells:       29
+ABC RESULTS:         OAI211_X1 cells:      159
+ABC RESULTS:          OAI21_X1 cells:     3071
+ABC RESULTS:         OAI221_X1 cells:        1
+ABC RESULTS:          OAI22_X1 cells:       37
+ABC RESULTS:          OAI33_X1 cells:       97
+ABC RESULTS:            OR2_X1 cells:      300
+ABC RESULTS:            OR3_X1 cells:       33
+ABC RESULTS:          XNOR2_X1 cells:     1913
+ABC RESULTS:           XOR2_X1 cells:      623
+ABC RESULTS:        internal signals:    16670
+ABC RESULTS:           input signals:     3762
+ABC RESULTS:          output signals:     3710
+Removing temp directory.
+Removing global temp directory.
+
+5. Executing SETUNDEF pass (replace undef values with defined constants).
+
+6. Executing HILOMAP pass (mapping to constant drivers).
+
+7. Executing SPLITNETS pass (splitting up multi-bit signals).
+Removed 810 unused cells and 27632 unused wires.
+
+8. Executing Verilog backend.
+Dumping module `\salsa20'.
+
+End of script. Logfile hash: bef65df046, time: 29.93s, user: 2.91s, system: 0.36s, MEM: 103.01 MB peak
+Yosys 0.68+post (git sha1 a5af9d690, Release, GNU /usr/local/bin/wrapped-cc/g++ 15.2.0)
+Time spent: 47% 1x abc (2 sec), 9% 25x opt_clean (0 sec), ...

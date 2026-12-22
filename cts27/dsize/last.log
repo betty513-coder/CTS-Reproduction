@@ -1,0 +1,4 @@
+ibex_core identical to slack
+VERIFY_MS 7997
+salsa20 identical to ref
+VERIFY_MS 5167

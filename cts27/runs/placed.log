@@ -1,0 +1,25 @@
+Mon Dec 21 23:41:42 CST 2026 s38584 placeopt
+
+real	15m50.400s
+user	3m12.721s
+sys	0m5.862s
+Mon Dec 21 23:57:33 CST 2026 dynamic_node_top_wrap placeopt
+
+real	27m23.460s
+user	7m57.508s
+sys	0m9.592s
+Tue Dec 22 00:24:56 CST 2026 aes_cipher_top placeopt
+
+real	20m10.307s
+user	11m16.583s
+sys	0m7.170s
+Tue Dec 22 00:45:06 CST 2026 ibex_core placeopt
+
+real	28m2.356s
+user	17m24.607s
+sys	0m8.138s
+Tue Dec 22 01:13:09 CST 2026 salsa20 placeopt
+
+real	11m58.490s
+user	10m9.102s
+sys	0m2.506s

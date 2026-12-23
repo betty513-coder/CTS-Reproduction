@@ -4,6 +4,16 @@
 
 [主表](cts27/iseda2027-compare/policies.csv) · [80 组逐电路记录](cts27/iseda2027-compare/per_design.csv) · [中文速览](cts27/external/brief.pdf) · [最新 6 页论文](cts27/iseda2027-compare/manuscript.pdf) · [实验细节](cts27/iseda2027-compare/README.md)
 
+## 摘要中的对照基线
+
+| 对照 | 对比结果 | 核查位置 |
+|---|---|---|
+| B · OpenROAD TritonCTS 初始树 | S 的布线后上升沿偏斜平均降低 8.63%，缓冲器数量不变 | [逐设计报告](cts27/iseda2027-compare/per_design.csv) |
+| R · 仅优化时钟指标 | 复核后均保留 15 次替换，重布线由 7 次降至 4 次，减少 42.86% | [论文表 III](cts27/iseda2027-compare/summary.tex) |
+| D · DiffCCD 尺寸选择的固定布局适配 | 最终降幅相同，候选检查由 62 次降至 18 次，减少 70.97%。重布线由 5 次降至 4 次，减少 20% | [D 的测量](cts27/dsize/summary.csv) 和 [S 的测量](cts27/external/summary.csv) |
+
+[当前英文摘要与正文](cts27/iseda2027-compare/manuscript.tex) · [同分选择和电容容差的影响](cts27/iseda2027-compare/comparison.tex)
+
 ## 先复算，再决定是否重新布线
 
 在仓库根目录运行。命令会校验文件散列并使用独立副本，输出目录显示在终端。请以普通 Linux 用户运行，保留 Python 断言。离线复算不需要 EDA 软件或联网。
